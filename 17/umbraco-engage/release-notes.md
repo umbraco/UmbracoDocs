@@ -16,6 +16,47 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 Below are the release notes for Umbraco Engage 17, detailing all changes in this version.
 
+#### [17.6.1](https://www.nuget.org/packages/Umbraco.Engage/17.6.1) (Release date TBD)
+
+**Analytics and reporting**
+
+* Fixed the analytics script failing to start on pages where a form's first input is not a direct child of the form, such as custom Umbraco Forms markup. The script threw a `NotFoundError` and the rest of the analytics setup did not run ([Issue #122](https://github.com/umbraco/Umbraco.Engage.Issues/issues/122)).
+* The device lookup that runs for every tracked pageview now uses an indexed hash of the user agent instead of scanning the device table ([Issue #116](https://github.com/umbraco/Umbraco.Engage.Issues/issues/116)). A migration adds a persisted `useragentHash` column and index to `umbracoEngageAnalyticsDevice` and rebuilds the table once. On a large device table, this step can take some time on the first start after upgrading.
+* Sped up reports that include subpages on large datasets. The per-page session data is now indexed by date, and sessions, visitors and entries are counted on a new `urlKey` column on the page dimension. The column is added and filled once at startup after upgrading.
+* A reporting analytics query that the data cannot answer now returns a validation error (HTTP 400) that names the metric, dimension or filter, instead of a server error (HTTP 500).
+* The **Segment insights** view in **Personalization** > **Insights** now reads from reporting data. Deleted segments are no longer listed, and the table shows the no-reporting-data message when reporting data has never been generated.
+
+**A/B testing and personalization**
+
+* Fixed a single page A/B test failing to save with "Exactly one page should be configured".
+* An unnamed A/B test variant now blocks the save and shows a standard validation message. **Edit**, **CSS/JS** and **Preview** are disabled until the variant has a name.
+* Completing an A/B test now refreshes the advice, the test list and the document, so a promoted winner is visible without a reload.
+* Fixed session-based personalization score expiry. A score earned in session 1 never expired, and a score earned in a later session could expire at once. Groups set to never expire no longer drop their scores. Scores from goals and API calls are now stored with the visitor's current session instead of session 1. A migration corrects the session number on existing scores and locks.
+* Fixed pages with personalized content returning an error until the site restarted after a single failed load of the applied personalizations, for example on a database timeout. The next request now tries again.
+
+**Cockpit**
+
+* The Cockpit now shows only the panels that the user's permissions and the license allow. Data for features the license does not include is no longer sent to the browser.
+* Fixed the Cockpit being added to the page twice when the Cockpit partial is also in the layout ([Issue #120](https://github.com/umbraco/Umbraco.Engage.Issues/issues/120)).
+* Fixed **Open Cockpit** linking to the wrong host for a path-only domain such as `/fr`.
+* Persona, customer journey step and variant names in the Cockpit are now always rendered as plain text.
+
+**Backoffice**
+
+* Fixed the **Analytics**, **A/B Tests** and **Personalization** tabs on a document not opening after split view was closed, until the page was reloaded. The tabs are now also visible while split view is open ([Issue #125](https://github.com/umbraco/Umbraco.Engage.Issues/issues/125)).
+
+**Performance and memory**
+
+* Fixed a memory leak where per-visitor A/B testing and tracking state was never removed, and A/B test assignments that could not be stored were retried forever ([Issue #117](https://github.com/umbraco/Umbraco.Engage.Issues/issues/117)). Idle visitors are now forgotten after the session length, and an assignment that cannot be stored is dropped with a warning in the log.
+* Fixed pageview pings that do not belong to a stored pageview staying in memory until the site restarted. They now expire after five minutes.
+* Engage now inserts its scripts directly into the response bytes instead of copying the whole page several times for each page view. This reduces large object heap allocations and garbage collection on large pages ([Issue #121](https://github.com/umbraco/Umbraco.Engage.Issues/issues/121)).
+
+**Developers**
+
+* Request filters can now return their content from `IRequestFilter.GetInsertions`. The string-based `Filter` method still works, is marked as obsolete, and will be removed in Umbraco Engage 19.
+* Added `ILicensedFeatureService.IsFeatureLicensed(LicenseFeature)`, so packages outside Engage can check whether a license feature is available.
+* New constructors that take the analytics configuration were added to the scoring, A/B test assignment and visitor ping services. The previous constructors still work and are marked as obsolete.
+
 #### [17.6.0](https://www.nuget.org/packages/Umbraco.Engage/17.6.0) (November 17th 2026)
 
 * Resolves security advisory [GHSA-gq5w-hprc-q59x](https://github.com/umbraco/Umbraco.Engage.Issues/security/advisories/GHSA-gq5w-hprc-q59x)
