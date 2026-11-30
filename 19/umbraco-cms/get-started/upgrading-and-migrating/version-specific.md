@@ -1052,7 +1052,7 @@ Umbraco 13 and earlier used sets of icons ranging from custom SVGs to Font Aweso
 
 * **The Backoffice no longer uses the favicon of the website**
 
-Umbraco 13 and earlier showed the `favicon.ico` file from the root of `wwwroot` in the Backoffice. From Umbraco 14, the Backoffice and the login screen show the Umbraco favicon. From Umbraco 17.10, you can set your own favicon with the `BackOfficeFavicon` setting. See the [Content Settings](../../develop-with-umbraco/configuration/contentsettings.md#backoffice-favicon) article.
+Umbraco 13 and earlier showed the `favicon.ico` file from the root of `wwwroot` in the Backoffice. From Umbraco 14, the Backoffice and the login screen show the Umbraco favicon. From Umbraco 19.1, you can set your own favicon with the `BackOfficeFavicon` setting. See the [Content Settings](../../develop-with-umbraco/configuration/contentsettings.md#backoffice-favicon) article.
 
 * **Custom icons**
 

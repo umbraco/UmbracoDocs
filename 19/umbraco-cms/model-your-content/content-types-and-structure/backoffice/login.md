@@ -131,7 +131,7 @@ The `LoginLogoImage` is displayed on top of the `LoginBackgroundImage` and the `
 ## Custom favicon
 
 {% hint style="info" %}
-The `BackOfficeFavicon` setting is available from Umbraco 17.10.
+The `BackOfficeFavicon` setting is available from Umbraco 19.1.
 {% endhint %}
 
 The backoffice and the login screen show the Umbraco favicon by default. To use your own favicon, add the `BackOfficeFavicon` setting to the `"Content"` section in the `appsettings.json` file:

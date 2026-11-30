@@ -123,7 +123,7 @@ If you have more than two sites and forget to add a 404 page and a culture, the 
 ### Backoffice favicon
 
 {% hint style="info" %}
-The `BackOfficeFavicon` setting is available from Umbraco 17.10.
+The `BackOfficeFavicon` setting is available from Umbraco 19.1.
 {% endhint %}
 
 You can specify your own favicon for the backoffice and the login screen here. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/backoffice/assets/favicon.svg`.
