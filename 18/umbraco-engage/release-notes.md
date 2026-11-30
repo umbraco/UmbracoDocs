@@ -16,6 +16,11 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 Below are the release notes for Umbraco Engage 18, detailing all changes in this version.
 
+### [18.3.1](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.1) (November 30 2026)
+
+* Rejecting a change opened the "assign to" dialog missing the author's name. The dialog also opened when there was no earlier approval stage to choose from, such as in a single-stage workflow, where a reject should go straight back to the author. Both came from the reject action never learning which task was current, due to the Workflow manager context not resolving [#200](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/200).
+* Approving the last stage of a workflow briefly showed the no-permission alert in place of the action buttons, as the modal closed. The actions panel no longer modifies its content if there is no active task, so the modal closes without the message appearing [#201](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/201).
+
 #### [18.3.0](https://www.nuget.org/packages/Umbraco.Engage/18.3.0) (November 17th 2026)
 
 * Resolves security advisory [GHSA-gq5w-hprc-q59x](https://github.com/umbraco/Umbraco.Engage.Issues/security/advisories/GHSA-gq5w-hprc-q59x)
