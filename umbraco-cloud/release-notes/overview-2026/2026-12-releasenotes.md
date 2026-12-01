@@ -3,7 +3,7 @@
 ## Key Takeaways
 
 * **Hostname monitor alerts** - Get an email or webhook notification when one of your hostname monitors reports your site as down.
-* **More Hostname Monitoring locations on Starter and Standard** - Starter now checks from 2 locations every 10 minutes. Standard checks from 3 locations.
+* **More Hostname Monitoring locations on Starter and Standard** - Starter now checks up to 2 locations every 10 minutes. Standard checks up to 3 locations.
 
 ## Hostname monitor alerts
 
