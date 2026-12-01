@@ -57,7 +57,7 @@ In the Project History section, you can view a list of high-level activities for
 
 ### [Hostname Monitoring](../../../optimize-and-maintain-your-site/monitor-and-troubleshoot/hostname-monitoring.md)
 
-Hostname monitoring allows you to track the availability and response times of your websites. You can configure monitors for multiple hostnames, set check frequency and locations, and view historical ping results. This helps ensure optimal website performance and alerts you to potential downtime or performance issues.
+Hostname monitoring allows you to track the availability and response times of your websites. You can configure monitors for multiple hostnames, set check frequency and locations, and view historical ping results. This helps ensure optimal website performance. With a Hostname monitor alert rule, you are notified when a monitor fails.
 
 ### [Alerting & Notifications](../../../optimize-and-maintain-your-site/monitor-and-troubleshoot/alerting-and-notifications/)
 

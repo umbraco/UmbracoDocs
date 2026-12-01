@@ -1,16 +1,17 @@
 ---
 description: >-
   Set up alert rules on Umbraco Cloud to get email or webhook notifications
-  about DDoS attacks, automatic restarts, deployments, and upgrades.
+  about DDoS attacks, automatic restarts, deployments, upgrades, and failing
+  hostname monitors.
 tags:
   - ai-generated
 ---
 
 # Alerting and Notifications
 
-Alerting and Notifications lets you choose which events on your Umbraco Cloud projects you want to hear about, and where. You set up **alert rules** that send a notification by **email** or to a **webhook** when an event happens. For example, you can be notified when a deployment fails or when a DDoS attack on your site is mitigated.
+Alerting and Notifications lets you choose which events on your Umbraco Cloud projects you want to hear about, and where. You set up **alert rules** that send a notification by **email** or to a **webhook** when an event happens. For example, you can be notified when a deployment fails, when a DDoS attack on your site is mitigated, or when your site stops responding.
 
-You can create alert rules for a single project, or for your whole organization. Organization rules can cover every project, including projects you create later.
+You can create alert rules for a single project, or for your whole organization. Organization rules can cover every project, including projects you create later. Hostname monitor rules are only available on projects.
 
 You can find **Alerting & Notifications** under **Insights** on your project and on your organization in the Umbraco Cloud Portal.
 
@@ -39,6 +40,7 @@ Notifications are **opt-in**. If no enabled alert rule matches an event, no noti
 | [Autoheal](#autoheal) | Umbraco Cloud restarts an environment automatically to recover it. | None |
 | [Deployment](#deployment) | A deployment to one of your environments starts, completes, or fails. | Required: one or more of **Started**, **Completed**, **Failed** |
 | [Autoupgrade](#autoupgrade) | An upgrade of one of your environments starts, completes, fails, or times out. | Required: one or more of **Started**, **Completed**, **Failed**, **Timed out** |
+| [Hostname monitor](#hostname-monitor) | One of your project's hostname monitors reports the site as down. | Required: one hostname monitor |
 
 ### DDoS
 
@@ -107,6 +109,44 @@ The notification shows the outcome, the environment, and the upgraded components
 Autoupgrade alerts are sent for **every** upgrade of your environment. This includes automatic upgrades for [Minor and Patch Upgrades](../../manage-product-upgrades/product-upgrades/minor-upgrades.md) and upgrades you start yourself from the [Cloud Portal](../../manage-product-upgrades/product-upgrades/minor-upgrades.md#upgrade-from-the-cloud-portal). Both run the same upgrade process.
 {% endhint %}
 
+### Hostname monitor
+
+A Hostname monitor alert is sent when one of your project's [hostname monitors](../hostname-monitoring.md) reports the site as down.
+
+Each rule watches one monitor. To be notified about more than one monitor, create a rule for each monitor. Hostname monitor rules are only available on projects. They have no [environment type](#alert-rule-settings), because a monitor belongs to the project and not to one of its environments.
+
+#### When a Monitor Is Down
+
+A monitor checks your hostname from each of its locations. A check fails when the hostname doesn't answer, or when its final answer is not a `2xx` status code. Redirects are followed, so a redirect that ends in a `200` response passes.
+
+The monitor is reported as down when **more than half** of its locations had at least one failed check within 15 minutes.
+
+One failed check from each of those locations is enough. The checks don't have to keep failing. For a monitor with one location, a single failed check sends an alert. With more than one location, a problem at a single location doesn't send an alert.
+
+The monitor isn't reported as down at the moment a check fails. It's reported when the monitor's **next** check arrives, whether that check passes or fails. After your site goes down, it can take up to about two check intervals before you're notified. Monitors with more than one location are usually reported sooner. For example, a monitor that checks every 10 minutes from 3 locations is usually reported between 6 and 13 minutes after the site goes down.
+
+<!-- TODO: Monitors that check every 30 minutes or less often are untested. Their next check can arrive after the 30-minute signal-loss timeout. Update this section once the slow-frequency test is analysed. -->
+
+{% hint style="warning" %}
+The monitor's **Expected Status Code** is not used for alerts. A monitor whose hostname answers with a status code outside the `2xx` range, such as `301`, `401`, or `404`, is reported as down. Point the monitor at a path that returns a `2xx` status code, such as a [health check endpoint](../hostname-monitoring.md#asp.net-core-health-checks-example).
+{% endhint %}
+
+#### Notifications
+
+You get one notification when the monitor goes down. While the monitor keeps failing, no more notifications are sent. When the checks pass again, the outage ends. The next outage sends a new notification, subject to the rule's [cooldown](#cooldown). If an outage lasts longer than 24 hours, it is reported again.
+
+No notification is sent when the monitor recovers. Monitors that are switched off don't send alerts.
+
+The notification names the hostname and the latest failed check from each failing location. For example:
+
+`shop.example.com: The hostname failed its check from 2 locations: Frankfurt, DE (HTTP 503) and London, GB (no response).`
+
+If the individual checks can't be read, the notification says `The hostname failed its check from more than half of its locations.`
+
+#### When a Monitor Is Deleted
+
+If you delete a monitor that a rule watches, the rule stays, but it can no longer send alerts. The rule list shows a **Monitor deleted** badge on the rule, and the rule opens read-only with the status **Cannot fire**. You can't point the rule at another monitor. Delete the rule, and create a new rule for another monitor.
+
 ## Create an Alert Rule
 
 1. Go to your project or organization in the [Umbraco Cloud Portal](https://www.s1.umbraco.io).
@@ -125,16 +165,17 @@ Saving a rule is processed in the background. It can take a moment before the ru
 ### Alert Rule Settings
 
 * **Event type**: The alert the rule reacts to. You can't change the event type later.
-* **Conditions**: For Deployment and Autoupgrade rules, the outcomes you want to be notified about. At least one is required.
+* **Conditions**: For Deployment and Autoupgrade rules, the outcomes you want to be notified about. At least one is required. For Hostname monitor rules, the **Hostname monitor** to watch. Create the monitor on the [Hostname Monitoring](../hostname-monitoring.md) page first.
 * **Destinations**: Up to 4 email addresses or webhook URLs. See the [Destinations](#destinations) and [Limits](#limits) sections.
 * **Priority**: **Critical**, **High**, **Medium**, or **Low**. The default is **High**. The priority is included in the notification.
-* **Cooldown**: The minimum time between notifications from the rule, in minutes, hours, or days. The default is 5 minutes for DDoS and Autoheal rules, and `0` for Deployment and Autoupgrade rules. `0` means no cooldown. The maximum is 43,200 minutes (30 days). See the [Cooldown](#cooldown) section.
+* **Cooldown**: The minimum time between notifications from the rule, in minutes, hours, or days. The default is 5 minutes for DDoS and Autoheal rules, and `0` for Deployment, Autoupgrade, and Hostname monitor rules. `0` means no cooldown. The maximum is 43,200 minutes (30 days). See the [Cooldown](#cooldown) section.
 * **Status**: Use the **Status** toggle in the form, or the **On/Off** switch in the rule list. Turn a rule off to stop notifications without deleting the rule.
 * **Projects** (organization rules only): All projects, or a selection. See the [Project and Organization Rules](#project-and-organization-rules) section.
 * **Environment type**: **All environments**, **Production**, or **Non-production**.
   * **Production** is the last environment in your deployment chain, the one your visitors reach.
   * **Non-production** covers every environment before Production.
   * You can't select a single non-production environment.
+  * Hostname monitor rules have no environment type.
 
 ### Edit or Delete a Rule
 
@@ -166,6 +207,8 @@ For more information about permissions, see the [Manage Team Members and Permiss
 | **Typical use** | Project-specific destinations, such as a client's inbox | Company-wide policies, such as sending all failed deployments to an on-call tool |
 
 When you select specific projects for an organization rule, you can only pick projects that belong to the organization.
+
+Hostname monitor rules can only be created on a project, because each rule watches one of the project's monitors.
 
 Rules are independent of each other. If a project rule and an organization rule both match the same event, **both** send a notification. Each rule follows its own cooldown.
 
@@ -207,6 +250,12 @@ The email contains:
 * The rule's priority, under **Additional information**.
 * An Alert ID to use when contacting support.
 
+Hostname monitor alerts have no environment, so their emails name the hostname instead. The subject uses the following format:
+
+`[Umbraco Cloud] Hostname monitor failed: shop.example.com on my-project`
+
+The email shows the hostname, a link to the project's Hostname Monitoring page, and the reason for the failure. It also includes the rule's priority and the Alert ID.
+
 ### Webhook
 
 Webhook notifications are sent as an HTTP `POST` request with a JSON body to the URL you enter. Use webhooks to connect alerts to tools such as Slack, Microsoft Teams, PagerDuty, or your own systems.
@@ -226,6 +275,7 @@ Select **Send test** on a rule to send a sample notification to all of the rule'
 * The test uses the saved rule. **Send test** is unavailable while the form has unsaved changes.
 * A test is sent even if the rule is turned off.
 * For DDoS rules, the details text is a sample, such as `DDoS mitigation triggered for <hostname>`. A real DDoS notification uses the format shown in the [DDoS](#ddos) section.
+* For Hostname monitor rules, the details text is a sample, such as `Custom hostname check failed for <hostname>`. The hostname comes from your project, not from the monitor. A real notification uses the format shown in the [Hostname monitor](#notifications) section.
 
 Test notifications are marked in two ways:
 
@@ -275,6 +325,7 @@ Each entry shows the event type, when the alert fired, the details, the overall 
 | **Partially delivered** | Some destinations received the notification, but not all. |
 | **Delivery failed** | No destination received the notification. |
 | **Cooldown suppressed** | The event happened during the rule's cooldown, so no notification was sent. |
+| **Duplicate suppressed** | The same event was reported again after the rule had already sent a notification for it, so no new notification was sent. |
 
 ### Delivery Results per Destination
 
@@ -316,6 +367,11 @@ The rule list shows how many alerts each rule raised in the last 7 days, and whe
 * For Deployment and Autoupgrade rules, check that the outcome is selected in the rule's conditions.
 * Check that the rule's environment type covers the environment. For example, a **Production** rule doesn't send notifications for deployments to a non-production environment.
 * Deployments pushed from a local clone with Git don't send Deployment alerts. See the [Deployment](#deployment) section.
+* For Hostname monitor rules:
+  * Check that the monitor is switched on, and that the rule doesn't show **Monitor deleted**.
+  * Check that more than half of the monitor's locations failed. For example, one failing location out of 2 or 3 doesn't send an alert. See [When a Monitor Is Down](#when-a-monitor-is-down).
+  * Allow time for the monitor's next check. It can take up to about two check intervals before an outage is reported.
+  * An ongoing outage sends only one notification. See [Notifications](#notifications).
 * Check the [alert history](#alert-history-and-activity):
   * No entry: No enabled rule matched the event.
   * **Cooldown suppressed**: The event happened during the cooldown. Lower the cooldown if you want more notifications.
@@ -329,6 +385,12 @@ The rule list shows how many alerts each rule raised in the last 7 days, and whe
 ### Duplicate Notifications for One Event
 
 A project rule and an organization rule can both match the event. Each rule sends its own notification. Remove one of the rules, or narrow the organization rule to specific projects.
+
+### Hostname Monitor Alert While the Site Works
+
+Hostname monitor alerts ignore the monitor's **Expected Status Code**. If the monitored path answers with a status code outside the `2xx` range, the monitor is reported as down. This happens, for example, with a login page that returns `401`, or a redirect that ends in a `404`.
+
+Point the monitor at a path that returns a `2xx` status code. See [When a Monitor Is Down](#when-a-monitor-is-down).
 
 ### Autoupgrade Alert for an Upgrade You Started
 
