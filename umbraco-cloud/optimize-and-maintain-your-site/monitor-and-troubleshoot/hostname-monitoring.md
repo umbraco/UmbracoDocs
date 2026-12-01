@@ -6,7 +6,7 @@ description: >-
 
 # Hostname Monitoring
 
-Hostname monitoring in Umbraco Cloud allows users to track the availability and response times of their websites. This feature helps ensure optimal website performance. Users can add, edit, and view hostname monitors through the Umbraco Cloud Portal. A historical overview of uptime is available in the **Ping Results** section.
+Hostname monitoring in Umbraco Cloud allows you to track the availability and response times of their websites. This feature helps ensure optimal website performance. You can add, edit, and view hostname monitors through the Umbraco Cloud Portal. A historical overview of uptime is available in the **Ping Results** section.
 
 {% hint style="info" %}
 A monitor on its own doesn't send notifications. The recommended approach is to create a Hostname monitor alert rule for each monitor, so you know when your site stops responding. See the [Get Notified When a Monitor Fails](#get-notified-when-a-monitor-fails) section.
