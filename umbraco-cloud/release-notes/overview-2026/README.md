@@ -9,7 +9,7 @@ Each item is prefixed with the date (DD/MM) it was added to the release notes. U
 ## [December 2026](2026-12-releasenotes.md)
 
 * [01/12] - **Hostname monitor alerts** - Get an email or webhook notification when one of your hostname monitors reports your site as down.
-* [01/12] - **More Hostname Monitoring locations on Starter and Standard** - Starter now checks from 2 locations every 10 minutes. Standard checks from 3 locations.
+* [01/12] - **More Hostname Monitoring locations on Starter and Standard** - Starter now checks up to 2 locations every 10 minutes. Standard checks up to 3 locations.
 
 ## [November 2026](2026-11-releasenotes.md)
 
