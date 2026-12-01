@@ -106,6 +106,7 @@
     * [Configure TaxJar](add-ons/sales-tax-providers/taxjar/configuring-taxjar.md)
     * [Configure Umbraco](add-ons/sales-tax-providers/taxjar/configuring-umbraco.md)
     * [Release Notes](add-ons/sales-tax-providers/taxjar/release-notes.md)
+* [Commerce AI](https://docs.umbraco.com/dxp-commerce-ai)
 
 ## Getting Started
 
