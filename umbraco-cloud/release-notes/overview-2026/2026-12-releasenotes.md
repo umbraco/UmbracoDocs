@@ -11,7 +11,7 @@
 
 A monitor is reported as down when more than half of its locations fail their checks. With more than one location, a problem at a single location doesn't send an alert. You get one notification per outage, and the notification lists which locations failed and why.
 
-The Hostname Monitoring page now shows which of your monitors have alert rules. A crossed-out bell icon marks a monitor without one, so you can see which outages would go unnoticed. When you delete a monitor that alert rules use, the Cloud Portal warns you first.
+The Hostname Monitoring page now shows which of your monitors have alert rules. A crossed-out bell icon marks a monitor without one, so you can see which monitors don't send alerts. When you delete a monitor that alert rules use, the Cloud Portal warns you first.
 
 Hostname monitor rules are created on a project. Find them under **Insights** -> **Alerting & Notifications** on your project in the Cloud Portal.
 

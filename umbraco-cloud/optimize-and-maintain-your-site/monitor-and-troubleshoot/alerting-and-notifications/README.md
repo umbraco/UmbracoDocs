@@ -111,9 +111,9 @@ Autoupgrade alerts are sent for **every** upgrade of your environment. This incl
 
 ### Hostname monitor
 
-A Hostname monitor alert is sent when one of your project's [hostname monitors](../hostname-monitoring.md) reports the site as down.
+A Hostname monitor alert is sent when one of your project's hostname monitors reports the site as down. You set up monitors on the [Hostname Monitoring](../hostname-monitoring.md) page.
 
-Each rule watches one monitor. To be notified about more than one monitor, create a rule for each monitor. Hostname monitor rules are only available on projects. They have no [environment type](#alert-rule-settings), because a monitor belongs to the project and not to one of its environments.
+Each rule watches one monitor. To be notified about more than one monitor, create a rule for each monitor. Hostname monitor rules are only available on projects. They have no environment type, because a monitor belongs to the project and not to one of its environments.
 
 #### When a Monitor Is Down
 
@@ -126,7 +126,7 @@ One failed check from each of those locations is enough. The checks don't have t
 The monitor isn't reported as down at the moment a check fails. It's reported when the monitor's **next** check arrives, whether that check passes or fails. After your site goes down, it can take up to about two check intervals before you're notified. Monitors with more than one location are usually reported sooner. For example, a monitor that checks every 10 minutes from 3 locations is usually reported between 6 and 13 minutes after the site goes down.
 
 {% hint style="warning" %}
-The monitor's **Expected Status Code** is not used for alerts. A monitor whose hostname answers with a status code outside the `2xx` range, such as `301`, `401`, or `404`, is reported as down. Point the monitor at a path that returns a `2xx` status code, such as a [health check endpoint](../hostname-monitoring.md#asp.net-core-health-checks-example).
+The monitor's **Expected Status Code** is not used for alerts. A monitor whose hostname answers with a status code outside the `2xx` range, such as `301`, `401`, or `404`, is reported as down. Point the monitor at a path that returns a `2xx` status code, such as a health check endpoint. See the [ASP.NET Core Health Checks Example](../hostname-monitoring.md#asp.net-core-health-checks-example) section.
 {% endhint %}
 
 #### Notifications
@@ -273,7 +273,7 @@ Select **Send test** on a rule to send a sample notification to all of the rule'
 * The test uses the saved rule. **Send test** is unavailable while the form has unsaved changes.
 * A test is sent even if the rule is turned off.
 * For DDoS rules, the details text is a sample, such as `DDoS mitigation triggered for <hostname>`. A real DDoS notification uses the format shown in the [DDoS](#ddos) section.
-* For Hostname monitor rules, the details text is a sample, such as `Custom hostname check failed for <hostname>`. The hostname comes from your project, not from the monitor. A real notification uses the format shown in the [Hostname monitor](#notifications) section.
+* For Hostname monitor rules, the details text is a sample, such as `Custom hostname check failed for <hostname>`. The hostname comes from your project, not from the monitor. A real notification uses the format shown in the [Notifications](#notifications) section.
 
 Test notifications are marked in two ways:
 
@@ -386,7 +386,7 @@ A project rule and an organization rule can both match the event. Each rule send
 
 ### Hostname Monitor Alert While the Site Works
 
-Hostname monitor alerts ignore the monitor's **Expected Status Code**. If the monitored path answers with a status code outside the `2xx` range, the monitor is reported as down. This happens, for example, with a login page that returns `401`, or a redirect that ends in a `404`.
+Hostname monitor alerts ignore the monitor's **Expected Status Code**. If the monitored path answers with a status code outside the `2xx` range, the monitor is reported as down. For example, a login page that returns `401` is reported as down, and so is a redirect that ends in a `404`.
 
 Point the monitor at a path that returns a `2xx` status code. See [When a Monitor Is Down](#when-a-monitor-is-down).
 

@@ -9,7 +9,7 @@ description: >-
 Hostname monitoring in Umbraco Cloud allows users to track the availability and response times of their websites. This feature helps ensure optimal website performance. Users can add, edit, and view hostname monitors through the Umbraco Cloud Portal. A historical overview of uptime is available in the **Ping Results** section.
 
 {% hint style="info" %}
-A monitor on its own doesn't send notifications. We recommend creating a Hostname monitor alert rule for each monitor, so you know when your site stops responding. See the [Get Notified When a Monitor Fails](#get-notified-when-a-monitor-fails) section.
+A monitor on its own doesn't send notifications. The recommended approach is to create a Hostname monitor alert rule for each monitor, so you know when your site stops responding. See the [Get Notified When a Monitor Fails](#get-notified-when-a-monitor-fails) section.
 {% endhint %}
 
 Hostname monitoring can be accessed under **Insights > Hostname Monitoring** on your project in the Umbraco Cloud Portal.
@@ -17,15 +17,15 @@ Hostname monitoring can be accessed under **Insights > Hostname Monitoring** on 
 ## Hostname Monitor Configuration
 
 * **Hostname**: The domain or subdomain to monitor (e.g., `https://example.com` or `http://web.example.com`). Users can also monitor hostnames outside of Umbraco Cloud, such as static frontend websites hosted elsewhere for Heartcore projects.
-* **Frequency**: The interval at which the hostname is checked (e.g., every X minutes). Valid values: 5, 10, 15, and 30 minutes. Frequencies of 60 minutes and longer are no longer available, because alerts aren't reliable at those intervals. A shorter interval also means you're notified sooner when the monitor fails.
+* **Frequency**: The interval at which the hostname is checked (for example, every X minutes). Valid values: 5, 10, 15, and 30 minutes. Frequencies of 60 minutes and longer are no longer available, because alerts aren't reliable at those intervals. A shorter interval also means you're notified sooner when the monitor fails.
 * **Locations**: Users can select multiple locations to ping the web application from. Supported regions include Europe, the US, Australia, and the UK. A Hostname monitor alert is only sent when more than half of the locations fail. With more locations, a problem at a single location doesn't send an alert.
 * **Max Response Time**: The maximum acceptable response time in seconds. Must be greater than 0.
-* **Expected Status Code**: The HTTP status code that indicates a successful response (e.g., `200`, `301`, `404`). Any status code can be monitored, and this value determines whether the UI marks the response as a failure or success. Alert rules don't use this value. For alerts, only a `2xx` response counts as a success.
+* **Expected Status Code**: The HTTP status code that indicates a successful response (for example, `200`, `301`, or `404`). Any status code can be monitored, and this value determines whether the UI marks the response as a failure or success. Alert rules don't use this value. For alerts, only a `2xx` response counts as a success.
 * **Monitor Enabled**: Toggle to enable or disable monitoring. Disabling a monitor stops the pings but retains history in **Ping Results**. A disabled monitor doesn't send alerts.
 
 ## Get Notified When a Monitor Fails
 
-We recommend creating an alert rule for every monitor. Without one, a failing monitor is only visible in the Cloud Portal.
+The recommended approach is to create an alert rule for every monitor. Without one, a failing monitor is only visible in the Cloud Portal.
 
 To create an alert rule for a monitor:
 
@@ -40,7 +40,7 @@ The rule sends a notification when more than half of the monitor's locations fai
 The monitor list shows which monitors have alert rules:
 
 * A bell icon means one or more alert rules use the monitor.
-* A crossed-out bell icon means no alert rules use the monitor, and you won't be notified if it fails.
+* A crossed-out bell icon means no alert rules use the monitor, and you aren't notified when it fails.
 
 Above the list, a notice shows how many of your monitors have no alert rules.
 
