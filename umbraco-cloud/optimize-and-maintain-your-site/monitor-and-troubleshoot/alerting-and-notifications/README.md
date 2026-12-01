@@ -125,8 +125,6 @@ One failed check from each of those locations is enough. The checks don't have t
 
 The monitor isn't reported as down at the moment a check fails. It's reported when the monitor's **next** check arrives, whether that check passes or fails. After your site goes down, it can take up to about two check intervals before you're notified. Monitors with more than one location are usually reported sooner. For example, a monitor that checks every 10 minutes from 3 locations is usually reported between 6 and 13 minutes after the site goes down.
 
-<!-- TODO: Monitors that check every 30 minutes or less often are untested. Their next check can arrive after the 30-minute signal-loss timeout. Update this section once the slow-frequency test is analysed. -->
-
 {% hint style="warning" %}
 The monitor's **Expected Status Code** is not used for alerts. A monitor whose hostname answers with a status code outside the `2xx` range, such as `301`, `401`, or `404`, is reported as down. Point the monitor at a path that returns a `2xx` status code, such as a [health check endpoint](../hostname-monitoring.md#asp.net-core-health-checks-example).
 {% endhint %}

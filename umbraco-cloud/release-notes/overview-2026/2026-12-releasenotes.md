@@ -26,6 +26,8 @@ Hostname monitors on Starter and Standard projects can now check from more locat
 | Starter | 10 minutes (was 15) | 2 (was 1) |
 | Standard | 10 minutes | 3 (was 2) |
 
-The new limits apply to existing projects. More locations make alerts more reliable, because a problem at a single location doesn't count as an outage.
+The new limits apply to existing projects. More locations make alerts more reliable.
+
+The 60, 360, 720, and 1440 minute frequencies have been removed, because alerts aren't reliable at those intervals. Monitors now check every 5, 10, 15, or 30 minutes.
 
 For more details, see the [Hostname Monitoring](../../optimize-and-maintain-your-site/monitor-and-troubleshoot/hostname-monitoring.md#plan-limitations) documentation.
