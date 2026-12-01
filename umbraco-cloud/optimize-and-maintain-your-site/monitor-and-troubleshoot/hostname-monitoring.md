@@ -16,7 +16,7 @@ Hostname monitoring can be accessed under **Insights > Hostname Monitoring** on 
 
 ## Hostname Monitor Configuration
 
-* **Hostname**: The domain or subdomain to monitor (e.g., `https://example.com` or `http://web.example.com`). Users can also monitor hostnames outside of Umbraco Cloud, such as static frontend websites hosted elsewhere for Heartcore projects.
+* **Hostname**: The domain or subdomain to monitor (e.g., `https://example.com` or `http://web.example.com`). You can also monitor hostnames outside of Umbraco Cloud, such as static frontend websites hosted elsewhere for Heartcore projects.
 * **Frequency**: The interval at which the hostname is checked (for example, every X minutes). Valid values: 5, 10, 15, and 30 minutes. Frequencies of 60 minutes and longer are no longer available, because alerts aren't reliable at those intervals. A shorter interval also means you're notified sooner when the monitor fails.
 * **Locations**: You can select multiple locations to ping the web application from. Supported regions include Europe, the US, Australia, and the UK. A Hostname monitor alert is only sent when more than half of the locations fail. With more locations, a problem at a single location doesn't send an alert.
 * **Max Response Time**: The maximum acceptable response time in seconds. Must be greater than 0.
