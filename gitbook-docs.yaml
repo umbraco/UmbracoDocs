@@ -481,7 +481,7 @@ site:
               children:
                 - type: space
                   key: space-48
-                  title: Commerce AI
+                  title: 18.latest
                   path: commerce-ai
                   default: true
                   draft: true
@@ -490,7 +490,7 @@ site:
                 - type: space
                   key: space-49
                   title: 17.latest (LTS)
-                  path: 17.latest-lts
+                  path: 17.latest
                   draft: true
                   content:
                     directory: ./17/umbraco-commerce-ai
