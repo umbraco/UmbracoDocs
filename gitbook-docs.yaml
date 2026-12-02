@@ -359,18 +359,18 @@ site:
               icon: handshake-angle
               children:
                 - type: space
-                  key: space-36
-                  title: 17.latest (LTS)
-                  path: 17.latest
-                  default: true
-                  content:
-                    directory: ./17/umbraco-engage-ai
-                - type: space
                   key: space-50
                   title: 18.latest
                   path: 18.latest
+                  default: true
                   content:
                     directory: ./18/umbraco-engage-ai
+                - type: space
+                  key: space-36
+                  title: 17.latest (LTS)
+                  path: 17.latest
+                  content:
+                    directory: ./17/umbraco-engage-ai
             - type: section
               key: section-21
               title: Commerce AI
@@ -484,21 +484,6 @@ site:
           key: section-group-6
           title: DXP Add-ons
           children:
-            - type: section
-              key: section-20
-              title: Engage AI
-              path: ai-engage-ai
-              description: ""
-              icon: handshake-angle
-              children:
-                - type: space
-                  key: space-37
-                  title: Engage AI 17.latest (LTS)
-                  path: engage-ai
-                  default: true
-                  draft: true
-                  content:
-                    directory: ./17/umbraco-engage-ai
             - type: external-link
               key: external-link-1
               title: Commerce AI
