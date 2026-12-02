@@ -179,6 +179,10 @@ The default markup is:
 
 To turn off the preview badge, set the value to an empty string. If a custom value does not include `{3}`, Umbraco logs a warning at startup.
 
+{% hint style="info" %}
+If your site uses a nonce-based Content Security Policy, keep `{3}` on any `<script>` tag in custom markup. Otherwise, the policy blocks the badge. For more information, see the [Content Security Policy (CSP) nonces](../../run-in-production/infrastructure-and-ops/health-check/guides/contentsecuritypolicy.md#csp-nonces) section article.
+{% endhint %}
+
 ### Resolve URLs from text string
 
 This setting is used when you're running Umbraco in virtual directories. Setting this to true can increase render time for pages with a large number of links. However, this is required if Umbraco is running in a virtual directory.
