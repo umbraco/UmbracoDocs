@@ -374,7 +374,8 @@ site:
             - type: section
               key: section-21
               title: Commerce AI
-              path: commerce-ai
+              path: umbraco-commerce-ai
+              description: ""
               icon: basket-shopping-simple
               children:
                 - type: space
