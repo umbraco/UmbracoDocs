@@ -66,6 +66,8 @@ The Cockpit segment classes are removed: `ICockpitSegmentRuleFactory`, `DefaultC
 
 `Engage:Reporting:DataGenerationTime` now defaults to empty instead of `04:00`. When it is empty, Engage picks a random time between 01:00 and 05:00 in the reporting time zone and keeps it across restarts. If you set the value explicitly, it is now scheduled in the reporting time zone instead of the server time zone. If your server and reporting time zones differ, check that the time is still what you want.
 
+An empty or invalid `DataGenerationTime` no longer turns generation off. To turn generation off, set `DataGenerationEnabled` to `false`. For details, see [Reporting](../developers/settings/configuration.md#reporting).
+
 #### Legacy segment names are removed
 
 Engage no longer supports the legacy `umarketingsuite_` segment names. The `Engage:Settings:UseLegacySegmentNames` setting is removed.
