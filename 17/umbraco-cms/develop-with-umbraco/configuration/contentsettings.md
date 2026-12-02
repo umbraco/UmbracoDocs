@@ -133,11 +133,11 @@ If you have more than two sites and forget to add a 404 page and a culture, the 
 
 This setting can be used to set a custom image path to replace the Umbraco logo in the backoffice header. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/logo.svg`.
 
+This logo is also shown on the page displayed when a site has no published content.
+
 ### Backoffice logo (alternative)
 
 This setting can be used to set a custom image path for the alternative backoffice logo. The alternative logo is shown on light-themed screens, such as the installer and the backoffice error screen. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/logo_blue.svg`.
-
-This logo is also shown on the page displayed when a site has no published content.
 
 ### Hide backoffice logo
 
