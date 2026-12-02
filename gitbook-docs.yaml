@@ -414,7 +414,6 @@ site:
               key: space-47
               title: 19.latest (RC)
               path: 19.latest
-              draft: true
               content:
                 directory: ./19/umbraco-in-ai
             - type: space
@@ -474,3 +473,17 @@ site:
                   default: true
                   content:
                     directory: ./17/umbraco-engage-ai
+            - type: section
+              key: section-21
+              title: Commerce AI
+              path: commerce-ai
+              icon: basket-shopping-simple
+              children:
+                - type: space
+                  key: space-48
+                  title: Commerce AI
+                  path: commerce-ai
+                  default: true
+                  draft: true
+                  content:
+                    directory: ./commerce-ai
