@@ -365,6 +365,13 @@ site:
                   default: true
                   content:
                     directory: ./17/umbraco-engage-ai
+                - type: space
+                  key: space-50
+                  title: 18.latest
+                  path: 18.latest
+                  draft: true
+                  content:
+                    directory: ./dxp-engage-ai/18.latest
             - type: section
               key: section-21
               title: Commerce AI
