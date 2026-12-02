@@ -354,7 +354,7 @@ site:
             - type: section
               key: section-19
               title: Engage AI
-              path: engage-ai
+              path: umbraco-engage-ai
               description: ""
               icon: handshake-angle
               children:
