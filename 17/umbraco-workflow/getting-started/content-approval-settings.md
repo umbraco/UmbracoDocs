@@ -18,16 +18,14 @@ To open the content approval settings:
 The settings are split across the **General**, **Configuration**, and **Notifications** tabs.
 
 {% hint style="info" %}
-The Workflow settings are available only to users with access to the **Settings** section. If any settings are hidden or read-only, a message at the top of the tab says so. Settings are hidden or made read-only in `appsettings.json`. For more information, see the [Configuration](configuration.md) article.
+The Workflow settings are available only to users with access to the **Settings** section. If any settings are hidden or read-only, a message will be displayed at the top of the tab. Settings are hidden or made read-only in `appsettings.json`. For more information, see the [Configuration](configuration.md) article.
 {% endhint %}
 
-![Workflow settings](../.gitbook/assets/workflow-settings-v14.png)
+![Workflow settings](../.gitbook/assets/workflow-content-approvals.png)
 
 ## General Settings
 
 The **General** tab contains the following settings:
-
-![General settings](../.gitbook/assets/workflow-settings-v14.png)
 
 * **Flow type** - Determines the approval flow progress. These options manage how the Change Author is included in the workflow:
   * **Explicit** - All steps of the workflow must be completed, and all users will be notified of tasks (including the Change Author).
@@ -67,10 +65,10 @@ To add an approval group to the workflow:
 1. Go to the **Configuration** tab.
 2. Click **Choose** in the **New node approval flow** section.
 
-    ![New Node Approval Flow](../.gitbook/assets/new-node-approval-flow-v14.png)
+    ![New Node Approval Flow](../.gitbook/assets/new-node-approval-flow.png)
 3. Select an **approval group** to add to the workflow.
 
-    ![Add Workflow Approval Groups](../.gitbook/assets/add-approval-flow-v14.png)
+    ![Add Workflow Approval Groups](../.gitbook/assets/add-approval-flow.png)
 4. Click **Submit**.
 
 To edit an approval group's settings, click **Edit** next to the group. For more information, see the [Approval Groups](../workflow-section/approval-groups.md#approval-groups-settings) article.
@@ -86,14 +84,14 @@ To add a Document Type approval flow:
 1. Go to the **Configuration** tab.
 2. Click **Choose** in the **Document Type approval flows** section.
 
-![Document Type Approval Flows](../.gitbook/assets/doc-type-approval-flows-v14.png)
+![Document Type Approval Flows](../.gitbook/assets/doc-type-approval-flows.png)
 
 3. Select a **Document Type** and click **Choose**.
 4. Select a **Language** from the drop-down list. This option is shown only for Document Types that vary by culture.
 5. Click **Choose** in the **Approval groups** box and select the approval groups.
-6. Click **Add condition** to add a condition to the workflow process.
+6. [Optional] Click **Add condition** in the **Conditional stages** box to include a stage only when a specific property has changed. This box is shown after you add an approval group.
 
-![Configure Document Type Approval Flow Settings](../.gitbook/assets/add-doc-type-approval-flows-settings-v14.png)
+![Configure Document Type Approval Flow Settings](../.gitbook/assets/add-doc-type-approval-flows-settings.png)
 
 7. Click **Submit**.
 
@@ -101,14 +99,8 @@ To edit a Document Type approval flow:
 
 1. Go to the **Configuration** tab.
 2. Click **Edit** next to the Document Type in the **Document Type approval flows** section.
-
-![Edit Document Type Approval Flow](../.gitbook/assets/edit-doc-type-approval-flows-v14.png)
-
 3. **Add** or **Remove** approval groups from the current workflow.
 4. Click **Add condition** to add or edit a condition to the workflow process.
-
-![Configure Document Type Approval Flow](../.gitbook/assets/edit-doc-type-approval-flows-settings-v14.png)
-
 5. Click **Submit**.
 
 To remove a Document Type approval flow, click **Remove** next to the Document Type and confirm.
@@ -122,11 +114,11 @@ To exclude a node from the workflow process:
 1. Go to the **Configuration** tab.
 2. Click **Choose** in the **Exclude nodes** section.
 
-![Exclude Nodes](../.gitbook/assets/exclude-nodes-v14.png)
+![Exclude Nodes](../.gitbook/assets/exclude-nodes.png)
 
 3. Select the **Content node** from the Content tree.
 
-![Select Content Node](../.gitbook/assets/select-content-from-tree-v14.png)
+![Select Content Node](../.gitbook/assets/select-content-from-tree.png)
 
 4. Click **Choose**.
 
@@ -143,7 +135,7 @@ From **Content Approvals** in the **Settings** section, the **Notifications** ta
 * **Site URL:** The URL for the public website (including schema - http\[s]). This is a mandatory field.
 * [**Email templates**](#email-templates)**:** Configure which users receive emails for which workflow actions and modify the templates for those emails.
 
-![Notifications tab in the Content approvals settings](../.gitbook/assets/Notifications-tab-v14.png)
+![Notifications tab in the Content approvals settings](../.gitbook/assets/notifications-tab.png)
 
 ## Notifications Overview
 

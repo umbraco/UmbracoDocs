@@ -17,7 +17,7 @@ To open the content approval settings:
 The settings are split across the **General**, **Configuration**, **Notifications**, and **History cleanup** tabs.
 
 {% hint style="info" %}
-The Workflow settings are available only to users with access to the **Settings** section. If any settings are hidden or read-only, a message at the top of the tab says so. Settings are hidden or made read-only in `appsettings.json`. For more information, see the [Configuration](configuration.md) article.
+The Workflow settings are available only to users with access to the **Settings** section. If any settings are hidden or read-only, a message will be displayed at the top of the tab. Settings are hidden or made read-only in `appsettings.json`. For more information, see the [Configuration](configuration.md) article.
 {% endhint %}
 
 ![Workflow settings](../.gitbook/assets/workflow-settings-v14.png)
@@ -25,8 +25,6 @@ The Workflow settings are available only to users with access to the **Settings*
 ## General Settings
 
 The **General** tab contains the following settings:
-
-![General settings](../.gitbook/assets/workflow-settings-v14.png)
 
 * **Flow type** - Determines the approval flow progress. These options manage how the Change Author is included in the workflow:
   * **Explicit** - All steps of the workflow must be completed, and all users will be notified of tasks (including the Change Author).
