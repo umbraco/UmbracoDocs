@@ -482,7 +482,7 @@ site:
                 - type: space
                   key: space-48
                   title: 18.latest
-                  path: commerce-ai
+                  path: 18.latest
                   default: true
                   draft: true
                   content:
