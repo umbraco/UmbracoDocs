@@ -354,14 +354,14 @@ site:
             - type: section
               key: section-19
               title: Engage AI
-              path: dxp-engage-ai
+              path: engage-ai
               description: ""
               icon: handshake-angle
               children:
                 - type: space
                   key: space-36
-                  title: Engage AI
-                  path: engage-ai
+                  title: 17.latest (LTS)
+                  path: 17.latest
                   default: true
                   content:
                     directory: ./17/umbraco-engage-ai
@@ -494,7 +494,7 @@ site:
               children:
                 - type: space
                   key: space-37
-                  title: Engage AI
+                  title: Engage AI 17.latest (LTS)
                   path: engage-ai
                   default: true
                   content:
