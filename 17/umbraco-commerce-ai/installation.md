@@ -43,7 +43,7 @@ dotnet add package Umbraco.AI.Anthropic --version 18.1.5
 {% endtab %}
 {% endtabs %}
 
-Any later version on the same major works too. `Umbraco.AI.Agent.Copilot.Workspace` has its own version numbers, so it isn't behind the other Umbraco AI packages.
+Any later version on the same major works too. `Umbraco.AI.Agent.Copilot.Workspace` uses its own version numbers.
 
 Build and start your site.
 
@@ -123,7 +123,7 @@ An agent has no tools until you allow a tool scope. Without this step, the agent
 3. Leave every write, save, and publish scope off. The agent is meant to be read-only.
 4. Click **Save**.
 
-![The Governance tab, with the Commerce (Read) tool scope enabled and its 20 tools](.gitbook/assets/agent-governance-tool-scopes.png)
+![The Governance tab, with the Commerce (Read) tool scope enabled and its tools](.gitbook/assets/agent-governance-tool-scopes.png)
 
 ## Step 8: Make the agent available in the Copilot section
 

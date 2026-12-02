@@ -8,7 +8,7 @@ description: >-
 
 Ask your questions from the **Copilot** section. Click **New chat**, select an agent that has the **Commerce (Read)** tool scope, and type your question. See [Installation](installation.md) to set up such an agent.
 
-The answers come from your live store data each time you ask. The figures in the examples on this page come from a demo store, so your own numbers will differ.
+The answers come from your live store data each time you ask. The figures in the examples on this page come from a demo store, so your own numbers differ.
 
 ![The Copilot answering "How's the shop doing this week?". The tools used are listed above the answer.](.gitbook/assets/copilot-store-pulse.png)
 
@@ -75,6 +75,6 @@ Some windows aren't supported, such as "this quarter". When you ask for one, the
 
 ## Follow-up questions
 
-The Copilot keeps the conversation, so you can ask follow-up questions. For example, ask "Which products have the highest return rates?" after a store summary shows a rising refund rate.
+The Copilot keeps the conversation, so you can ask follow-up questions. For example, ask "Which products have the highest refund rates?" after a store summary shows a rising refund rate.
 
 The tools are read-only, so the Copilot cannot change prices, orders, stock, or settings. The Instructions in [Example: A Commerce Assistant Agent](example-commerce-assistant-agent.md) tell the agent to explain what you can change yourself instead.

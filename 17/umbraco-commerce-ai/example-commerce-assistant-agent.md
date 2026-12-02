@@ -8,8 +8,6 @@ description: >-
 
 [Installation](installation.md) walks through each setting one step at a time. This article brings them together into one working example: a read-only Commerce Assistant for store owners and shop managers.
 
-The Instructions on this page are the ones the screenshots in this documentation were taken with.
-
 ## Agent settings
 
 Create the agent in the **AI** section > **Agents** with these settings:

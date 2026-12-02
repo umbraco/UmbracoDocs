@@ -12,7 +12,7 @@ Umbraco Commerce AI works without configuration. This article covers the one set
 
 The reporting time zone decides when a day starts and ends. It defines "today", the last 7 days, and every other reporting period.
 
-Set it in `appsettings.json` with an Internet Assigned Numbers Authority (IANA) time zone ID, for example `Europe/Copenhagen`:
+Set it in `appsettings.json` with an Internet Assigned Numbers Authority (IANA) time zone ID, for example `Europe/Copenhagen`. A Windows time zone ID, such as `Romance Standard Time`, also works:
 
 {% code title="appsettings.json" %}
 ```json

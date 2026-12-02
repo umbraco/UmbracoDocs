@@ -20,7 +20,7 @@ Report problems and missing features on the [Umbraco Commerce issue tracker](htt
 
 ## What it does
 
-Umbraco Commerce AI registers 20 read-only tools with [Umbraco AI](https://docs.umbraco.com/ai-in-umbraco). The tools are grouped under one tool scope, **Commerce (Read)**. Any agent granted that scope can use them to answer questions about your store. See [Tools](tools.md) for the full list and what each tool answers.
+Umbraco Commerce AI registers read-only tools with [Umbraco AI](https://docs.umbraco.com/ai-in-umbraco). The tools are grouped under one tool scope, **Commerce (Read)**. Any agent granted that scope can use them to answer questions about your store. See [Tools](tools.md) for the full list and what each tool answers.
 
 Every tool checks that the signed-in user has access to the **Commerce** section and to the store being asked about. The Copilot sees the same stores the user sees in the backoffice. See [Permissions and Customer Data](permissions-and-customer-data.md) for details.
 
@@ -52,6 +52,7 @@ Umbraco Commerce AI follows the Umbraco major version. Use the package version t
 | `Umbraco.AI`                         | The **AI** section, where you set up connections, profiles, and agents.                       |
 | `Umbraco.AI.Agent.Copilot.Workspace` | The **Copilot** section, where you chat with an agent.                                        |
 | An Umbraco AI provider package       | The connection to your AI provider, for example `Umbraco.AI.Anthropic` or `Umbraco.AI.OpenAI`. |
+| `Umbraco.AI.Agent.Copilot`           | Optional. The **Copilot** sidebar next to the content or media item you're editing. See [Contextual Copilot](https://docs.umbraco.com/ai-in-umbraco/add-ons/agent-copilot). |
 
 `Umbraco.AI`, `Umbraco.AI.Agent.Copilot.Workspace`, and the provider package are not dependencies of `Umbraco.Commerce.AI`. Install them alongside it, or the **AI** and **Copilot** sections don't appear.
 

@@ -4,7 +4,7 @@ description: The full set of read-only tools Umbraco Commerce AI makes available
 
 # Tools
 
-Umbraco Commerce AI ships 20 read-only tools, grouped under the **Commerce (Read)** tool scope. The scope's alias is `commerce-read`. An agent with this scope can read stores, orders, customers, products, stock, discounts, gift cards, and store configuration. It cannot create, change, or delete anything.
+Umbraco Commerce AI ships read-only tools, grouped under the **Commerce (Read)** tool scope. The scope's alias is `commerce-read`. An agent with this scope can read stores, orders, customers, products, stock, discounts, gift cards, and store configuration. It cannot create, change, or delete anything.
 
 Every tool name starts with `commerce_`, so the tools don't collide with tools from Umbraco AI or other packages. Each tool checks that the signed-in user has access to the **Commerce** section and to the store being asked about.
 
@@ -23,7 +23,7 @@ You don't need to name tools when you ask a question. The AI model picks a tool 
 | Tool                                      | Returns                                                                                                  | Answers questions like                        |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | `commerce_get_store_pulse`                | Revenue, orders, average order value, cart conversion, and refund rate, against the previous period.     | "How's the shop doing this week?"             |
-| `commerce_get_conversion_and_abandonment` | Carts created, carts reaching checkout, and carts ordered, and how carts sent a recovery email converted. | "What's my cart abandonment rate?"            |
+| `commerce_get_conversion_and_abandonment` | Carts created, reaching checkout, and ordered, including how carts sent a recovery email converted. | "What's my cart abandonment rate?"            |
 | `commerce_get_refund_insights`            | The refund rate against the previous period, and up to 10 products with the highest refund rates, with their top reason.      | "What's my refund rate and why are people refunding?" |
 
 ## Orders
