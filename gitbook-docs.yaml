@@ -490,6 +490,5 @@ site:
                   key: space-49
                   title: 17.latest (LTS)
                   path: 17.latest
-                  draft: true
                   content:
                     directory: ./17/umbraco-commerce-ai
