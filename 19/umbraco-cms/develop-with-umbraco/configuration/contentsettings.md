@@ -125,11 +125,17 @@ This setting can be used to set a custom image path to replace the Umbraco logo 
 
 ### Backoffice logo (alternative)
 
-This setting can be used to set a custom image path for the alternative backoffice logo. The alternative logo is shown on light backgrounds. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/logo_blue.svg`.
+This setting can be used to set a custom image path for the alternative backoffice logo. The alternative logo is shown on light-themed screens, such as the installer and the backoffice error screen. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/logo_blue.svg`.
+
+This logo is also shown on the page displayed when a site has no published content.
 
 ### Login background image
 
-You can specify your own background image for the login screen here. The image will automatically get an overlay to match backoffice colors. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/login.jpg`.
+You can specify your own background image for the login screen here. Decorative curves are shown on top of the image. To recolor or hide them, see the [Custom CSS](../../model-your-content/content-types-and-structure/backoffice/login.md#custom-css) section of the Login screen article.
+
+On screens narrower than 900px, the image is hidden and the `LoginLogoImageAlternative` logo is shown on a plain background instead.
+
+This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/login.jpg`.
 
 ### Login logo image
 
@@ -148,6 +154,8 @@ This setting customizes the markup that renders the preview badge when previewin
 * `{2}`: the key of the previewed content item.
 * `{3}`: a `nonce` attribute for the current request, or an empty string when no nonce is available.
 
+The `{3}` placeholder renders as ` nonce="…"`, including the leading space. Place it directly after the tag name, without a space, for example `<script{3}`.
+
 The default markup is:
 
 ```html
@@ -155,9 +163,7 @@ The default markup is:
 <umb-website-preview path="{0}" url="{1}" unique="{2}"></umb-website-preview>
 ```
 
-{% hint style="info" %}
-If your site uses a nonce-based Content Security Policy, keep `{3}` on any `<script>` tag in custom markup. Otherwise, the policy blocks the badge. For more information, see the [Content Security Policy (CSP) nonces](../../run-in-production/infrastructure-and-ops/health-check/guides/contentsecuritypolicy.md#csp-nonces) section.
-{% endhint %}
+To turn off the preview badge, set the value to an empty string. If a custom value does not include `{3}`, Umbraco logs a warning at startup.
 
 ### Resolve URLs from text string
 
