@@ -504,3 +504,9 @@ site:
               title: Commerce AI
               icon: basket-shopping-simple
               url: https://docs.umbraco.com/commerce-ai
+            - type: external-link
+              key: external-link-2
+              title: Engage AI
+              icon: handshake-angle
+              url: https://docs.umbraco.com/engage-ai
+              draft: true
