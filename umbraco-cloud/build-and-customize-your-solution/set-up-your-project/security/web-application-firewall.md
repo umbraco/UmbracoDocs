@@ -282,10 +282,13 @@ The response shows which step stopped a request. This helps when someone reports
 
 A 403 response without these signs comes from your site or from another setting.
 
-## WAF settings under Transport Security
+## Earlier firewall settings
 
-The earlier WAF settings are found under **Security** -> **Transport Security**: Web Application Firewall, WAF sensitivity, and Managed Challenge. The Web Application Firewall setting there has been on by default since November 2024.
+On 3 December 2026, the earlier firewall settings moved to the Web Application Firewall page:
 
-These settings keep working next to the Web Application Firewall page. A request is checked against both.
+* The WAF settings under **Security** -> **Transport Security**: WAF, WAF Sensitivity, Managed Challenge, Continent Managed Challenge, and Bot Protection Sensitivity. They are now Managed Block and Challenge on each domain.
+* The IP filter under **Security** -> **Management API Security**. It is now the Allow list and Block on the deployment address.
+
+You can no longer change these settings on the earlier pages. On 4 January 2027, they are removed from those pages. The HTTP/2, TLS, and cipher settings stay under **Transport Security**.
 
 Learn more in the [Managing Transport Security](managing-transport-security.md) article.

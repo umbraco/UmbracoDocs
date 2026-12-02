@@ -22,6 +22,6 @@ You choose who is challenged or blocked by continent, country, path, verified bo
 * **Test a visitor.** Preview what your settings do to a request.
 * **Pause protection.** Let every request through on one domain while your settings are kept.
 
-The WAF settings under **Transport Security** keep working next to the new page.
+The WAF settings under **Transport Security** and the IP filter under **Management API Security** moved to the new page. You can no longer change them on the earlier pages. On 4 January 2027, they are removed from those pages.
 
 For more details, see the [Web Application Firewall](../../build-and-customize-your-solution/set-up-your-project/security/web-application-firewall.md) documentation.
