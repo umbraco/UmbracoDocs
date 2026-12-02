@@ -484,7 +484,6 @@ site:
                   title: 18.latest
                   path: 18.latest
                   default: true
-                  draft: true
                   content:
                     directory: ./18/umbraco-commerce-ai
                 - type: space
