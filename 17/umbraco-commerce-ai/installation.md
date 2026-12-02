@@ -100,13 +100,16 @@ A profile picks the model the agent uses. See [Profiles](https://docs.umbraco.co
 5. Under **AI Profile**, select the profile from Step 5. You can also leave it empty to use the default chat profile.
 6.  Enter the **Instructions**. Instructions are required. They define the agent's role and tone, and they shape every answer. A minimal starting point:
 
-    {% code title="Instructions" overflow="wrap" %}
-    ```text
-    You are a read-only assistant for Umbraco Commerce. Use the Commerce tools to answer questions about the store, never invent numbers, and always say which store and period an answer is about.
-    ```
-    {% endcode %}
+{% code title="Instructions" overflow="wrap" %}
 
-    For fuller Instructions, see [Example: A Commerce Assistant Agent](example-commerce-assistant-agent.md).
+```text
+You are a read-only assistant for Umbraco Commerce. Use the Commerce tools to answer questions about the store, never invent numbers, and always say which store and period an answer is about.
+```
+
+{% endcode %}
+
+For fuller Instructions, see [Example: A Commerce Assistant Agent](example-commerce-assistant-agent.md).
+
 7. Click **Save**.
 
 ![The agent's Settings tab with Description, AI Profile, Contexts, and Instructions](.gitbook/assets/agent-settings.png)
