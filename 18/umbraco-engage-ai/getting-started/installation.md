@@ -7,19 +7,29 @@ description: Install Umbraco Engage AI and set up an agent for the Copilot to us
 ## Prerequisites
 
 * Umbraco CMS with Umbraco Engage 18.1.0 or newer, installed and licensed.
-* Umbraco.AI installed, with an API key from your AI provider of choice (for example Anthropic, DeepSeek, or OpenAI).
+* Umbraco.AI 18.8.1 or later on 18.x installed, with an API key from your AI provider of choice (for example Anthropic, DeepSeek, or OpenAI).
 
 ## Step 1: Install the packages
 
+Give every package a version from your Umbraco major. Without a version, `dotnet add package` can pick a version for another Umbraco major, and the restore fails.
+
 {% code title="Terminal" %}
 ```bash
-dotnet add package Umbraco.AI.Agent.Startup
-dotnet add package Umbraco.AI.Agent.Copilot
-dotnet add package Umbraco.Engage.AI
+dotnet add package Umbraco.AI.Agent.Startup --version 18.4.4
+dotnet add package Umbraco.AI.Agent.Copilot --version 18.2.2
+dotnet add package Umbraco.Engage.AI --version 18.0.0
 ```
 {% endcode %}
 
-Add `Umbraco.AI.Agent.Copilot.Workspace` too if you also want agents available from Copilot Workspace (see Step 6).
+Any later version on the same major works too.
+
+Add `Umbraco.AI.Agent.Copilot.Workspace` too if you also want agents available from Copilot Workspace (see Step 6):
+
+{% code title="Terminal" %}
+```bash
+dotnet add package Umbraco.AI.Agent.Copilot.Workspace --version 18.3.3
+```
+{% endcode %}
 
 Restart your application to run the database migrations.
 
