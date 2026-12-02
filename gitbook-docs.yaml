@@ -369,7 +369,6 @@ site:
                   key: space-50
                   title: 18.latest
                   path: 18.latest
-                  draft: true
                   content:
                     directory: ./18/umbraco-engage-ai
             - type: section
@@ -497,6 +496,7 @@ site:
                   title: Engage AI 17.latest (LTS)
                   path: engage-ai
                   default: true
+                  draft: true
                   content:
                     directory: ./17/umbraco-engage-ai
             - type: external-link
@@ -509,4 +509,3 @@ site:
               title: Engage AI
               icon: handshake-angle
               url: https://docs.umbraco.com/engage-ai
-              draft: true
