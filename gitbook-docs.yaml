@@ -495,7 +495,5 @@ site:
             - type: external-link
               key: external-link-1
               title: Commerce AI
-              description: Umbraco Commerce AI Addon
               icon: basket-shopping-simple
               url: https://docs.umbraco.com/commerce-ai
-              draft: true
