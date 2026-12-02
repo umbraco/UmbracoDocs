@@ -493,4 +493,4 @@ site:
                   path: 17.latest-lts
                   draft: true
                   content:
-                    directory: ./commerce-ai/17.latest-lts
+                    directory: ./17/umbraco-commerce-ai
