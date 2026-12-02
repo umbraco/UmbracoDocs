@@ -365,25 +365,6 @@ site:
                   default: true
                   content:
                     directory: ./17/umbraco-engage-ai
-            - type: section
-              key: section-21
-              title: Commerce AI
-              path: commerce-ai
-              icon: basket-shopping-simple
-              children:
-                - type: space
-                  key: space-48
-                  title: 18.latest
-                  path: 18.latest
-                  default: true
-                  content:
-                    directory: ./18/umbraco-commerce-ai
-                - type: space
-                  key: space-49
-                  title: 17.latest (LTS)
-                  path: 17.latest
-                  content:
-                    directory: ./17/umbraco-commerce-ai
     - type: section-group
       key: section-group-2
       title: Community & Project
@@ -492,3 +473,22 @@ site:
                   default: true
                   content:
                     directory: ./17/umbraco-engage-ai
+            - type: section
+              key: section-21
+              title: Commerce AI
+              path: commerce-ai
+              icon: basket-shopping-simple
+              children:
+                - type: space
+                  key: space-48
+                  title: 18.latest
+                  path: 18.latest
+                  default: true
+                  content:
+                    directory: ./18/umbraco-commerce-ai
+                - type: space
+                  key: space-49
+                  title: 17.latest (LTS)
+                  path: 17.latest
+                  content:
+                    directory: ./17/umbraco-commerce-ai
