@@ -486,4 +486,4 @@ site:
                   default: true
                   draft: true
                   content:
-                    directory: ./commerce-ai
+                    directory: ./18/umbraco-commerce-ai
