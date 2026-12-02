@@ -488,7 +488,7 @@ site:
             - type: section
               key: section-20
               title: Engage AI
-              path: engage-ai
+              path: ai-engage-ai
               description: ""
               icon: handshake-angle
               children:
