@@ -10,7 +10,7 @@ This article walks you through installing Umbraco Commerce AI and setting up a r
 
 ## Prerequisites
 
-* Umbraco CMS 17 or 18 with Umbraco Commerce installed and licensed. See [Requirements](README.md#requirements) for the minimum versions.
+* Umbraco CMS 17 with Umbraco Commerce installed and licensed. See [Requirements](README.md#requirements) for the minimum versions.
 * An API key from an AI provider supported by Umbraco AI, for example Anthropic or OpenAI.
 
 ## Step 1: Install the packages
@@ -19,8 +19,6 @@ Install Umbraco Commerce AI together with Umbraco AI, the Copilot Workspace, and
 
 Give every package a version from your Umbraco major. Without a version, `dotnet add package` can pick a version for another Umbraco major, and the restore fails.
 
-{% tabs %}
-{% tab title="Umbraco 17" %}
 {% code title="Terminal" %}
 ```bash
 dotnet add package Umbraco.Commerce.AI --version 17.0.0-beta1
@@ -29,19 +27,6 @@ dotnet add package Umbraco.AI.Agent.Copilot.Workspace --version 17.3.3
 dotnet add package Umbraco.AI.Anthropic --version 17.1.5
 ```
 {% endcode %}
-{% endtab %}
-
-{% tab title="Umbraco 18" %}
-{% code title="Terminal" %}
-```bash
-dotnet add package Umbraco.Commerce.AI --version 18.0.0-beta1
-dotnet add package Umbraco.AI --version 18.8.2
-dotnet add package Umbraco.AI.Agent.Copilot.Workspace --version 18.3.3
-dotnet add package Umbraco.AI.Anthropic --version 18.1.5
-```
-{% endcode %}
-{% endtab %}
-{% endtabs %}
 
 Any later version on the same major works too. `Umbraco.AI.Agent.Copilot.Workspace` uses its own version numbers.
 

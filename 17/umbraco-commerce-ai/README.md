@@ -34,15 +34,15 @@ Every tool checks that the signed-in user has access to the **Commerce** section
 
 ## Requirements
 
-Umbraco Commerce AI follows the Umbraco major version. Use the package version that matches your site.
+Umbraco Commerce AI follows the Umbraco major version. For Umbraco 17, you need:
 
-| Requirement                          | Umbraco 17                | Umbraco 18                |
-| ------------------------------------ | ------------------------- | ------------------------- |
-| `Umbraco.Commerce.AI`                | `17.0.0-beta1`            | `18.0.0-beta1`            |
-| Umbraco Commerce                     | 17.3.0 or later on 17.x   | 18.2.0 or later on 18.x   |
-| `Umbraco.AI`                         | 17.8.2 or later on 17.x   | 18.8.2 or later on 18.x   |
-| `Umbraco.AI.Agent.Copilot.Workspace` | 17.3.3 or later on 17.x   | 18.3.3 or later on 18.x   |
-| An Umbraco AI provider package       | 17.x                      | 18.x                      |
+| Requirement                          | Version                 |
+| ------------------------------------ | ----------------------- |
+| `Umbraco.Commerce.AI`                | `17.0.0-beta1`          |
+| Umbraco Commerce                     | 17.3.0 or later on 17.x |
+| `Umbraco.AI`                         | 17.8.2 or later on 17.x |
+| `Umbraco.AI.Agent.Copilot.Workspace` | 17.3.3 or later on 17.x |
+| An Umbraco AI provider package       | 17.x                    |
 
 ## Packages
 
