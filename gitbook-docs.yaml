@@ -487,3 +487,10 @@ site:
                   draft: true
                   content:
                     directory: ./18/umbraco-commerce-ai
+                - type: space
+                  key: space-49
+                  title: 17.latest (LTS)
+                  path: 17.latest-lts
+                  draft: true
+                  content:
+                    directory: ./commerce-ai/17.latest-lts
