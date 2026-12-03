@@ -67,6 +67,8 @@ These properties are shared by all agent types:
 | ---------------------- | ---------------------------------------------- |
 | `Instructions`         | System prompt defining agent behavior          |
 | `ContextIds`           | AI Contexts to inject                          |
+| `MemoryMode`           | How much memory the agent uses: `Off` (default), `Work`, or `WorkAndPerson`. See [Agent Memory](memory.md) |
+| `IncludePersonalContext` | Whether the agent loads each user's [personal context](../../concepts/personal-context.md). Defaults to `true` |
 | `AllowedToolIds`       | Explicit tool permissions                      |
 | `AllowedToolScopeIds`  | Scope-based tool permissions                   |
 | `OutputSchema`         | Optional JSON Schema constraining output       |
@@ -217,6 +219,7 @@ Every change to an agent creates a new version:
 - [Instructions](instructions.md) - Configuring standard agent behavior
 - [Workflows](workflows.md) - Creating orchestrated agent workflows
 - [Permissions](permissions.md) - Tool permissions and user group overrides
+- [Agent Memory](memory.md) - Let agents remember facts between chats
 - [Streaming](streaming.md) - SSE event handling
 - [Scopes](scopes.md) - Categorizing agents
 - [Frontend Tools](frontend-tools.md) - Defining tools

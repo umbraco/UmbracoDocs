@@ -40,6 +40,11 @@ public class AISettings : IAIAuditableEntity
     [AISetting]
     public AIDisclosureNoticeMode DisclosureNoticeMode { get; set; } = AIDisclosureNoticeMode.Always;
 
+    [AISetting]
+    public bool PersonalContextEnabled { get; set; } = true;
+
+    public IDictionary<string, object?> AdditionalValues { get; set; } = new Dictionary<string, object?>();
+
     // Audit properties
     public DateTime DateCreated { get; internal set; }
     public DateTime DateModified { get; internal set; }
@@ -60,6 +65,8 @@ public class AISettings : IAIAuditableEntity
 | `DefaultSpeechToTextProfileId` | `Guid?`    | Default profile for speech-to-text operations |
 | `ClassifierChatProfileId`      | `Guid?`    | Optional profile for classification tasks (falls back to default chat) |
 | `DisclosureNoticeMode`         | `AIDisclosureNoticeMode` | How the AI-generated notice is shown: `Always` (default), `Dismissible`, or `Off` |
+| `PersonalContextEnabled`       | `bool`   | Whether prompts and agents can load a user's personal context. Defaults to `true` |
+| `AdditionalValues`             | `IDictionary<string, object?>` | Values of add-on settings, keyed by the key their `AISettingDefinition` registers |
 | `DateCreated`               | `DateTime` | When settings were first created         |
 | `DateModified`              | `DateTime` | When settings were last modified         |
 | `CreatedByUserId`           | `Guid?`    | User who created                         |
@@ -70,6 +77,7 @@ public class AISettings : IAIAuditableEntity
 - Settings use a singleton pattern with a fixed ID
 - The `[AISetting]` attribute marks properties that are persisted to the database
 - Settings are not versionable
+- Reads of `AdditionalValues` return registered keys only. Saves change the keys present and leave other stored settings alone
 
 ## Example
 
@@ -93,3 +101,4 @@ await _settingsService.SaveSettingsAsync(settings);
 
 - [IAISettingsService](../services/ai-settings-service.md) - Settings service
 - [Settings Concept](../../concepts/settings.md) - Settings concepts
+- [Add-on Settings](../../extending/settings/README.md) - Register your own settings
