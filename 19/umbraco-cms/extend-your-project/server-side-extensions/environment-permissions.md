@@ -17,7 +17,7 @@ Environment permissions are enforced by the Management API. Backoffice support i
 * **Configurators** deny permissions. Everything is permitted until a configurator denies it. A denial can't be lifted by another configurator.
 * **The Management API** rejects a request that needs a denied permission with a `403 Forbidden` response. The response has an `Umb-Denied-Permission` header naming the denied verb.
 
-Environment permissions are built once, at startup. A setting a configurator reads is evaluated at that point, and changing it requires a restart.
+Environment permissions are built once, at startup. Changing a setting that a configurator reads requires a restart.
 
 Verbs are matched exactly, including case, so a misspelled verb denies nothing.
 
@@ -36,7 +36,7 @@ Umbraco includes a configurator that applies in the `Production` [runtime mode](
 * `Umb.PartialView.Update`
 * `Umb.PartialView.Delete`
 
-Deleting a template is still permitted. Deleting removes only the database record and leaves the file. A template removed from the code can then be cleaned up on the environments it was deployed to. A partial view is only its file, so deleting a partial view is denied.
+Deleting a template is still permitted. Deleting removes only the database record and leaves the file. When you remove a template's file from your code, delete the template in the backoffice on each environment it was deployed to. This removes the template that remains in the database. A partial view is only its file, so deleting a partial view is denied.
 
 ## Denying permissions
 
