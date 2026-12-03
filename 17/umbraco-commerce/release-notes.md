@@ -18,6 +18,18 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 This section contains the release notes for Umbraco Commerce 17 including all changes for this version.
 
+#### 17.3.1 (2nd Dec 2026)
+
+* Fixed the customer upgrade creating duplicate customers for emails that already had one, and merged the duplicates it created [#929](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/929)
+* Fixed variant stock always reading 0 [#933](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/933)
+* Fixed a finalized order with a discount moving to an error state when a payment callback adds payment details [#928](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/928)
+* Fixed reading customers or gift cards cancelling other changes saved at the same time [#931](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/931)
+* Fixed the Storefront API order endpoints returning an error instead of "not found" for an order that doesn't exist [#930](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/930)
+* Fixed the Zero Value payment provider finalizing orders that still had an amount to pay
+* Added a loading state to the Export dialog, which now stays open with an error when an export fails [#935](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/935)
+* Fixed the Export and Print dialogs choosing the first language instead of the site's default language [#936](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/936)
+* Fixed some backoffice screens showing no error when they can't load their data [#937](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/937)
+
 #### 17.3.0 (23rd Nov 2026)
 
 * Added customer methods to `IUmbracoCommerceApi` and a new Umbraco.Commerce.Testing package with builders that make Commerce models easier to use in unit tests [#914](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/914)
