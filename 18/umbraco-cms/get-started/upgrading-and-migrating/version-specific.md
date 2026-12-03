@@ -267,7 +267,7 @@ The old `MasterTemplate…` members are retained as `[Obsolete]` shims and will 
 
 **`HideBackOfficeLogo` content setting removed**
 
-The `HideBackOfficeLogo` option has been removed from `ContentSettings`. Remove any entries for it from `appsettings.json`.
+The `HideBackOfficeLogo` setting has had no effect since Umbraco 14 and was obsoleted in Umbraco 15.2. It has now been removed from `ContentSettings`, so remove any code that references `ContentSettings.HideBackOfficeLogo`. An entry left in `appsettings.json` is ignored and can be deleted.
 
 **`EnableMediaRecycleBinProtection` now defaults to `true`**
 
