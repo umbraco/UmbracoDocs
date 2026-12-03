@@ -20,12 +20,13 @@ The settings are split across the **General**, **Configuration**, **Notification
 The Workflow settings are available only to users with access to the **Settings** section. If any settings are hidden or read-only, a message will be displayed at the top of the tab. Settings are hidden or made read-only in `appsettings.json`. For more information, see the [Configuration](configuration.md) article.
 {% endhint %}
 
-![Workflow settings](../.gitbook/assets/workflow-settings-v14.png)
+![Workflow settings](../.gitbook/assets/workflow-settings.png)
 
 ## General Settings
 
 The **General** tab contains the following settings:
 
+* **Administrators** - The users who are Workflow administrators. Workflow administrators have full control over workflow approvals and can act on tasks outside their approval group membership.
 * **Flow type** - Determines the approval flow progress. These options manage how the Change Author is included in the workflow:
   * **Explicit** - All steps of the workflow must be completed, and all users will be notified of tasks (including the Change Author).
   * **Implicit** - All steps where the original Change Author is _not_ a member of the group must be completed. Steps where the original Change Author is a member of the approving group will be completed automatically and noted in the workflow history as not required.
@@ -37,6 +38,10 @@ The **General** tab contains the following settings:
 * **Rejection resets approvals** - When true, and the approval threshold is Most or All, rejecting a task resets the previous approvals for the workflow stage.
 * **Allow configuring approval threshold** - Enables setting the approval threshold for any stage of a workflow (on a content node or Document Type).
 * **Lock active content** - Determines how the content in a workflow should be managed. Set to `true` or `false` depending on whether the approval group responsible for the active workflow step should make modifications to the content. Content is locked after the first approval in the workflow - until then, the content can be edited as normal.
+* **Lock scheduled content** - Determines whether content can be edited while a scheduled publish is pending. Locked content cannot be edited until the scheduled release date has passed. Workflow administrators can release the lock.
+  * **None** - Scheduled content is not locked. This is the default.
+  * **Workflow** - Content scheduled through a workflow approval is locked.
+  * **All** - All scheduled content is locked, including schedules not created by Workflow.
 * **Administrators can edit** - Set to true to allow administrators to edit content at any stage of the workflow, ensuring flexibility and control over the content approval process.
 * **Mandatory comments** - Set to true to require comments when approving workflows. Comments are always required when submitting changes for approval, and are always optional for admin users.
 * **Allow attachments** - Provide an attachment (such as a supporting document or enable referencing a media item) when initiating a workflow. This feature is useful when a workflow requires supporting documentation.
@@ -60,10 +65,10 @@ To add an approval group to the workflow:
 1. Go to the **Configuration** tab.
 2. Click **Choose** in the **New node approval flow** section.
 
-    ![New Node Approval Flow](../.gitbook/assets/new-node-approval-flow-v14.png)
+    ![New Node Approval Flow](../.gitbook/assets/new-node-approval-flow.png)
 3. Select an **approval group** to add to the workflow.
 
-    ![Add Workflow Approval Groups](../.gitbook/assets/add-approval-flow-v14.png)
+    ![Add Workflow Approval Groups](../.gitbook/assets/add-approval-flow.png)
 4. Click **Submit**.
 
 When you click on the approval group, you are presented with different configuration options for that group. For more information on the approval group settings, see the [Approval Groups](../workflow-section/approval-groups.md#approval-groups-settings) article.
@@ -81,11 +86,11 @@ To exclude a node from the workflow process:
 1. Go to the **Configuration** tab.
 2. Click **Choose** in the **Exclude nodes** section.
 
-![Exclude Nodes](../.gitbook/assets/exclude-nodes-v14.png)
+![Exclude Nodes](../.gitbook/assets/exclude-nodes.png)
 
 3. Select the **Content node** from the Content tree.
 
-![Select Content Node](../.gitbook/assets/select-content-from-tree-v14.png)
+![Select Content Node](../.gitbook/assets/select-content-from-tree.png)
 
 4. Click **Choose**.
 
@@ -97,10 +102,16 @@ To add a Document Type approval flow:
 
 1. Go to the **Configuration** tab.
 2. Click **Add** in the **Document Type approval flows** section.
+
+![Document Type Approval Flows](../.gitbook/assets/doc-type-approval-flows.png)
+
 3. Select a **Document Type** and click **Choose**.
 4. Select a **Language** from the drop-down list. This option is shown only for Document Types that vary by culture.
 5. Click **Choose** in the **Approval groups** box and select the approval groups.
 6. Click **Add condition** to add a condition to the workflow process.
+
+![Configure Document Type Approval Flow Settings](../.gitbook/assets/add-doc-type-approval-flows-settings.png)
+
 7. Click **Submit**.
 
 To edit a Document Type approval flow:
@@ -113,6 +124,10 @@ To edit a Document Type approval flow:
 
 To remove a Document Type approval flow, click **Remove** next to the Document Type.
 
+### Conditional stages
+
+A conditional stage is included in the workflow only when a specific property has changed. Each condition reads **Include** [approval group] **when** [property] **has changed**. A stage can have more than one condition.
+
 ## Notifications Settings
 
 Umbraco Workflow uses Notifications to allow you to configure email notifications for all workflow activities for the backoffice.
@@ -122,11 +137,11 @@ From **Content Approvals** in the **Settings** section, the **Notifications** ta
 * **Send notifications:** If you wish to send email notifications to approval groups, you can enable it here. If your users are active in the backoffice, email notifications might not be required.
 * **Workflow email:** Provide a sender address for email notifications. This is a mandatory field.
 * **Reminder delay (days):** Set a delay in days for sending reminder emails for outstanding workflow processes. Set to 0 to disable reminder emails.
-* **Edit site URL:** The URL for the editing environment (including schema - http\[s]). This is a mandatory field.
-* **Site URL:** The URL for the public website (including schema - http\[s]). This is a mandatory field.
+* **Edit site URL:** The URL for the editing environment, including the scheme (`http://` or `https://`). This is a mandatory field.
+* **Site URL:** The URL for the public website, including the scheme (`http://` or `https://`). This is a mandatory field.
 * [**Email templates**](#email-templates)**:** Configure which users receive emails for which workflow actions and modify the templates for those emails.
 
-![Notifications tab in the Content approvals settings](../.gitbook/assets/Notifications-tab-v14.png)
+![Notifications tab in the Content approvals settings](../.gitbook/assets/notifications-tab.png)
 
 ## Notifications Overview
 

@@ -27,6 +27,7 @@ The Workflow settings are available only to users with access to the **Settings*
 
 The **General** tab contains the following settings:
 
+* **Administrators** - The users who are Workflow administrators. Workflow administrators have full control over workflow approvals and can act on tasks outside their approval group membership.
 * **Flow type** - Determines the approval flow progress. These options manage how the Change Author is included in the workflow:
   * **Explicit** - All steps of the workflow must be completed, and all users will be notified of tasks (including the Change Author).
   * **Implicit** - All steps where the original Change Author is _not_ a member of the group must be completed. Steps where the original Change Author is a member of the approving group will be completed automatically and noted in the workflow history as not required.
@@ -38,6 +39,10 @@ The **General** tab contains the following settings:
 * **Rejection resets approvals** - When true, and the approval threshold is Most or All, rejecting a task resets the previous approvals for the workflow stage.
 * **Allow configuring approval threshold** - Enables setting the approval threshold for any stage of a workflow (on a content node or Document Type).
 * **Lock active content** - Determines how the content in a workflow should be managed. Set to `true` or `false` depending on whether the approval group responsible for the active workflow step should make modifications to the content. Content is locked after the first approval in the workflow - until then, the content can be edited as normal.
+* **Lock scheduled content** - Determines whether content can be edited while a scheduled publish is pending. Locked content cannot be edited until the scheduled release date has passed. Workflow administrators can release the lock.
+  * **None** - Scheduled content is not locked. This is the default.
+  * **Workflow** - Content scheduled through a workflow approval is locked.
+  * **All** - All scheduled content is locked, including schedules not created by Workflow.
 * **Administrators can edit** - Set to true to allow administrators to edit content at any stage of the workflow, ensuring flexibility and control over the content approval process.
 * **Mandatory comments** - Set to true to require comments when approving workflows. Comments are always required when submitting changes for approval, and are always optional for admin users.
 * **Allow attachments** - Provide an attachment (such as a supporting document or enable referencing a media item) when initiating a workflow. This feature is useful when a workflow requires supporting documentation.
@@ -105,6 +110,10 @@ To edit a Document Type approval flow:
 
 To remove a Document Type approval flow, click **Remove** next to the Document Type and confirm.
 
+### Conditional stages
+
+A conditional stage is included in the workflow only when a specific property has changed. Each condition reads **Include** [approval group] **when** [property] **has changed**. A stage can have more than one condition.
+
 ### Exclude Nodes
 
 Nodes and their descendants selected here are excluded from the workflow process and will be published as per the configured Umbraco user permissions. This feature requires a license.
@@ -131,8 +140,8 @@ From **Content Approvals** in the **Settings** section, the **Notifications** ta
 * **Send notifications:** If you wish to send email notifications to approval groups, you can enable it here. If your users are active in the backoffice, email notifications might not be required.
 * **Workflow email:** Provide a sender address for email notifications. This is a mandatory field.
 * **Reminder delay (days):** Set a delay in days for sending reminder emails for outstanding workflow processes. Set to 0 to disable reminder emails.
-* **Edit site URL:** The URL for the editing environment (including schema - http\[s]). This is a mandatory field.
-* **Site URL:** The URL for the public website (including schema - http\[s]). This is a mandatory field.
+* **Edit site URL:** The URL for the editing environment, including the scheme (`http://` or `https://`). This is a mandatory field.
+* **Site URL:** The URL for the public website, including the scheme (`http://` or `https://`). This is a mandatory field.
 * [**Email templates**](#email-templates)**:** Configure which users receive emails for which workflow actions and modify the templates for those emails.
 
 ![Notifications tab in the Content approvals settings](../.gitbook/assets/notifications-tab.png)
