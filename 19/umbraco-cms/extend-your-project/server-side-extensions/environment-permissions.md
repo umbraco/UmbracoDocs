@@ -132,7 +132,7 @@ The `DeniedPermissions` property lists every denied verb. Any other verb is perm
 
 ## Protecting your own API endpoints
 
-Your code can add Management API endpoints that make changes a site may need to lock. You can protect these endpoints the same way Umbraco's controllers are protected. Most endpoints don't need this.
+Your code can add Management API endpoints that make changes a site may need to lock. You can protect these endpoints the same way Umbraco's controllers are protected. Most endpoints don't need this protection.
 
 An endpoint can make a change that Umbraco already has a permission for, such as creating a Document Type. Use Umbraco's verb for that change, so the same denial applies. For other changes, use verbs of your own.
 
