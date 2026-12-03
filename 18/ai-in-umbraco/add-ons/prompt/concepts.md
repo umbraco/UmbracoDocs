@@ -28,6 +28,7 @@ A prompt is a reusable template that defines instructions for an AI operation. P
 | `Tags`                 | Organization tags                                              |
 | `IsActive`             | Whether the prompt is available                                |
 | `IncludeEntityContext` | Include entity info in system message                          |
+| `IncludePersonalContext` | Add the user's [personal context](../../concepts/personal-context.md). Off by default |
 | `OptionCount`          | Number of result options (0 = informational, 1 = single, 2+)   |
 | `DisplayMode`          | Where the prompt is shown (`PropertyAction` or `TipTapTool`)   |
 | `Scope`                | Allow/deny rules for where the prompt runs                     |
@@ -78,6 +79,14 @@ Each rule can match against content type aliases, property aliases, and/or prope
 {% hint style="warning" %}
 A prompt with no scope (or with no allow rules) is not allowed to run anywhere. See [Scoping](scoping.md) for full details.
 {% endhint %}
+
+## Personal Context
+
+**Include Personal Context** adds the signed-in user's own AI Contexts and resources to the prompt run. It is off by default, so existing prompts don't change. Leave it off for prompts with a fixed output format.
+
+![The prompt editor with the Include Personal Context toggle](../../.gitbook/assets/prompt-include-personal-context.png)
+
+The toggle is on the prompt's **Settings** view, next to **Include Entity Context**. A user's personal context never deploys. See [Personal Context](../../concepts/personal-context.md).
 
 ## Version History
 

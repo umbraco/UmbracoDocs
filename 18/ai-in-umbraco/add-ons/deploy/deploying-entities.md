@@ -95,10 +95,17 @@ data/Revision/umbraco-ai-settings__ai-settings_abcd1234.uda
 - Default Image Generation profile reference (optional, experimental)
 - Default Decision profile reference (optional, experimental)
 - Default Extraction profile reference (optional, experimental)
+- AI disclosure notice mode
+- The Personal Context switch
+- Values of add-on settings, such as the Agent Memory switch and the Personal Memory policy
 
 **Dependencies:**
 - Any referenced profiles are deployed first
 - A reference to a profile that is missing on the target, or whose capability doesn't match the setting, is left empty. The import does not fail.
+
+On import, an add-on setting that the target hasn't registered, or whose value has the wrong type, is skipped. The rest still import. A setting that the artifact has no value for keeps the target's value. See [Add-on Settings](../../extending/settings/README.md).
+
+An import that changes AI Settings applies on every server from its next run.
 
 ### Prompts (Requires Umbraco.AI.Prompt.Deploy)
 
@@ -140,6 +147,7 @@ data/Revision/umbraco-ai-agent__content-helper_abcd1234.uda
 - Guardrail IDs
 - Profile reference (if specified)
 - IsActive flag
+- For standard agents, the memory mode and the **Include Personal Context** setting. An artifact with no value for **Include Personal Context** imports as `true`.
 
 **Dependencies:**
 - If linked to a Profile, deploys the Profile first

@@ -33,6 +33,8 @@ POST /umbraco/ai/management/api/v1/agents
         "instructions": "You are a helpful content assistant.\n\nYour role is to help users write and improve content.",
         "allowedToolIds": [],
         "allowedToolScopeIds": ["content-read", "search"],
+        "memoryMode": "off",
+        "includePersonalContext": true,
         "userGroupPermissions": {}
     }
 }
@@ -88,6 +90,8 @@ POST /umbraco/ai/management/api/v1/agents
 | `allowedToolIds`       | string[] | Explicit tool permissions                          |
 | `allowedToolScopeIds`  | string[] | Scope-based tool permissions                       |
 | `outputSchema`         | object   | Optional JSON Schema constraining agent output     |
+| `memoryMode`           | string   | `off` (default), `work`, or `workAndPerson`. See [Agent Memory](../memory.md) |
+| `includePersonalContext` | bool   | Load each user's [personal context](../../../concepts/personal-context.md) (default: `true`) |
 | `userGroupPermissions` | object   | Per-user-group overrides (keyed by group ID)       |
 
 ### Orchestrated Config (`$type: "orchestrated"`)
