@@ -58,7 +58,7 @@ Click **Save** to apply changes on the **General** tab.
 The **Configuration** tab contains the approval flows and excluded nodes. Changes on this tab are saved as soon as you make them. Changing them requires the Workflow **Configuration: Update** user permission.
 
 {% hint style="info" %}
-The **Configuration** tab was added in Umbraco Workflow 17.4.0. In earlier versions, these sections are on the **General** tab*.
+The **Configuration** tab was added in Umbraco Workflow 17.4.0. In earlier versions, these sections are on the **General** tab.
 {% endhint %}
 
 ### New Node Approval Flow
@@ -158,8 +158,8 @@ The `HtmlEmailModel` contains the following fields:
 | ReleaseDate   | DateTime                  | If a scheduled release date exists for the workflow, it is found here.                                            |
 | ExpireDate    | DateTime                  | If a scheduled expiry date exists for the workflow, it is found here.                                             |
 | Summary       | IHtmlString               | A pre-generated representation of the current workflow state.                                                     |
-| CurrentTask   | WorkflowTaskViewModel     | The view model data for the current workflow task. Contains a lot of useful data, best explored via Intellisense. |
-| Instance      | WorkflowInstanceViewModel | The view model data for the current workflow. Best explored via Intellisense.                                     |
+| CurrentTask   | WorkflowTaskViewModel     | The view model data for the current workflow task. Contains a lot of useful data, best explored via IntelliSense. |
+| Instance      | WorkflowInstanceViewModel | The view model data for the current workflow. Best explored via IntelliSense.                                     |
 
 The `HtmlEmailBase` contains the following fields:
 

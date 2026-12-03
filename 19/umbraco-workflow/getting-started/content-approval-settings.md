@@ -71,9 +71,7 @@ To add an approval group to the workflow:
     ![Add Workflow Approval Groups](../.gitbook/assets/add-approval-flow.png)
 4. Click **Submit**.
 
-When you click on the approval group, you are presented with different configuration options for that group. For more information on the approval group settings, see the [Approval Groups](../workflow-section/approval-groups.md#approval-groups-settings) article.
-
-To edit an approval group's settings, click **Edit** next to the group. For more information on the approval group settings, see the [Approval Groups](../workflow-section/approval-groups.md#approval-groups-settings) article.
+To edit an approval group's settings, click **Edit** next to the group. For more information, see the [Approval Groups](../workflow-section/approval-groups.md#approval-groups-settings) article.
 
 To remove an approval group, click **Remove**.
 
