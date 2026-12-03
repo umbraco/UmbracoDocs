@@ -86,7 +86,7 @@ A prompt with no scope (or with no allow rules) is not allowed to run anywhere. 
 
 ![The prompt editor with the Include Personal Context toggle](../../.gitbook/assets/prompt-include-personal-context.png)
 
-The toggle is on the prompt's **Settings** view, next to **Include Entity Context**. A user's personal context never deploys. See [Personal Context](../../concepts/personal-context.md).
+The toggle is on the prompt's **Settings** view, next to **Include Entity Context**. The setting deploys with the prompt. A user's personal context never deploys. See [Personal Context](../../concepts/personal-context.md).
 
 ## Version History
 

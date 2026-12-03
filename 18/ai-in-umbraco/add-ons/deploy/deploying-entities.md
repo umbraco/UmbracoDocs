@@ -121,7 +121,7 @@ data/Revision/umbraco-ai-prompt__article-summarizer_abcd1234.uda
 - Profile reference (if specified)
 - Context IDs and Guardrail IDs
 - Scoping rules
-- Option count, IncludeEntityContext flag, IsActive flag
+- Option count, IncludeEntityContext flag, **Include Personal Context** flag, IsActive flag
 - Tags
 - The user groups that can use the prompt, by alias
 
