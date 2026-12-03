@@ -188,7 +188,7 @@ var nodes = Model.Descendants().Where(x => x.TemplateId > 0 && x.Name.StartsWith
 
 ```csharp
 @* Orders a collection by the property name "title" *@
-var nodes = Model.Children().OrderBy(x => x.GetProperty("title"))
+var nodes = Model.Children().OrderBy(x => x.Value<string>("title"));
 ```
 
 ### .GroupBy
