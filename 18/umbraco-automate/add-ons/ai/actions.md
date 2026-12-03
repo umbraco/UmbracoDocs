@@ -61,6 +61,10 @@ Start nodes and permissions are checked on top of the section. For example, the 
 
 ### Agent access
 
+{% hint style="info" %}
+Checking agent access for the service account is available from Umbraco.AI.Automate 18.3.0.
+{% endhint %}
+
 In Umbraco.AI, an agent can be limited to chosen user groups. An automation runs the agent as the service account of its workspace, so that account must be in one of those groups. The groups of the person who builds the automation don't count.
 
 - The **Agent** picker only lists agents the service account can use.

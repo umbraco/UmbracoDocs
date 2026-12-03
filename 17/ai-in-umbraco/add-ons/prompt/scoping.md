@@ -189,6 +189,10 @@ Scope = new AIPromptScope
 
 ## Limiting a Prompt to User Groups
 
+{% hint style="info" %}
+Limiting a prompt to user groups is available from Umbraco.AI.Prompt 17.5.0.
+{% endhint %}
+
 Scope controls where a prompt runs. The **Access** box controls who can use it. By default, every backoffice user can use every prompt.
 
 To limit a prompt to chosen user groups:

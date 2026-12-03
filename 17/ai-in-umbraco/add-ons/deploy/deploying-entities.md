@@ -165,6 +165,10 @@ If an agent denies tools for a user group that doesn't exist in the target envir
 
 ### User Groups That Can Use an Agent or Prompt
 
+{% hint style="info" %}
+Deploying the user groups of an agent or prompt is available from Umbraco.AI.Agent.Deploy 17.2.0 and Umbraco.AI.Prompt.Deploy 17.1.0.
+{% endhint %}
+
 An agent or prompt can be limited to chosen user groups. Deploy writes these groups by alias, and the import matches each alias to the user group with the same alias on the target site. The deployed list replaces the list on the target site.
 
 {% hint style="warning" %}

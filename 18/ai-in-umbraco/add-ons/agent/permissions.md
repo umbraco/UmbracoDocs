@@ -6,6 +6,8 @@ description: >-
 
 # Permissions
 
+This page covers two kinds of permissions. You can [limit an agent to user groups](#limiting-an-agent-to-user-groups), so only users in those groups can use it. You can also control which tools the agent can run.
+
 Agent tool permissions control which frontend tools a **standard agent** can execute. This system provides fine-grained security to ensure agents only access appropriate functionality.
 
 {% hint style="info" %}
@@ -17,6 +19,10 @@ Tool permissions are configured in the **Governance** tab of the agent workspace
 ![The agent Governance tab showing tool permission configuration](../../.gitbook/assets/agent-governance-tab.png)
 
 ## Limiting an Agent to User Groups
+
+{% hint style="info" %}
+Limiting an agent to user groups is available from Umbraco.AI.Agent 18.5.0.
+{% endhint %}
 
 By default, every backoffice user can use every agent. To limit an agent to chosen user groups:
 

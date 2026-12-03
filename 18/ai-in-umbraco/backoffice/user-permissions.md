@@ -7,12 +7,16 @@ description: >-
 
 Access to the AI section lets a user open it. The AI permissions decide what they can change once they are there. You set them per user group, next to every other user group permission.
 
+{% hint style="info" %}
+AI permissions are available from Umbraco.AI 18.9.0.
+{% endhint %}
+
 ## Setting AI Permissions
 
 1. Go to **Users** > **User Groups**.
 2. Open the user group.
 3. Make sure **AI** is in the **Sections** list.
-4. In the **AI** box, turn on the permissions the group needs.
+4. Use the **AI** box to turn on the permissions the group needs.
 5. Save the user group.
 
 A user has a permission when any of their user groups has it.
