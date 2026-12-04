@@ -3,10 +3,12 @@
 When working with Umbraco Workflow, you can handle the content approval settings directly in the backoffice from the **Settings** section.
 
 * [General settings](#general-settings)
-* [New node approval flow](#new-node-approval-flow)
-* [Document Type approval flows](#document-type-approval-flows)
-* [Exclude nodes](#exclude-nodes)
-* [Notification Settings](#notifications-settings)
+* [Configuration](#configuration)
+  * [New node approval flow](#new-node-approval-flow)
+  * [Document Type approval flows](#document-type-approval-flows)
+  * [Conditional stages](#conditional-stages)
+  * [Exclude nodes](#exclude-nodes)
+* [Notifications settings](#notifications-settings)
 * [Email templates](#email-templates)
 
 To open the content approval settings:
@@ -194,7 +196,7 @@ It might be useful to notify **All** the participants of completed workflows, bu
 
 ## Reminders Overview
 
-Umbraco Workflow uses a reminder email system to prompt editors to complete the pending workflows. Reminders are sent using Umbraco's internal task scheduler, every 24 hours after an initial delay. For example, setting the **Reminder delay (days)** value to 2 in the Workflow **Settings** section will allow pending workflows to sit for 2 days. After that, reminder emails will be sent every 24 hours to all members of the group assigned to the pending workflow task.
+Umbraco Workflow uses a reminder email system to prompt editors to complete the pending workflows. Reminders are sent using Umbraco's internal task scheduler, every 24 hours after an initial delay. For example, setting the **Reminder delay (days)** value to 2 on the **Notifications** tab will allow pending workflows to sit for 2 days. After that, reminder emails will be sent every 24 hours to all members of the group assigned to the pending workflow task.
 
 The emails use a similar model to the notification emails, also inheriting from `HtmlEmailBase`. In addition to the inherited fields, `HtmlReminderEmailModel` includes:
 
