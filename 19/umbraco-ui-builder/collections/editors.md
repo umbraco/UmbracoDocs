@@ -30,6 +30,45 @@ collectionConfig.Editor(editorConfig => {
 });
 ```
 
+## Setting the Modal Size of an Editor
+
+Editors open in a sidebar modal when you open an entity from a list view, a create button, a dashboard card, or an entity picker. Child collection editors also open in a modal.
+
+### Using the `SetModalSize()` Method
+
+Sets the width of the modal the editor opens in. The available sizes are `Small`, `Medium`, `Large`, and `Full`. The default size is `Large`.
+
+The size only applies when the editor opens in a modal. An editor opened as a full page from the tree is not affected.
+
+In a `Small` modal, the editor switches to a vertical layout. Field labels display above their fields, and the sidebar moves below the main fields.
+
+#### Method Syntax
+
+```cs
+SetModalSize(EditorModalSize size) : EditorConfigBuilder<TEntityType>
+```
+
+#### Example
+
+```csharp
+collectionConfig.Editor(editorConfig => editorConfig
+    .SetModalSize(EditorModalSize.Small)
+    .AddTab("General", tabConfig => {
+        ...
+    })
+);
+```
+
+`EditorModalSize` is in the `Umbraco.UIBuilder.Configuration.Editors` namespace.
+
+{% hint style="info" %}
+
+The `Small` size works best for editors with a few fields. List views in the editor, such as child collections, keep their table layout and can feel cramped in a small modal.
+
+Each collection's editor has its own modal size. A child collection editor opens at the size set on the child collection, not the size of its parent.
+
+{% endhint %}
+
 ## Adding a Tab to an Editor
 
 ### Using the `AddTab()` Method
