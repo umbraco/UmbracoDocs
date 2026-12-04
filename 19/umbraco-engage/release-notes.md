@@ -23,6 +23,7 @@ This release candidate adds breaking changes that were not in 19.0.0-rc1. See [v
 **A/B testing and personalization**
 
 * Pages whose segmented properties exist only inside blocks can now be personalized and A/B tested. Block List, Block Grid, Rich Text, and Single Block properties are supported at any depth.
+* Block content follows the personalization of its page. This requires **Allow segmentation** on the Document Type and the Element Type, and a property on the Element Type that varies by segment. Library Element blocks render their default content, and analytics are not available per block. See the [Personalizing Blocks](marketers-and-editors/personalization/personalizing-blocks.md) article for the setup and the limitations.
 * Legacy segment names are removed. A migration renames `umarketingsuite_ab-testing_<id>` and `umarketingsuite_personalization_<id>` segments to `engage_ab-testing_<id>` and `engage_personalization_<id>`. The `UseLegacySegmentNames` setting is removed.
 * An A/B test variant without a name now blocks the save. The **Edit**, **CSS/JS**, and **Preview** buttons are disabled until the variant has a name.
 * Completing an A/B test now refreshes the advice block, the test list, and the document.

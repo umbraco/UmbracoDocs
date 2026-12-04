@@ -42,6 +42,8 @@ To personalize a specific page:
 
 10. Edit specific properties of your Document Type depending on your segmentation setup. To set this up correctly, see the [Setting up the Document Type for splitview editing](../ab-testing/types-of-ab-tests/single-page-ab-test.md) article.
 
+To personalize the content of a block on the page, see the [Personalizing Blocks](personalizing-blocks.md) article.
+
 For example, you can specify a different title for this variant:
 
 ![Split-view editor with options to create a personalized variant for the selected segment.](../../.gitbook/assets/engage-personalization-splitview-text-v16.png)
