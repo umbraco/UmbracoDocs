@@ -18,7 +18,7 @@ Block personalization works with a personalization on a specific page and with a
 * Rich Text Editor
 
 {% hint style="warning" %}
-Block personalization in Umbraco Engage 19 has limitations. Read [What block personalization does not cover](#what-block-personalization-does-not-cover) before you build on the feature. Coverage is planned to widen in the 19.x minor versions.
+Block personalization in Umbraco Engage 19 has limitations. Read [What block personalization does not cover](#what-block-personalization-does-not-cover) before you build on the feature. Coverage is planned to widen in Umbraco Engage 20.
 {% endhint %}
 
 ## Enable block personalization
@@ -35,7 +35,7 @@ If one of the three settings is missing, visitors see the default content of the
 | --- | --- | --- |
 | **Allow segmentation** | Document Type of the page | The **Personalization** workspace view shows an empty state. No variant can be created. |
 | **Allow segmentation** | Element Type of the block | The properties of the block are shared across all segments. |
-| **Shared across segments** disabled | Property on the Element Type | The property cannot be edited in the personalized variant. |
+| **Shared across segments** disabled | Property on the Element Type | The property has one value for all segments. An edit in the personalized variant also changes the default content. |
 
 Leave the block property on the Document Type shared across segments. If the block property itself varies by segment, each segment holds its own complete copy of the blocks.
 
@@ -49,7 +49,13 @@ The Document Type does not need a segmented property of its own. A page whose on
 4. Enter the personalized value in each property that varies by segment.
 5. Click **Save and publish**.
 
-A property inside a block starts empty in the personalized variant. Visitors in the segment see the default value until you enter a personalized value. A mandatory property inside a block can stay empty in the personalized variant.
+A property inside a block starts empty in the personalized variant. Visitors in the segment see the default value until you enter a personalized value.
+
+When you update a block in the personalized variant, each mandatory property inside the block must have a personalized value. A block that you do not edit in the personalized variant can be published without one.
+
+{% hint style="info" %}
+The Content Delivery API in Umbraco 19.0 does not fall back to the default value. A block property without a personalized value is returned as `null`. When you use the Content Delivery API, enter a personalized value for each property that varies by segment.
+{% endhint %}
 
 {% hint style="info" %}
 On a page that varies by culture, a block property that varies by segment but not by culture has one personalized value for all cultures. The **Personalization** workspace view lists these properties in a warning. To hold a personalized value per culture, set the property to vary by culture on the Element Type.
@@ -59,7 +65,7 @@ On a page that varies by culture, a block property that varies by segment but no
 
 ### Library Element blocks render default content
 
-A block that references an Element from the Library always renders the default content of the Element. Visitors in a segment see the same content as all other visitors. For more information about these blocks, see the [Reusable Content in Block Editors](https://docs.umbraco.com/umbraco-cms/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/reusable-content-in-block-editors) article.
+A block that references an Element from the Library always renders the default content of the Element. Visitors in a segment see the same content as all other visitors. For more information about these blocks, see the [Reusable Content in Block Editors](https://docs.umbraco.com/umbraco-cms/19.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/reusable-content-in-block-editors) article.
 
 Umbraco Engage 19 applies personalizations and A/B tests to Documents. A block that holds its own content is part of the Document, so the block follows the personalization of the page. A Library Element is a separate item that the page only references, so no personalization applies to the Element.
 
