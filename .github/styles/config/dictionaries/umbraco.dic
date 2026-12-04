@@ -185,6 +185,7 @@ endcode
 endembed
 endfile
 endhint
+endopenapi
 endswagger
 endstep
 endstepper
@@ -410,6 +411,7 @@ olderThan
 onboarding
 onwards
 Opayo
+openapi
 operationStatus
 Optimizely
 orderCalculator
