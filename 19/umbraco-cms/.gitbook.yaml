@@ -230,3 +230,4 @@ redirects:
     develop-with-umbraco/application-code/examine/pdfindex-multisearcher: develop-with-umbraco/application-code/examine.md
     develop-with-umbraco/application-code/examine/quick-start: develop-with-umbraco/application-code/examine.md
     model-your-content/property-editors/built-in-umbraco-property-editors/multi-url-picker: model-your-content/property-editors/built-in-umbraco-property-editors/url-picker.md
+    model-your-content/content-types-and-structure/data/defining-content/document-type-localization: model-your-content/content-types-and-structure/data/defining-content/content-type-localization.md

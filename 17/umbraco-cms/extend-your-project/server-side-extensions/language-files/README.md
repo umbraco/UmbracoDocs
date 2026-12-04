@@ -24,7 +24,7 @@ Defines how to use the UI Umbraco Localization. This is the primary source of lo
 Defines how to use the .NET Core Umbraco Localization. This is only relevant for localization that happens server-side - for example, for sending emails.
 
 {% hint style="info" %}
-You can use localization files for Document and Media Types as well. You can find more information about this in the [Document Type Localization](../../../model-your-content/content-types-and-structure/data/defining-content/document-type-localization.md) article.
+You can use localization files for Document Types, Element Types, Media Types, and Member Types as well. You can find more information about this in the [Content Type Localization](../../../model-your-content/content-types-and-structure/data/defining-content/content-type-localization.md) article.
 {% endhint %}
 
 ## Supported Languages
