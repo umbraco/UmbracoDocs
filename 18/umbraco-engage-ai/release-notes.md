@@ -1,0 +1,30 @@
+---
+description: Get an overview of the changes in each version of Umbraco Engage AI.
+---
+
+# Release Notes
+
+This article summarizes the changes in each version of Umbraco Engage AI. Version requirement changes are noted with the release that introduces them.
+
+## Release History
+
+### [18.1.0](https://www.nuget.org/packages/Umbraco.Engage.AI/18.1.0) ([[PLACEHOLDER: release date; RC first, final on December 10th 2026]])
+
+**Write tools**
+
+* Seven write tools let a Copilot agent create campaign groups, customer journeys, goals, persona groups, personalizations, segments, and traffic filters. Each item starts switched off or unused. See [Write Tools](getting-started/write-tools.md).
+* The write tools are grouped under the new **Engage Write** permission on the agent.
+* A write tool checks the signed-in user's Engage section access, the site's Engage license, and the user's Engage permission before it saves.
+* Runs without a signed-in backoffice user, such as Umbraco Automate, are refused.
+
+[[PLACEHOLDER: read tools refuse on sites without the right Engage license feature, if that change ships in this release]]
+
+**Version requirements**
+
+* `Umbraco.AI.Agent.Startup` 18.2.0 or later.
+* Umbraco Engage [[PLACEHOLDER: 18.3.1, once the stable release ships]] or later.
+* Umbraco CMS 18.0.0 or later.
+
+### [18.0.0](https://www.nuget.org/packages/Umbraco.Engage.AI/18.0.0)
+
+* First release of Umbraco Engage AI for Umbraco 18, with the read-only Engage tools. See [Tools](getting-started/tools.md).

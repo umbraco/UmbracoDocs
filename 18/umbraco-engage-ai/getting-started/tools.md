@@ -4,7 +4,7 @@ description: The full set of tools Umbraco Engage AI makes available to a Copilo
 
 # Tools
 
-Umbraco Engage AI ships these read-only tools, grouped under the **Engage Read** permission. An agent granted this permission can query Engage's campaigns, segments, goals, personas, customer journeys, performance figures, traffic, and A/B tests. It cannot create, edit, or delete anything in Engage.
+Umbraco Engage AI ships these read-only tools, grouped under the **Engage Read** permission. An agent granted this permission can query Engage's campaigns, segments, goals, personas, customer journeys, performance figures, traffic, and A/B tests. The read tools cannot create, edit, or delete anything in Engage. To let an agent create Engage items, see [Write Tools](write-tools.md).
 
 | Tool                              | Category    | Answers questions like                                                                        |
 | --------------------------------- | ----------- | --------------------------------------------------------------------------------------------- |
