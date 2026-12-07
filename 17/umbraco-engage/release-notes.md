@@ -16,7 +16,7 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 Below are the release notes for Umbraco Engage 17, detailing all changes in this version.
 
-#### [17.6.1](https://www.nuget.org/packages/Umbraco.Engage/17.6.1) (Release date TBD)
+#### [17.6.1](https://www.nuget.org/packages/Umbraco.Engage/17.6.1) (December 10th 2026)
 
 **Analytics and reporting**
 
@@ -25,6 +25,7 @@ Below are the release notes for Umbraco Engage 17, detailing all changes in this
 * Sped up reports that include subpages on large datasets. The per-page session data is now indexed by date, and sessions, visitors and entries are counted on a new `urlKey` column on the page dimension. The column is added and filled once at startup after upgrading.
 * A reporting analytics query that the data cannot answer now returns a validation error (HTTP 400) that names the metric, dimension or filter, instead of a server error (HTTP 500).
 * The **Segment insights** view in **Personalization** > **Insights** now reads from reporting data. Deleted segments are no longer listed, and the table shows the no-reporting-data message when reporting data has never been generated.
+* Fixed IP filters, persona groups and customer journey groups failing after a single failed load, for example on a database timeout. IP filters failed until the site restarted, and the groups failed until the next save. The next request now tries again.
 
 **A/B testing and personalization**
 
@@ -33,6 +34,10 @@ Below are the release notes for Umbraco Engage 17, detailing all changes in this
 * Completing an A/B test now refreshes the advice, the test list and the document, so a promoted winner is visible without a reload.
 * Fixed session-based personalization score expiry. A score earned in session 1 never expired, and a score earned in a later session could expire at once. Groups set to never expire no longer drop their scores. Scores from goals and API calls are now stored with the visitor's current session instead of session 1. A migration corrects the session number on existing scores and locks.
 * Fixed pages with personalized content returning an error until the site restarted after a single failed load of the applied personalizations, for example on a database timeout. The next request now tries again.
+* Fixed the percentages in the A/B test scoring table showing 100 times too low, for example 0.51% instead of 51.34%.
+* Completed A/B tests no longer leave the segment content of their variants on their pages, which slowed the document workspace on long-running sites. A migration removes this content for completed tests, then rebuilds the database cache for the document types of the cleaned pages. On a document type with many documents, this step can take some time on the first start after upgrading. The cleanup also runs after each site start, and the editor now sees a warning when the content cannot be removed on completing a test.
+* A persona, a customer journey step, a persona group or a customer journey can no longer be deleted while a segment uses it. A dialog lists each segment and the item it uses. Previously the segment kept a rule that pointed at the deleted item and never matched again.
+* The `Forced-Segment` header now only selects Engage personalization and A/B test segments. Any other value, including a segment that Engage does not own or a personalization segment on a license without Personalization, returns the default content and is recorded as the default segment on the pageview. See [Forced Segment](developers/headless/forced-segment.md).
 
 **Cockpit**
 
@@ -50,11 +55,19 @@ Below are the release notes for Umbraco Engage 17, detailing all changes in this
 * Fixed a memory leak where per-visitor A/B testing and tracking state was never removed, and A/B test assignments that could not be stored were retried forever ([Issue #117](https://github.com/umbraco/Umbraco.Engage.Issues/issues/117)). Idle visitors are now forgotten after the session length, and an assignment that cannot be stored is dropped with a warning in the log.
 * Fixed pageview pings that do not belong to a stored pageview staying in memory until the site restarted. They now expire after five minutes.
 * Engage now inserts its scripts directly into the response bytes instead of copying the whole page several times for each page view. This reduces large object heap allocations and garbage collection on large pages ([Issue #121](https://github.com/umbraco/Umbraco.Engage.Issues/issues/121)).
+* Fixed the cleanup of orphaned page variants scanning the whole pageview table. A migration adds an index on `umbracoPageVariantId` to `umbracoEngageAnalyticsPageview`. On a large pageview table, this step can take some time on the first start after upgrading.
+
+**Database**
+
+* A fresh install and an upgraded database now end on the same schema. A migration gives system-named defaults, primary keys and foreign keys their standard names (`DF_<table>_<column>`, `PK_<table>`, `FK_<table>_<referenced table>`), replaces `('False')` defaults on bit columns with `(0)`, and drops `IX_<table>_key` indexes that a unique index on `key` already covers. No data is changed. A constraint that cannot be renamed is left alone with a warning in the log.
+* The `CompleteAlignSchema.sql` script now also adds the `umbracoPageVariantId` index to `umbracoEngageAnalyticsPageview` when the database does not have it yet.
 
 **Developers**
 
 * Request filters can now return their content from `IRequestFilter.GetInsertions`. The string-based `Filter` method still works, is marked as obsolete, and will be removed in Umbraco Engage 19.
 * Added `ILicensedFeatureService.IsFeatureLicensed(LicenseFeature)`, so packages outside Engage can check whether a license feature is available.
+* The A/B test archive, end and unschedule endpoints of the Management API now return a validation error (HTTP 400) when a required query parameter is missing. Previously the request ran with a default value, so archiving without `archived` un-archived the test.
+* `IAbTestRepository.DeleteVariantPropertyData` and `IDbAbTestRepository.DeleteVariantPropertyData` now throw when the delete fails, instead of logging the error.
 * New constructors that take the analytics configuration were added to the scoring, A/B test assignment and visitor ping services. The previous constructors still work and are marked as obsolete.
 
 #### [17.6.0](https://www.nuget.org/packages/Umbraco.Engage/17.6.0) (November 17th 2026)
