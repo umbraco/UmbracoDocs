@@ -6,9 +6,9 @@ description: >-
 
 # Personalizing Blocks
 
-In Umbraco Engage 19, the content of a block can vary by segment. A block follows the personalization of the page the block is on. A visitor who sees the personalized variant of a page also sees the personalized content of the blocks on that page.
+Umbraco Engage allows varying the content of a block by segment. A block follows the personalization of the page the block is on. A visitor who sees the personalized variant of a page also sees the personalized content of the blocks on that page.
 
-You no longer need to personalize a whole block property to change one line inside a block.
+It is not necessary to personalize a whole block property to change one line inside a block.
 
 Block personalization works with a personalization on a specific page and with a [Single-page A/B Test](../ab-testing/types-of-ab-tests/single-page-ab-test.md). The following property editors are supported, including blocks nested inside other blocks:
 
@@ -18,12 +18,14 @@ Block personalization works with a personalization on a specific page and with a
 * Rich Text Editor
 
 {% hint style="warning" %}
-Block personalization in Umbraco Engage 19 has limitations. Read [What block personalization does not cover](#what-block-personalization-does-not-cover) before you build on the feature. Coverage is planned to widen in Umbraco Engage 20.
+Block personalization has some limitations, described further in [What block personalization does not cover](#what-block-personalization-does-not-cover). Coverage is planned to widen in Umbraco Engage 20.
 {% endhint %}
 
 ## Enable block personalization
 
-A block is personalized only when three settings are enabled. Enable them in the following order in the **Settings** section.
+Enabling block personalization requires access to the **Settings** section. 
+
+A block is personalized only when three settings are enabled. Configure them in the following order:
 
 1. Open the Document Type of the page and enable **Allow segmentation**.
 2. Open the Element Type of the block and enable **Allow segmentation**.
@@ -54,7 +56,7 @@ A property inside a block starts empty in the personalized variant. Visitors in 
 When you update a block in the personalized variant, each mandatory property inside the block must have a personalized value. A block that you do not edit in the personalized variant can be published without one.
 
 {% hint style="info" %}
-The Content Delivery API in Umbraco 19.0 does not fall back to the default value. A block property without a personalized value is returned as `null`. When you use the Content Delivery API, enter a personalized value for each property that varies by segment.
+The Content Delivery API does not fall back to the default value. A block property without a personalized value is returned as `null`. When you use the Content Delivery API, enter a personalized value for each property that varies by segment.
 {% endhint %}
 
 {% hint style="info" %}
@@ -67,7 +69,7 @@ On a page that varies by culture, a block property that varies by segment but no
 
 A block that references an Element from the Library always renders the default content of the Element. Visitors in a segment see the same content as all other visitors. For more information about these blocks, see the [Reusable Content in Block Editors](https://docs.umbraco.com/umbraco-cms/19.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/reusable-content-in-block-editors) article.
 
-Umbraco Engage 19 applies personalizations and A/B tests to Documents. A block that holds its own content is part of the Document, so the block follows the personalization of the page. A Library Element is a separate item that the page only references, so no personalization applies to the Element.
+Umbraco Engage applies personalizations and A/B tests to Documents. A block that holds its own content is part of the Document, so the block follows the personalization of the page. A Library Element is a separate item that the page only references, so no personalization applies to the Element.
 
 Umbraco Engage does not offer segments when you edit an Element in the **Library** section.
 
@@ -83,4 +85,4 @@ Check the settings Element Type before you use a Library Element block on a pers
 
 ### Analytics are not available per block
 
-Umbraco Engage 19 measures pages, not blocks. Analytics, A/B test results, and personalization reporting show the results for the page as a whole. No figures are available for an individual block or Element.
+Umbraco Engage measures pages, not blocks. Analytics, A/B test results, and personalization reporting show the results for the page as a whole. No figures are available for an individual block or Element.
