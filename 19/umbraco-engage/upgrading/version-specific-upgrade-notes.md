@@ -16,6 +16,36 @@ When upgrading to a new minor or patch version, learn about the changes in the [
 
 ### 19.0.0
 
+#### Upgrading from 19.0.0-rc2
+
+This applies only to a database that has run Umbraco Engage 19.0.0-rc2. A site that upgrades from Engage 17, Engage 18, or 19.0.0-rc1 does not need this step.
+
+Three database migrations were added to Engage 19 after 19.0.0-rc2, at a position in the migration plan that an rc2 database has already passed. They do not run on that database by themselves. Without them, Engage 19.0.0 logs "Engage schema readiness check failed" at startup, and Engage is disabled. The site itself keeps running.
+
+To run the missing migrations, set the Engage migration state back before you start the site on 19.0.0:
+
+1. Back up the Umbraco database and the Engage database.
+2. Stop the site.
+3. Run this statement against the Umbraco database:
+
+```sql
+UPDATE umbracoKeyValue
+SET [value] = '{6d6f4ef4-9756-4fbf-80c1-84415264a1fb}'
+WHERE [key] = 'Umbraco.Core.Upgrader.State+Umbraco.Engage'
+  AND [value] IN (
+    '{b3c1e689-96fd-4302-a3c5-77f6473e3175}',
+    '{f20a2b44-ffa9-4606-8dd9-ff26f3ef48db}'
+  );
+```
+
+4. Start the site on 19.0.0. Engage runs the missing migrations and the migrations after them.
+
+The statement changes nothing on a database that never ran 19.0.0-rc2. If you already started the rc2 site on 19.0.0, the same steps apply.
+
+{% hint style="info" %}
+One of the missing migrations adds a column to the device table and rebuilds the table. On a large database, the first start can take longer than usual.
+{% endhint %}
+
 #### Database schema alignment must be complete
 
 Engage 19 checks at startup that the database schema alignment introduced in 17.2.0 is complete. If the `CompleteAlignSchema.sql` script has not been run, the site keeps running, but Engage is disabled until the alignment is complete.
@@ -78,13 +108,14 @@ A migration renames the legacy segments in the Umbraco database and the Engage d
 | `umarketingsuite_personalization_<id>` | `engage_personalization_<id>` |
 
 {% hint style="warning" %}
-Back up your databases before you upgrade. When a property has both a legacy value and an Engage value, the migration deletes one of them.
+Back up your databases before you upgrade. When a property has both a legacy value and an Engage value, the migration keeps the Engage value and deletes the legacy value.
 
-Leave `Engage:Settings:UseLegacySegmentNames` at its current production value until the upgrade has run. The migration reads the value once to decide which value to keep. `true` keeps the legacy value. Any other value, or no value, keeps the Engage value.
+The migration does not read `Engage:Settings:UseLegacySegmentNames`. It keeps the Engage value whatever the setting was, so you can remove the setting from your configuration before or after the upgrade.
 {% endhint %}
 
 After you upgrade:
 
+* Check the variants of a site that had `UseLegacySegmentNames` set to `true` and also holds Engage values for the same properties. The legacy value was the live one, and it is the one deleted. Correct any stale value in the backoffice.
 * Check the variants of a site that switched from legacy names to Engage names. A legacy value with no Engage value for the same property is renamed and becomes the variant's value.
 * Rebuild the content search index. The index holds field names built from the old segment names.
 * Rebuild the published cache manually if segment variants do not render.

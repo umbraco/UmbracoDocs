@@ -16,6 +16,14 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 Below are the release notes for Umbraco Engage 19, detailing all changes in this version.
 
+#### [19.0.0](https://www.nuget.org/packages/Umbraco.Engage/19.0.0) (December 10th 2026)
+
+See [version-specific-upgrade-notes.md](upgrading/version-specific-upgrade-notes.md "mention") for breaking changes.
+
+{% hint style="warning" %}
+**Upgrading from 19.0.0-rc2:** a database that has run 19.0.0-rc2 needs a manual step before the site starts on 19.0.0. Without it, Engage is disabled after the upgrade. See [Upgrading from 19.0.0-rc2](upgrading/version-specific-upgrade-notes.md#upgrading-from-19.0.0-rc2). Sites that upgrade from Engage 17, Engage 18, or 19.0.0-rc1 are not affected.
+{% endhint %}
+
 #### [19.0.0-rc2](https://www.nuget.org/packages/Umbraco.Engage/19.0.0-rc2) (November 25th 2026)
 
 This release candidate adds breaking changes that were not in 19.0.0-rc1. See [version-specific-upgrade-notes.md](upgrading/version-specific-upgrade-notes.md "mention") before you upgrade.

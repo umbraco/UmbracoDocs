@@ -95,7 +95,7 @@ Keep the following in mind when using `Forced-Segment`:
 * **Only active when Engage is enabled.** If the Engage app state is disabled, the middleware skips the header entirely. The request falls back to the default (non-segmented) content.
 * **Not validated.** Engage does not check whether the supplied alias matches a real segment. An unknown or malformed value does not return an error. It silently falls through to the default variant.
 * **Empty values are ignored.** A `Forced-Segment` header with an empty string is treated as if no header was sent.
-* **Respects the legacy naming toggle.** If your installation sets `UseLegacySegmentNames` to `true`, aliases use the `umarketingsuite_personalization_` and `umarketingsuite_ab-testing_` prefixes instead of `engage_*`. Supply the alias that matches your configured naming.
+* **Legacy names are mapped until Engage 21.** Aliases use the `engage_personalization_` and `engage_ab-testing_` prefixes. The `UseLegacySegmentNames` setting is removed. Engage still maps a legacy `umarketingsuite_personalization_<id>` or `umarketingsuite_ab-testing_<id>` alias in the header to the Engage name. This mapping is removed in Umbraco Engage 21, so update front ends that send a legacy alias.
 * **Does not override property-level exclusions.** Properties listed in the Engage property alias exclusion list are not segment-aware and remain unchanged.
 * **Scoped to Content Delivery API v2 and Engage API v1.** The header has no effect on other routes or on the Content Delivery API v1.
 
