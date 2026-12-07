@@ -76,7 +76,14 @@ A write tool only saves on behalf of a signed-in backoffice user. Runs without o
 
 ## Where to run the write tools
 
-[[PLACEHOLDER: Copilot Workspace vs the Copilot sidebar in the Engage section. Waiting on the product decision; the tools do not restrict the surface themselves. Agent surfaces are set on the agent's Availability tab, see Installation Step 6.]]
+Run the write tools from Copilot Workspace. The Copilot sidebar does not offer them. On the sidebar, Umbraco.AI leaves out every backend tool that changes data, whatever permissions the agent has. The read tools work on both surfaces.
+
+To use the write tools:
+
+1. Install the `Umbraco.AI.Agent.Copilot.Workspace` package. See [Step 1 of the Installation article](installation.md#step-1-install-the-packages).
+2. On the agent's **Availability** tab, enable **Copilot Workspace**. See [Step 6 of the Installation article](installation.md#step-6-make-the-agent-available-where-you-want-it).
+
+An agent that is only on the Copilot sidebar can answer Engage questions but cannot create Engage items.
 
 ## Who created an item
 
