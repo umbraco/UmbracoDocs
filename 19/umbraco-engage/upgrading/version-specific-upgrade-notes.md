@@ -52,11 +52,11 @@ Engage 19 checks at startup that the database schema alignment introduced in 17.
 
 Follow the [Schema Alignment Guide](schema-alignment-guide.md) to complete the alignment before you upgrade.
 
-#### Reporting data must be generated on Engage 17 or later
+#### Reporting data must be regenerated after the upgrade
 
-This applies to a site that moves from Engage 13 through Engage 17 to Engage 19 without a reporting run in between. A site that has generated reporting data at least once on Engage 17 or 18 is not affected.
+This applies to a site that reaches Engage 19 without a reporting run on the latest Engage 17 or 18 first. An example is a site that moves from Engage 13 through Engage 17 to Engage 19 in one maintenance window. A site that has generated reporting data at least once on the latest Engage 17 or 18 is not affected.
 
-The reporting tables are rebuilt by reporting data generation, not by the upgrade. Until the first generation on Engage 17 or later, they keep the Engage 13 structure. In that state, visitor charts in **Analytics** fail to load with an error, and the log shows `Invalid object name 'umbracoEngageReportingFctSessionNode'`.
+The reporting tables are rebuilt by reporting data generation, not by the upgrade. Until the first generation after the upgrade, they keep the structure of the version that last generated them. In that state, some charts in **Analytics** fail to load with an error, and the log shows an `Invalid object name` or `Invalid column name` error for a table that starts with `umbracoEngageReporting`.
 
 The next nightly reporting run fixes this by itself. To fix it sooner, [generate the reporting data manually](../installation/installation.md#the-first-run). Regenerating can slow the site down while it runs, so do it at a quiet time on a production site.
 
