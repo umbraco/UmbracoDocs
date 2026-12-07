@@ -46,6 +46,23 @@ The statement changes nothing on a database that never ran 19.0.0-rc2. If you al
 One of the missing migrations adds a column to the device table and rebuilds the table. On a large database, the first start can take longer than usual.
 {% endhint %}
 
+#### Engage 19 upgrades only from Engage 17 or 18
+
+Engage 19 upgrades a database only from Engage 17 or Engage 18. Upgrade a site on Engage 13 or Engage 16 to the latest Engage 17 first, then to Engage 19. A uMarketingSuite site follows the [Migrate from uMarketingSuite](migrate-from-umarketingsuite.md) article first.
+
+Engage 19 refuses a database in either of these states. Startup fails with an error, and Engage leaves the database unchanged:
+
+* **An older or unknown Engage migration state.** The error starts with "Umbraco Engage 19 cannot migrate this database from migration state" and names the stored state. Start the site on the latest Engage 17 or 18 until its upgrade finishes, then upgrade to Engage 19.
+* **Engage tables with no Engage migration state.** The error starts with "This database holds Umbraco Engage tables but no Umbraco Engage migration state". Engage cannot tell which version created the tables, so it does not install over them. Restore the `Umbraco.Core.Upgrader.State+Umbraco.Engage` row in the `umbracoKeyValue` table from the site's Umbraco database, then restart.
+
+If the same start also upgraded Umbraco CMS, the CMS changes have already been applied when Engage refuses.
+
+The uMarketingSuite migration scripts are no longer part of Engage 19.
+
+{% hint style="info" %}
+The upgrade adds a column and an index to the device table, and an index to the pageview table. On a large database, the first start on Engage 19 can take longer than usual.
+{% endhint %}
+
 #### Database schema alignment must be complete
 
 Engage 19 checks at startup that the database schema alignment introduced in 17.2.0 is complete. If the `CompleteAlignSchema.sql` script has not been run, the site keeps running, but Engage is disabled until the alignment is complete.
@@ -59,6 +76,65 @@ This applies to a site that reaches Engage 19 without a reporting run on the lat
 The reporting tables are rebuilt by reporting data generation, not by the upgrade. Until the first generation after the upgrade, they keep the structure of the version that last generated them. In that state, some charts in **Analytics** fail to load with an error, and the log shows an `Invalid object name` or `Invalid column name` error for a table that starts with `umbracoEngageReporting`.
 
 The next nightly reporting run fixes this by itself. To fix it sooner, [generate the reporting data manually](../installation/installation.md#the-first-run). Regenerating can slow the site down while it runs, so do it at a quiet time on a production site.
+
+#### The Visitors screens read reporting data
+
+The **Visitors** screens in **Analytics** now read from the reporting data instead of live data:
+
+* The screens no longer update live. They show data up to the last reporting run, so later visits appear after the next run.
+* Some numbers can be lower after the upgrade, such as page sessions and page visitors. They are now counted correctly. Previously, repeat page views were included, and a visitor seen on two days was counted twice.
+* A returning visitor whose first session was removed by data cleanup is now shown as returning instead of new.
+
+#### Realtime mode is removed from analytics queries
+
+Analytics queries now always read the reporting tables.
+
+**API**
+
+* `POST analytics/query` with `realtime: true` returns a `400` response. Without `realtime`, or with `false`, the answer is unchanged.
+* A query that uses a dimension that only existed for realtime data returns a `400` response. This includes the date-part dimensions such as `hour`, `day`, `week`, and `month`, and `pagePath`, `referralPath`, `fullReferrer`, `operatingSystem`, `abTest`, and `abTestVariant`.
+* Rendered segments has its own endpoint, `POST analytics/rendered-segments`. The Segment insights tab on a content node uses `POST analytics/segment-insights`. Both take the same body as `analytics/query`.
+
+**.NET**
+
+* `AnalyticsQueryBase.Realtime`, `IDimensionSqlDescriptor.Realtime`, and `MetricSqlDescriptor.Realtime` are removed.
+* The descriptor classes in the `Query.Descriptors.Dimensions.RealTime` and `Query.Descriptors.Metrics.RealTime` namespaces are removed.
+* Delete a custom descriptor that returned `true` for `Realtime`. Only one descriptor can be registered per dimension or metric, and a second one makes analytics queries fail. Remove the `Realtime` member from any other custom descriptor.
+* The screens that need live data read it through the new `IRealtimeAnalyticsLookupService`. `AnalyticsQueryService`, `AbTestViableVisitorThresholdCalculator`, and `GetAllGoalController` have new constructor parameters. Resolve these classes through dependency injection.
+
+**Backoffice client**
+
+* `UePrefabEntityBase.realtime` and the `realtime` state of `UeAnalyticsViewBaseElement` are removed.
+* The `referralpaths` and `referrals` table prefabs are removed. The `referrals` chart prefab stays.
+
+#### Service registration
+
+Engage no longer registers its services by attribute scanning. Each package now has one public composer and one `IUmbracoBuilder` extension method:
+
+| Package | Composer | Extension method |
+| --- | --- | --- |
+| Common | `UmbracoEngageCommonComposer` | `AddUmbracoEngageCommon()` |
+| Data | `UmbracoEngageDataComposer` | `AddUmbracoEngageData()` |
+| Infrastructure | `UmbracoEngageInfrastructureComposer` | `AddUmbracoEngageInfrastructure()` |
+| Web | `UmbracoEngageWebComposer` | `AddUmbracoEngageWeb()` |
+| Headless | `UmbracoEngageHeadlessComposer` | `AddUmbracoEngageHeadless()` |
+
+If your site replaces a service that Engage registers, your composer must run after the composer of the package that registers it. Add `[ComposeAfter(typeof(UmbracoEngageInfrastructureComposer))]`, for example, to replace `IModulePermissions` or `IRawPageviewLocationExtractor`.
+
+The following are removed:
+
+* The attributes `RegisterServiceAttribute`, `RegisterUniqueServiceAttribute`, `RegisterComponentAttribute`, and `RegisterServiceBaseAttribute`, and the `ServiceDefinition` and `UmbracoEngageApplicationComposer` classes.
+* The per-feature composers that were public in Engage 18, such as `AnalyticsComposer`, `ConfigurationComposer`, `SegmentComposer`, `TrafficFilterComposer`, and `ManagementApiComposer`. `UmbracoEngageDeployComposer` stays.
+
+If your own code used an Engage registration attribute, register the service in your own composer instead.
+
+#### Migration classes moved
+
+The public migration step classes moved from the `Umbraco.Engage.Web.Migrations` namespace to `Umbraco.Engage.Web.Migrations.Install` or `Umbraco.Engage.Web.Migrations.Upgrade`. The steps that upgraded a database from a version before Engage 17 are removed, such as `CreateInitialTables`. If your code references a migration step class, update the `using` directive or remove the reference.
+
+#### A persona or customer journey step in use cannot be deleted
+
+A persona, a customer journey step, or one of their groups can no longer be deleted while a segment rule uses it. The backoffice shows a dialog that lists each segment and the item it uses. The API refuses the save or delete with a `409` response. Remove the rule from the segment first.
 
 #### Engage segments no longer come from the CMS segment service
 
@@ -133,6 +209,21 @@ On a site with more than one server, upgrade one server first.
 
 `IAbTestingSegmentNameProvider`, `IPersonalizationSegmentNameProvider`, and their implementations are removed. The segment prefixes are now in the `Umbraco.Engage.Common.Segments.SegmentNames` class. The constructors that took a segment name provider no longer take one.
 
+**Umbraco Deploy archives exported before Engage 19**
+
+Importing an Umbraco Deploy archive that was exported before Engage 19 renames the legacy segment names in document property values, as the migration does. This applies to the draft and the published version.
+
+* The rename runs on an archive import, and when Deploy reads `.uda` files from disk. It does not run on a transfer or a restore between two environments.
+* The import does not translate the IDs inside the segment names between sites. A renamed value belongs to the right A/B test variant or personalization only when the IDs are the same on both sites. An example is a target database that began as a copy of the source.
+* When a property has both a legacy value and an Engage value for the same ID, the import keeps the Engage value. It logs one warning per import that lists the affected documents and properties.
+* An archive exported from an Engage 19 pre-release is not changed, even if that site still used legacy names.
+
+#### Segment content of completed A/B tests is removed
+
+A migration removes the variant content that completed A/B tests left behind on their pages. A completed test no longer uses this content, so the pages and the winning content are not affected.
+
+From Engage 19, when the variant content cannot be removed as a test completes, the editor sees a warning and the test still completes.
+
 #### Member tracking requires analytics permission by default
 
 `Engage:Analytics:DataCollection:RequireAnalyticsPermissionForMemberTracking` now defaults to `true`. A logged-in member is attached to a pageview only when `IModulePermissions.AnalyticsIsAllowed` returns `true` for the request. Other requests are still tracked as an anonymous visitor.
@@ -186,6 +277,12 @@ If you extend the Engage backoffice with your own TypeScript, the old Engage cha
 * `UeChartDatasetGeneratorController` and `UeChartSettingsGeneratorController`.
 * The `@umbraco-engage/backoffice/chartjs` entry, and the `chart.js` and `chartjs-plugin-annotation` dependencies.
 * The `look` field of `UeChartConfig` and the `UeChartLook` type. The chart type is now `"line"` or `"bar"`.
+
+The following are also removed from the `@umbraco-engage/backoffice/analytics` entry:
+
+* The edit annotation modal: `ENGAGE_EDIT_ANNOTATION_MODAL`, `ENGAGE_EDIT_ANNOTATION_MODAL_ALIAS`, `UeEditAnnotationModalData`, `UeEditAnnotationModalValue`, the `ue-edit-annotation-modal` element, and the `engage_analytics_createAnnotation` and `engage_analytics_editAnnotation` localization keys.
+* The `state` and `county` levels of the `drilldown` on the `ue-analytics-locations` element. It now holds only `country` and `city`.
+* `UeChartConfig.page` and `UeChartConfig.pageSize`.
 
 Use `ue-analytics-time-chart` for time charts, and `@umbraco/analytics-ui/external/chart.js` for a custom chart.
 

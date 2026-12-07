@@ -24,6 +24,38 @@ See [version-specific-upgrade-notes.md](upgrading/version-specific-upgrade-notes
 **Upgrading from 19.0.0-rc2:** a database that has run 19.0.0-rc2 needs a manual step before the site starts on 19.0.0. Without it, Engage is disabled after the upgrade. See [Upgrading from 19.0.0-rc2](upgrading/version-specific-upgrade-notes.md#upgrading-from-19.0.0-rc2). Sites that upgrade from Engage 17, Engage 18, or 19.0.0-rc1 are not affected.
 {% endhint %}
 
+The changes below were made after 19.0.0-rc2.
+
+**Upgrading**
+
+* Engage 19 now upgrades only from Engage 17 or Engage 18. A database on an older Engage version is refused at startup and is left unchanged. See [Engage 19 upgrades only from Engage 17 or 18](upgrading/version-specific-upgrade-notes.md#engage-19-upgrades-only-from-engage-17-or-18).
+* A fresh install and an upgraded database with a completed schema alignment now end on the same database schema.
+* A migration removes the segment content that completed A/B tests left behind on their pages.
+* A migration adds an index for the device lookup and an index on the pageview table. On a large database, the first start can take longer than usual.
+
+**A/B testing and personalization**
+
+* A persona, a customer journey step, or one of their groups can no longer be deleted while a segment uses it. A dialog lists each segment and the item it uses.
+* Importing an Umbraco Deploy archive that was exported before Engage 19 now renames the legacy segment names in the document property values.
+* Completing an A/B test now warns the editor when the variant content could not be removed from the page.
+* Fixed the A/B test scoring table showing percentages 100 times too low.
+* Fixed the **Select winning variant** dialog showing 0 visitors for every variant.
+* Fixed the A/B test archive, end, and unschedule endpoints accepting a request with missing query parameters. They now return a `400` response.
+* Fixed personas, customer journeys, and IP filters failing until a restart after a single failed cache load.
+* Fixed the content scoring export returning a `500` response on a site with no content.
+
+**Analytics and reporting**
+
+* The **Visitors** screens in Analytics now read from reporting data. They no longer update live, and some numbers can be lower than before. See [The Visitors screens read reporting data](upgrading/version-specific-upgrade-notes.md#the-visitors-screens-read-reporting-data).
+* Realtime mode is removed from the analytics query. A query that asks for realtime data now returns a `400` response.
+* The state and county levels are removed from the location drill-down. No view filled them.
+* Tracking a pageview no longer scans the device table to find the visitor's device.
+* Fixed the cleanup of unused page variants scanning the whole pageview table.
+
+**Developers**
+
+* Engage now registers its services through one composer per package instead of attribute scanning. See [Service registration](upgrading/version-specific-upgrade-notes.md#service-registration).
+
 #### [19.0.0-rc2](https://www.nuget.org/packages/Umbraco.Engage/19.0.0-rc2) (November 25th 2026)
 
 This release candidate adds breaking changes that were not in 19.0.0-rc1. See [version-specific-upgrade-notes.md](upgrading/version-specific-upgrade-notes.md "mention") before you upgrade.
