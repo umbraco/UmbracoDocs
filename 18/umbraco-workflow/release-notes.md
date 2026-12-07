@@ -16,6 +16,22 @@ Check the [Version Specific Upgrade Notes](upgrading/version-specific.md) articl
 
 This section contains the release notes for Umbraco Workflow 18, including all changes for this version.
 
+### [18.3.3](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.3) (December 7 2026)
+
+* Fixes the external approval page showing a "Page Not Found" message in the content preview on headless sites. The new `ExternalApprovalPreviewUrlProviderAlias` setting selects a URL provider, and the approval page shows the external preview URL from that provider. Refer to the [External Approval](getting-started/external-approval.md#content-preview) article for details [#204](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/204).
+* Fixes **View differences**, the segment selector, and the preview environments menu failing on the external approval page. These features required a Backoffice login, which a reviewer using the approval link does not have.
+* The segment selector on the external approval page lists only the segments the content has values for. The preview environments menu shows the selected environment in the approval page instead of opening a new tab.
+* The constructor of `ExternalApprovalController` has changed. The previous constructor is obsolete and is removed in Workflow 19. The `Complete` action has moved to the new `CompleteExternalApprovalController`, with no change to the URL.
+
+### [18.3.2](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.2) (December 4 2026)
+
+* Fixes the dialog for adding or editing an entry in the **Document Type Actions** section of the content approvals settings not opening on a licensed site.
+
+### [18.3.1](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.1) (November 30 2026)
+
+* Rejecting a change opened the "assign to" dialog missing the author's name. The dialog also opened when there was no earlier approval stage to choose from, such as in a single-stage workflow, where a reject should go straight back to the author. Both came from the reject action never learning which task was current, due to the Workflow manager context not resolving [#200](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/200).
+* Approving the last stage of a workflow briefly showed the no-permission alert in place of the action buttons, as the modal closed. The actions panel no longer modifies its content if there is no active task, so the modal closes without the message appearing [#201](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/201).
+
 ### [18.3.0](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.0) (November 17 2026)
 
 * Fixes the scheduled date, status, and type text in workflow emails showing a raw localization key, such as `[scheduledforat]`. The key appeared when the recipient's culture had no translation. The text now falls back to the default culture [#197](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/197).
