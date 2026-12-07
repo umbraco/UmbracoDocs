@@ -52,6 +52,14 @@ Engage 19 checks at startup that the database schema alignment introduced in 17.
 
 Follow the [Schema Alignment Guide](schema-alignment-guide.md) to complete the alignment before you upgrade.
 
+#### Reporting data must be generated on Engage 17 or later
+
+This applies to a site that moves from Engage 13 through Engage 17 to Engage 19 without a reporting run in between. A site that has generated reporting data at least once on Engage 17 or 18 is not affected.
+
+The reporting tables are rebuilt by reporting data generation, not by the upgrade. Until the first generation on Engage 17 or later, they keep the Engage 13 structure. In that state, visitor charts in **Analytics** fail to load with an error, and the log shows `Invalid object name 'umbracoEngageReportingFctSessionNode'`.
+
+The next nightly reporting run fixes this by itself. To fix it sooner, [generate the reporting data manually](../installation/installation.md#the-first-run). Regenerating can slow the site down while it runs, so do it at a quiet time on a production site.
+
 #### Engage segments no longer come from the CMS segment service
 
 Engage no longer implements the CMS `ISegmentService`. Umbraco CMS 19 no longer limits segments by culture, so Engage supplies the cultures itself. The default CMS implementation returns an empty list for `GET /segment`, so the CMS never serves Engage segments.
