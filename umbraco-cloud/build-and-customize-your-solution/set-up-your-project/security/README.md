@@ -113,7 +113,7 @@ Basic authentication will not be available for projects running Umbraco 9. It is
 
 The Web Application Firewall lets you decide which requests reach each of your sites. You can allow, challenge, or block requests for each domain and for the built-in Umbraco addresses.
 
-Each domain uses the **Default settings** of its environment until you give the domain its own settings. Check on the Web Application Firewall page whether Managed Block is on for your domains. [Learn more about how this feature works and helps to secure your websites](web-application-firewall.md).
+WAF is enabled by default on the custom hostname(s) you add to your Umbraco Cloud project. Environments created before November 2024 may have WAF turned off. [Learn more about how this feature works and helps to secure your websites](web-application-firewall.md).
 
 ## Deploy API key
 
