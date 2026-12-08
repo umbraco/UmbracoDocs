@@ -17,7 +17,11 @@ This article summarizes the changes in each version of Umbraco Engage AI. Versio
 * A write tool checks the signed-in user's Engage section access, the site's Engage license, and the user's Engage permission before it saves.
 * Runs without a signed-in backoffice user, such as Umbraco Automate, are refused.
 
-[[PLACEHOLDER: read tools refuse on sites without the right Engage license feature, if that change ships in this release]]
+**Read tools**
+
+* A read tool checks that the site's Engage license includes the feature its data comes from: Analytics, Personalization, or A/B testing. If the feature is missing, the tool returns no data and says which read tools still work on that license.
+* The A/B tests tool needs only A/B testing. Without Analytics, it leaves out each test's goal name.
+* The summary tool needs only Analytics. Without Personalization, it leaves out the top campaign.
 
 **Version requirements**
 
