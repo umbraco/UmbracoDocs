@@ -5,7 +5,7 @@ Umbraco Forms is a commercial product. You can run Umbraco Forms unrestricted lo
 Version 13 supports both the one-off purchase and (in 13.6+) subscription license.
 
 {% hint style="info" %}
-One-off licenses are no longer available to purchase. Existing one-off licenses continue to work with Umbraco Forms 13. To upgrade to Umbraco Forms 17 or later, [migrate to a subscription license](umbraco.com/licenses/migrate-forms) first.
+One-off licenses are no longer available to purchase. Existing one-off licenses continue to work with Umbraco Forms 13. To upgrade to Umbraco Forms 17 or later, [migrate to a subscription license](https://umbraco.com/licenses/migrate-forms) first.
 {% endhint %}
 
 ## How does it work?
