@@ -480,6 +480,10 @@ Changing this setting requires a restart. The setting is available from Umbraco 
 
 ### EnvironmentApiVersion <a href="#environment-api-version" id="environment-api-version"></a>
 
+{% hint style="info" %}
+The `EnvironmentApiVersion` setting is available from Umbraco Deploy 17.5.
+{% endhint %}
+
 Sets the version of the API that this environment uses to transfer to and restore from other environments. It's also the lowest version the environment accepts from them. The available values are:
 
 * `V1` - the requests of an operation share a session that is kept on one server (the default value if the setting is missing). The environment switches to version 2 by itself for a remote environment that requires it.
@@ -491,9 +495,13 @@ Every environment that transfers to or restores from an environment set to `V2` 
 
 Version 2 ignores the [batch settings](#batch-settings), because it applies a transfer or restore in one step.
 
-Version 2 keeps the files of a running operation in the location set with [`OperationFileStore`](#operation-file-store). The setting is available from Umbraco Deploy 17.5.
+Version 2 keeps the files of a running operation in the location set with [`OperationFileStore`](#operation-file-store).
 
 ### OperationFileStore <a href="#operation-file-store" id="operation-file-store"></a>
+
+{% hint style="info" %}
+The `OperationFileStore` setting is available from Umbraco Deploy 17.5.
+{% endhint %}
 
 Determines where version 2 of the [environment API](#environment-api-version) keeps the files of a running operation, such as transferred files and packages. The available values are:
 
@@ -505,9 +513,9 @@ The servers of a load-balanced environment must be able to read each other's ope
 The setting only moves the operation files:
 
 * The media folder must still be shared between the servers or stored in blob storage.
-* Imports and exports use the temporary files of Umbraco CMS. Set the CMS `TemporaryFileUploadLocation` setting to a folder that all servers can reach.
+* Imports and exports use the temporary files of Umbraco CMS. Set the CMS [`Umbraco:CMS:Hosting:TemporaryFileUploadLocation`](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/hostingsettings) setting to a folder that all servers can reach.
 
-Changing this setting requires a restart. The setting is available from Umbraco Deploy 17.5.
+Changing this setting requires a restart.
 
 ### PreferLocalDbConnectionString
 

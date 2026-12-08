@@ -49,8 +49,6 @@ For illustration purposes, the following structure represents the full set of op
         "EnableSignatureCacheReads": true,
         "HttpClientTimeout": "0.0:20:00",
         "DiskOperationsTimeout": "0.0:05:00",
-        "SourceDeployBatchSize": null,
-        "PackageBatchSize": null,
         "MaxRequestLength": null,
         "AllowIgnoreDependenciesOperations": "None",
         "IgnoreBrokenDependenciesBehavior": "Restore",
@@ -226,17 +224,6 @@ A fifth timeout setting allows for the adjustment of the maximum time allowed fo
 This setting defaults to 5 minutes.
 
 All of these times are configured using [standard timespan format strings](https://docs.microsoft.com/en-us/dotnet/standard/base-types/standard-timespan-format-strings).
-
-### Batch settings <a href="#batch-settings" id="batch-settings"></a>
-
-Even with appropriate settings of the above timeouts, Deploy's backoffice transfer operations can hit a hard limit imposed by the hosting environment. For Azure, this is around 4 minutes. This will typically only be reached if deploying a considerable amount of items in one go. For example, a media folder with thousands of items can reach this limit.
-
-An error message of "The remote API has returned a response indicating a platform timeout" will be reported.
-
-If encountering this issue, there are two batch settings that can be applied with integer values (for example 500). This will cause Deploy to transfer items in batches, up to a maximum size. This will allow each individual batch to complete within the time available. The higher the value, the bigger the batches.
-
-* `SourceDeployBatchSize` - applies a batch setting for the transfer of multiple selected items to an upstream environment (such as a media folder with many images)
-* `PackageBatchSize` - applies a batch setting to the processing of a Deploy "package", which contains all the items selected for a Deploy operation, plus all the determined dependencies and relations
 
 ### MaxRequestLength
 
@@ -497,7 +484,7 @@ The servers of a load-balanced environment must be able to read each other's ope
 The setting only moves the operation files:
 
 * The media folder must still be shared between the servers or stored in blob storage.
-* Imports and exports use the temporary files of Umbraco CMS. Set the CMS `TemporaryFileUploadLocation` setting to a folder that all servers can reach.
+* Imports and exports use the temporary files of Umbraco CMS. Set the CMS [`Umbraco:CMS:Hosting:TemporaryFileUploadLocation`](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/hostingsettings) setting to a folder that all servers can reach.
 
 Changing this setting requires a restart.
 
