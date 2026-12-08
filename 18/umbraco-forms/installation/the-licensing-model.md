@@ -9,7 +9,7 @@ Umbraco Forms is available through a subscription-based license.
 Licenses are sold per domain and will also work on all subdomains. With every license, you will be able to configure two development/testing domains.
 
 {% hint style="info" %}
-Umbraco Forms 17 and later supports only subscription licenses. One-off license files (`.lic`) are not supported. If you have a one-off license, migrate to a subscription license before you upgrade. For more information, see the [announcement](https://github.com/umbraco/Announcements/issues/25).
+Umbraco Forms 17 and later supports only subscription licenses. One-off license files (`.lic`) are not supported. If you have a one-off license, [migrate to a subscription license](umbraco.com/licenses/migrate-forms) before you upgrade. For more information, see the [announcement](https://github.com/umbraco/Announcements/issues/25).
 {% endhint %}
 
 Let's say that you have a license configured for your domain, `mysite.com`, and you've configured two development domains, `devdomain.com` and `devdomain2.com`.
