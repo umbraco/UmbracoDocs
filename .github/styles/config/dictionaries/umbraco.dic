@@ -109,7 +109,7 @@ comparisonOperator
 compilable
 composable
 config/S
-configurator
+configurator/S
 connectionstring
 contactForm
 contentblock
@@ -185,6 +185,7 @@ endcode
 endembed
 endfile
 endhint
+endopenapi
 endswagger
 endstep
 endstepper
@@ -410,6 +411,7 @@ olderThan
 onboarding
 onwards
 Opayo
+openapi
 operationStatus
 Optimizely
 orderCalculator

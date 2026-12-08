@@ -65,6 +65,14 @@ public class MyContentFinder : IContentFinder
 }
 ```
 
+{% hint style="info" %}
+`TryFindContent` returns a `Task<bool>`. If your content finder does not call any asynchronous methods, return the result with `Task.FromResult`, as in this example.
+
+If it calls asynchronous methods, mark the method `async` and `await` those calls instead. The `IContentLastChanceFinder` example in the [NotFoundHandlers](#notfoundhandlers) section shows this.
+
+Marking a method `async` without awaiting anything triggers a compiler warning.
+{% endhint %}
+
 ### Adding and removing IContentFinders
 
 You can use either an extension on the Umbraco builder or a composer to access the `ContentFinderCollection` and add or remove specific `ContentFinders`.
