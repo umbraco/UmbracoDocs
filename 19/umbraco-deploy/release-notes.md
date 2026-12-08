@@ -23,9 +23,9 @@ This section contains the release notes for Umbraco Deploy 19, including all cha
 * Compatibility with Umbraco CMS 19.0.0-rc3.
   * See full details of breaking changes under [Breaking Changes Overview](upgrading/version-specific.md).
 * Add version 2 of the API that environments use to transfer and restore, for load-balanced environments without sticky sessions (session affinity). Version 2 keeps no session on a single server, so the requests of an operation can reach different servers.
-  * Set the `EnvironmentApiVersion` setting to `V2` on a load-balanced environment to use it. The default is `V1`.
+  * Set the [`EnvironmentApiVersion`](getting-started/deploy-settings.md#environment-api-version) setting to `V2` on a load-balanced environment to use it. The default is `V1`.
   * Umbraco Cloud environments with load balancing enabled use `V2` by default.
-  * Version 2 stores the files of a running operation in the `umbraco/Data/TEMP/DeployOperations` folder. Set the `OperationFileStore` setting to `Database` when the servers share the database, but not this folder. The media folder must still be shared between the servers or stored in blob storage.
+  * Version 2 stores the files of a running operation in the `umbraco/Data/TEMP/DeployOperations` folder. Set the [`OperationFileStore`](getting-started/deploy-settings.md#operation-file-store) setting to `Database` when the servers share the database, but not this folder. The media folder must still be shared between the servers or stored in blob storage.
   * The `SourceDeployBatchSize` and `PackageBatchSize` settings are removed. Transfers and restores are no longer split into batches.
 * Record every transfer, restore, partial restore, export, and import in a history, with the items and dependencies it included. Open the **History** tab of the **Deploy overview** panel and use the toggles to show the content and schema dependencies.
 * Keep export archives as temporary files of Umbraco CMS, so the download also works when it reaches another server. The CMS removes them after the `TemporaryFileLifeTime`, which is a day by default.

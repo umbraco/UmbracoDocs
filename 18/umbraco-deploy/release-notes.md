@@ -21,10 +21,10 @@ This section contains the release notes for Umbraco Deploy 18, including all cha
 ### [18.3.0-rc2](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.0) (December 8th 2026)
 
 * Add version 2 of the API that environments use to transfer and restore, for load-balanced environments without sticky sessions (session affinity). Version 2 keeps no session on a single server, so the requests of an operation can reach different servers.
-  * Set the `EnvironmentApiVersion` setting to `V2` on a load-balanced environment to use it. The default is `V1`.
+  * Set the [`EnvironmentApiVersion`](getting-started/deploy-settings.md#environment-api-version) setting to `V2` on a load-balanced environment to use it. The default is `V1`.
   * An environment set to `V2` only accepts transfers and restores from environments that run Deploy 18.3 or later. These environments switch to version 2 by themselves, without a change to their settings.
   * Umbraco Cloud environments with load balancing enabled use `V2` by default.
-  * Version 2 stores the files of a running operation in the `umbraco/Data/TEMP/DeployOperations` folder. Set the `OperationFileStore` setting to `Database` when the servers share the database, but not this folder. The media folder must still be shared between the servers or stored in blob storage.
+  * Version 2 stores the files of a running operation in the `umbraco/Data/TEMP/DeployOperations` folder. Set the [`OperationFileStore`](getting-started/deploy-settings.md#operation-file-store) setting to `Database` when the servers share the database, but not this folder. The media folder must still be shared between the servers or stored in blob storage.
   * Version 2 ignores the [`SourceDeployBatchSize` and `PackageBatchSize`](getting-started/deploy-settings.md#batch-settings) settings. Both settings are obsolete and will be removed in Deploy 19.
 * Record every transfer, restore, partial restore, export, and import in a history, with the items and dependencies it included. Open the **History** tab of the **Deploy overview** panel and use the toggles to show the content and schema dependencies.
 * Keep export archives as temporary files of Umbraco CMS, so the download also works when it reaches another server. The CMS removes them after the `TemporaryFileLifeTime`, which is a day by default.

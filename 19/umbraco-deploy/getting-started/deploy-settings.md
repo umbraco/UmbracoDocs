@@ -71,6 +71,8 @@ For illustration purposes, the following structure represents the full set of op
         "PostDeploySchemaOperation": "None",
         "DiskMode": "ReadWrite",
         "StartupOperations": "None",
+        "EnvironmentApiVersion": "V1",
+        "OperationFileStore": "FileSystem",
         "PreferLocalDbConnectionString": false,
         "MediaFileChecksumCalculationMethod": "PartialFileContents",
         "NumberOfSignaturesToUseAllRelationCache": 100,
@@ -469,6 +471,33 @@ Runs schema operations in the background after the site has started, without the
 Combine the values to run both operations, for example `DeploySchema, CleanSchema`. The schema is always deployed before it's cleaned, and cleaning is skipped when the schema deployment didn't complete. Take the same caution with `CleanSchema` as described for [`PostDeploySchemaOperation`](#post-deploy-schema-operation).
 
 The operations never run at the same time as another deployment on the same or another server. They wait up to the [`DiskOperationsTimeout`](#timeout-settings) for a running deployment to complete.
+
+Changing this setting requires a restart.
+
+### EnvironmentApiVersion <a href="#environment-api-version" id="environment-api-version"></a>
+
+Sets the version of the API that this environment uses to transfer to and restore from other environments. It's also the lowest version the environment accepts from them. The available values are:
+
+* `V1` - the requests of an operation share a session that is kept on one server (the default value if the setting is missing). The environment switches to version 2 by itself for a remote environment that requires it.
+* `V2` - no session is kept on a single server, so the requests of an operation can reach different servers. The environment refuses version 1 requests.
+
+Use `V2` on a load-balanced environment that doesn't use sticky sessions (session affinity). On Umbraco Cloud, `V2` is the default for environments with load balancing enabled, unless you set the value yourself.
+
+Version 2 keeps the files of a running operation in the location set with [`OperationFileStore`](#operation-file-store).
+
+### OperationFileStore <a href="#operation-file-store" id="operation-file-store"></a>
+
+Determines where version 2 of the [environment API](#environment-api-version) keeps the files of a running operation, such as transferred files and packages. The available values are:
+
+* `FileSystem` - the files are kept in the `umbraco/Data/TEMP/DeployOperations` folder (the default value if the setting is missing).
+* `Database` - the files are kept in the database.
+
+The servers of a load-balanced environment must be able to read each other's operation files, because the requests of an operation reach different servers. With `FileSystem`, the servers need to share this folder. That's the case for the instances of a scaled-out Azure App Service and for load-balanced Umbraco Cloud environments. Use `Database` when the servers share the database, but not this folder.
+
+The setting only moves the operation files:
+
+* The media folder must still be shared between the servers or stored in blob storage.
+* Imports and exports use the temporary files of Umbraco CMS. Set the CMS `TemporaryFileUploadLocation` setting to a folder that all servers can reach.
 
 Changing this setting requires a restart.
 
