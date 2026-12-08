@@ -18,6 +18,12 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 This section contains the release notes for Umbraco Commerce 18, including all changes for this version.
 
+#### 18.2.2 (8th Dec 2026)
+
+* Improved how the Storefront API handles order properties during checkout.
+* Stopped the Storefront API from deleting finalized orders.
+* Fixed servers in a load-balanced site running Commerce's database updates at the same time, which could stop a server from starting.
+
 #### 18.2.1 (2nd Dec 2026)
 
 * Fixed the customer upgrade creating duplicate customers for emails that already had one, and merged the duplicates it created ([#929](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/929)).
