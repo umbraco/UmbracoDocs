@@ -18,6 +18,46 @@ If you are upgrading to a new major version, you can find the details about the 
 
 This section contains the release notes for Umbraco Deploy 19, including all changes for this version.
 
+### [19.0.0-rc2](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F19.0.0) (December 8th 2026)
+
+* Compatibility with Umbraco CMS 19.0.0-rc3.
+  * See full details of breaking changes under [Breaking Changes Overview](upgrading/version-specific.md).
+* Add version 2 of the API that environments use to transfer and restore, for load-balanced environments without sticky sessions (session affinity). Version 2 keeps no session on a single server, so the requests of an operation can reach different servers.
+  * Set the `EnvironmentApiVersion` setting to `V2` on a load-balanced environment to use it. The default is `V1`.
+  * Umbraco Cloud environments with load balancing enabled use `V2` by default.
+  * Version 2 stores the files of a running operation in the `umbraco/Data/TEMP/DeployOperations` folder. Set the `OperationFileStore` setting to `Database` when the servers share the database, but not this folder. The media folder must still be shared between the servers or stored in blob storage.
+  * The `SourceDeployBatchSize` and `PackageBatchSize` settings are removed. Transfers and restores are no longer split into batches.
+* Record every transfer, restore, partial restore, export, and import in a history, with the items and dependencies it included. Open the **History** tab of the **Deploy overview** panel and use the toggles to show the content and schema dependencies.
+* Keep export archives as temporary files of Umbraco CMS, so the download also works when it reaches another server. The CMS removes them after the `TemporaryFileLifeTime`, which is a day by default.
+* Fix **Queue for transfer** failing with `Unknown error` for users without access to all languages [#358](https://github.com/umbraco/Umbraco.Deploy.Issues/issues/358). Users with access to some languages can now queue invariant documents, media, and schema items. For documents that vary by culture, the dialog only lists the languages of the document and disables the ones the user can't access.
+* Explain why a Deploy operation is denied, such as missing permissions or missing language access, instead of showing `Unknown error`.
+* Use the Umbraco CMS terms in the **Deploy overview** panel and in the queue, restore, and export dialogs, such as **Include descendants**, **Publish at**, and **Language**. These labels now follow the backoffice language. A queued item now also shows its publish date.
+* Show the number of queued items above the transfer queue. Previously, it showed the number of entity types.
+* Import languages with a culture that Umbraco CMS accepts but the server doesn't list, such as `en-FR` [#360](https://github.com/umbraco/Umbraco.Deploy.Issues/issues/360). The `IProvideInstalledLanguages` interface is removed.
+* Stop updating the Deploy signature of a member on every login [#361](https://github.com/umbraco/Umbraco.Deploy.Issues/issues/361). This lowers the database load on sites with many member logins.
+* Fix Document Types without a history cleanup policy showing as changed in the schema comparison when their `.uda` file has no `HistoryCleanup` property. The checksum of every Document Type without a cleanup policy changes once. Environments on different versions show these Document Types as changed until all of them are upgraded.
+* Deploy the schema when a `deploy` trigger file arrives while another operation runs. Previously, the trigger file was skipped and stayed in place. Deploy now retries until the [`DiskOperationsTimeout`](getting-started/deploy-settings.md#timeout-settings) passes.
+* Run schema deployments on Umbraco Cloud while the license is still being validated. Previously, the first schema deployment of a new environment could fail with `license check failed with status: Pending`.
+* Release media files after calculating their checksum. Previously, a file could stay locked for minutes after a restore or export, and a following import or transfer failed with `being used by another process`.
+* Return a validation error instead of a server error when importing schema in `ReadOnly` [disk mode](getting-started/deploy-settings.md#disk-mode).
+* Convert a media path in the settings of legacy grid content when migrating it. Previously, the value was lost.
+* Read the transfer queue once per request when marking the queued items in trees and collections.
+* Log expected failures, such as a busy environment, as warnings instead of errors.
+* Show the import options in an **Options** box.
+* Show a loader while the **Schema** and **Status** workspaces of Deploy in the **Settings** section load.
+* Rename the release date to publish time, following Umbraco 19. This changes C# members and the `releaseDate` property of the Deploy Management API. See [Publish and unpublish time](upgrading/version-specific.md#publish-and-unpublish-time) for the details.
+* Deny creating, updating, and deleting schema in the backoffice in `ReadOnly` [disk mode](getting-started/deploy-settings.md#disk-mode). Previously, these changes were saved and then overwritten by the next schema deployment.
+* Remove the clean-up of export archives from the **Status** workspace, including the `deploy-deleteexportarchives` trigger file. See [Delete leftover export archives](upgrading/version-specific.md#delete-leftover-export-archives) when you upgrade from Deploy 17.4, 18.2, or earlier.
+* Convert legacy media picker values when the Data Type is migrated to the single media picker of Umbraco 19. This also covers media values in the settings of legacy grid content.
+* Keep the layout and the reference to a Library element when migrating a Block List value to a Single Block.
+* Add dependencies for the dynamic root of document picker Data Types.
+* Check the Document Blueprint start nodes of the user on Deploy operations.
+* Move a Library folder when its parent changed, instead of failing the restore.
+* Fix transfers and restores failing with a write lock timeout on SQLite.
+* Keep the Deploy requests in step with the backoffice session. Previously, the **Status** workspace showed the session timeout warning and the login dialog while the session was still active.
+* Add the `TryGetOwnerUserId()` extension method on `IDeployContext`, which returns the user who owns the operation without falling back to the super user.
+* Export constants for the Deploy entity action aliases, the entity action registrar, and the entity type mapping from `@umbraco-deploy/backoffice`. The `Deploy.EntityAction.Import` alias is removed from the `DeployEntityActionType` type, because import is no longer an entity action.
+
 ### [19.0.0-rc1](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F19.0.0) (November 12th 2026)
 
 * Compatibility with Umbraco CMS 19.0.0-rc1 and .NET 11.
