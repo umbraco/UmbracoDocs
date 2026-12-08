@@ -76,6 +76,29 @@ Below are the release notes for Umbraco Engage 18, detailing all changes in this
 * Resolves security advisory [GHSA-gq5w-hprc-q59x](https://github.com/umbraco/Umbraco.Engage.Issues/security/advisories/GHSA-gq5w-hprc-q59x)
 * Previously the Umbraco.Engage.Core package included its own copies of the Common, Data, Infrastructure and Web DLLs. These are now resolved as dependencies. Building after upgrading package references will ensure the stale Umbraco.Engage.Core DLL is removed.
 
+**Analytics and reporting**
+
+* Nightly reporting data generation is now spread across a time window. `DataGenerationTime` now defaults to empty. When it is empty, the processing server picks a random time between 01:00 and 05:00 in the reporting time zone. The server keeps that time across restarts.
+* An explicit `DataGenerationTime` is now scheduled in the reporting time zone instead of the server time zone. The Reporting settings panel shows the resolved time, marked "(automatic)" when it was chosen automatically.
+* After a restart, a missed automatic run for the current night runs once if it is still before 06:00 in the reporting time zone.
+* Average columns in Analytics tables no longer show a total.
+* Video playtime averages are now weighted by the number of plays.
+* Fixed the Pageviews table being slow, or failing with a server error, on large datasets when "Include subpages" was selected.
+
+**A/B testing and personalization**
+
+* Previewing a personalization or an A/B test variant now shows the variant without a visitor cookie. Previously, the editor saw the default content unless the browser already had the Engage visitor cookie. Preview no longer creates a visitor cookie or profile.
+* Fixed starting or scheduling a new A/B test saving a variant without a name. **Start** and **Schedule** are now offered only after the first save, and are refused while a variant has no name.
+* Unscheduling a test now has its own endpoint (`POST ab-test/unschedule`), which returns a scheduled test to Draft and skips configuration validation. An unnamed variant or an inactive goal no longer blocks it.
+* A variant can no longer be added to a test that has left Draft, and the name of a variant on such a test cannot be cleared.
+* Starting or scheduling a single page test on a page whose document type does not vary by segment is now refused with a message about segmentation, in place of the variant name error.
+* `AbTestValidator` has a new public constructor. The previous constructor still works and is marked as obsolete.
+
+**Permissions**
+
+* Access to the Engage backoffice API is now granted through Umbraco user group permission verbs, such as `Engage.Analytics.Read` and `Engage.AbTesting.Write`. A migration moves existing per-group settings to the new verbs.
+* The Engage Cockpit now follows the user's access to the Engage section and the Read verbs of their user groups.
+
 #### [18.3.0-rc2](https://www.nuget.org/packages/Umbraco.Engage/18.3.0) (November 5th 2026)
 
 **Analytics and reporting**
