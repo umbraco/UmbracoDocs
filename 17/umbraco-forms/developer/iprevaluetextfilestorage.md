@@ -13,7 +13,7 @@ You can use the following composer to move the prevalue text files into the medi
 ```csharp
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.IO;
-using Umbraco.Cms.Core.Scoping;
+using Umbraco.Cms.Infrastructure.Scoping;
 using Umbraco.Forms.Core.Data;
 
 public class PreValueTextFileSystemStorageComposer : IComposer

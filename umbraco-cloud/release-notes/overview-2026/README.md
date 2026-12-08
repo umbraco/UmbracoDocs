@@ -6,8 +6,15 @@ description: Get an overview of the release notes for each month in 2026.
 
 Each item is prefixed with the date (DD/MM) it was added to the release notes. Use the dates to match a change in behaviour on your project with a release.
 
+## [December 2026](2026-12-releasenotes.md)
+
+* [03/12] - **Web Application Firewall** - Decide which requests reach each of your sites. Allow, challenge, or block requests for each domain from the Cloud Portal.
+* [01/12] - **Hostname monitor alerts** - Get an email or webhook notification when one of your hostname monitors reports your site as down.
+* [01/12] - **More Hostname Monitoring locations on Starter and Standard** - Starter now checks up to 2 locations every 10 minutes. Standard checks up to 3 locations.
+
 ## [November 2026](2026-11-releasenotes.md)
 
+* [25/11] - **Firewall events on Traffic & Performance** - See which requests the firewall blocked, challenged, or allowed on your hostnames, and which rules acted.
 * [24/11] - **Release Umbraco.Cloud.Cms 17.2.5 & 18.0.5** - Fixes Umbraco ID login on projects that use `Microsoft.Data.SqlClient` 7.
 * [23/11] - **Default hostnames on Traffic & Performance** - See edge traffic for the default hostname of an environment, without adding a custom hostname first.
 * [19/11] - **Release Umbraco.Cloud.Cms 17.2.4 & 18.0.4** - Updates dependencies.
