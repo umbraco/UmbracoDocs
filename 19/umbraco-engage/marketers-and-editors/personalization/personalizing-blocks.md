@@ -8,7 +8,7 @@ description: >-
 
 Umbraco Engage allows varying the content of a block by segment. A block follows the personalization of the page the block is on. A visitor who sees the personalized variant of a page also sees the personalized content of the blocks on that page.
 
-It is not necessary to personalize a whole block property to change one line inside a block.
+It isn't necessary to personalize a whole block property to change one line inside a block.
 
 Block personalization works with a personalization on a specific page and with a [Single-page A/B Test](../ab-testing/types-of-ab-tests/single-page-ab-test.md). The following property editors are supported, including blocks nested inside other blocks:
 
