@@ -69,6 +69,7 @@ The CSV exports now use CsvHelper 34. The exported files don't change. Custom ex
 * Themes: Don't block **Next** on a page that comes before a validation rule's fields [#1839](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1839)
 * Themes: Focus an empty single or multiple choice field that fails validation [#1841](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1841)
 * Entries: Show "This value is hidden." for sensitive values you don't have access to [#1848](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1848)
+* Analytics: Let the column headings of the **Forms** table on the overview wrap, so the **Form** column keeps its width [Umbraco.Analytics.UI#53](https://github.com/umbraco/Umbraco.Analytics.UI/issues/53)
 * Multi-page Forms: Stop a submission from hanging on SQLite when a later page has conditional fields [#1820](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1820)
 * Workflows: Ignore empty entries in a Change Record State workflow's **Words**, so a trailing comma no longer matches every entry [#1830](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1830)
 * Management API: Validate workflow settings with the same checks as form save, and name the refused settings in the error's `detail` [#1825](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1825)
