@@ -20,7 +20,11 @@ dotnet add package Umbraco.Mcp.HostedAuth --version "17.*"
 
 That's it — no configuration is required.
 
-The package detects that your project has an `umbraco-cloud.json` file (every Cloud project does) and registers itself in **Cloud mode** automatically. On startup it checks which Umbraco products are installed. CMS is always present, and Commerce, Engage, or Workflow are picked up if their package is installed. It then registers an editor and developer OAuth client for each product it finds.
+The package detects that your project has an `umbraco-cloud.json` file (every Cloud project does) and registers itself in **Cloud mode** automatically. On startup it checks which Umbraco products are installed. CMS is always present. Automate, Commerce, Engage, Forms, and Workflow are picked up if their package is installed. It then registers an OAuth client for each hosted MCP server of the products it finds.
+
+{% hint style="info" %}
+The Automate and Forms MCP servers need `Umbraco.Mcp.HostedAuth` 17.2.0 or later. If your project has an earlier version, update the package and deploy again.
+{% endhint %}
 
 ## Verify the Connection
 

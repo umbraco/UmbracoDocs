@@ -24,20 +24,33 @@ Every project on Umbraco Cloud is reachable through Umbraco's own shared hosted 
 https://{product}.{mcp-type}.{major}.mcp.umbraco.ai/at/{alias}.{region}/mcp
 ```
 
-* `{product}` — `cms` today.
-* `{mcp-type}` — `editor` or `developer`.
-* `{major}` — the Umbraco major version your site runs, `17` or `18`.
+* `{product}` — `cms`, `automate`, `engage`, or `forms`.
+* `{mcp-type}` — `editor` or `developer`. Automate and Forms each have a single MCP server, so their URLs leave out `{mcp-type}`.
+* `{major}` — the Umbraco major version your site runs: `17`, `18`, or `19`.
 * `{alias}.{region}` — your Umbraco Cloud project's alias and region, the same pair that makes up your project's own domain (`{alias}.{region}.umbraco.io`).
 
-| MCP server | Umbraco 17                        | Umbraco 18                        |
-| ---------- | --------------------------------- | --------------------------------- |
-| Editor     | `cms.editor.17.mcp.umbraco.ai`    | `cms.editor.18.mcp.umbraco.ai`    |
-| Developer  | `cms.developer.17.mcp.umbraco.ai` | `cms.developer.18.mcp.umbraco.ai` |
+| MCP server    | Host                                      |
+| ------------- | ----------------------------------------- |
+| CMS Editor    | `cms.editor.{major}.mcp.umbraco.ai`       |
+| CMS Developer | `cms.developer.{major}.mcp.umbraco.ai`    |
+| Automate      | `automate.{major}.mcp.umbraco.ai`         |
+| Engage        | `engage.developer.{major}.mcp.umbraco.ai` |
+| Forms         | `forms.{major}.mcp.umbraco.ai`            |
+
+{% hint style="info" %}
+The Automate, Engage, and Forms MCP servers are available when the product is installed on your site. The Automate and Forms MCP servers need `Umbraco.Mcp.HostedAuth` 17.2.0 or later.
+{% endhint %}
 
 For example, a project with alias `my-project` in region `euwest01`, running Umbraco 17, connects its Editor MCP client to:
 
 ```
 https://cms.editor.17.mcp.umbraco.ai/at/my-project.euwest01/mcp
+```
+
+The same project connects its Forms MCP client to:
+
+```
+https://forms.17.mcp.umbraco.ai/at/my-project.euwest01/mcp
 ```
 
 {% hint style="info" %}
@@ -67,3 +80,4 @@ Once connected, explore the tools available to you:
 
 * [Available Tools](../../mcp-servers/cms-editor-mcp/available-tools.md) — complete reference of all Editor MCP tools.
 * [Configuration Options](../../mcp-servers/cms-editor-mcp/configuration.md) — how to control which tools are enabled.
+* [MCP Servers](../../mcp-servers/README.md) — the other Umbraco MCP servers, including Automate, Engage, and Forms.

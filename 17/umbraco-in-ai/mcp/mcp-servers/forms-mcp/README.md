@@ -19,6 +19,14 @@ See [Configuration Options](configuration.md#cms-mcp-server-chaining) to learn m
 ## Requirements
 
 * An Umbraco 17 installation with **Umbraco Forms** 17 installed
+
+For a hosted connection, you also need:
+
+* `Umbraco.Mcp.HostedAuth` 17.2.0 or later installed on the site. See [Set Up a Hosted MCP Server](../../setup-a-hosted-mcp-server/README.md).
+* A backoffice user account with access to the **Forms** section, and to **Content** (or other sections) if you plan to use the chained CMS tools
+
+For a local connection, you also need:
+
 * An [API User](https://docs.umbraco.com/umbraco-cms/fundamentals/data/users/api-users) with access to the **Forms** section, and to **Content** (or other sections) if you plan to use the chained CMS tools
 * `Node.js` 22 (22.23.4 or later), 24 (24.22.1 or later), or 26.12.1 or later. Earlier releases have a known [security vulnerability](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases).
 
@@ -30,6 +38,8 @@ The Forms MCP Server has a separate release line for each Umbraco major version.
 | --- | --- | --- |
 | 17 | 17.x | `@umbraco-forms/mcp@lts-17` |
 | 18 | 18.x | `@umbraco-forms/mcp` |
+
+A hosted connection has no package to install. The Umbraco major version is part of the [MCP URL](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md#finding-your-mcp-url).
 
 The package was previously published as `@umbraco-forms/mcp-dev`. If your MCP client configuration still uses the old name, change it to the package in the table.
 
@@ -66,13 +76,26 @@ Example use cases:
 
 As with the CMS Developer MCP Server, this server exposes powerful, direct access to the Forms Management API. Incorrect commands could unintentionally delete forms, change workflows, or alter submitted entries.
 
-{% hint style="warning" %}
-Do not connect the Forms MCP Server to a production Umbraco environment. Always use a local or isolated development instance.
-{% endhint %}
-
 ## Getting started
 
-### Umbraco Setup
+You can connect to the Forms MCP Server as a hosted service, or run it locally.
+
+### Hosted Setup
+
+A hosted connection runs the Forms MCP Server as a remote service. You sign in with your own Umbraco backoffice account, and the tools act with your permissions.
+
+1. Enable hosted MCP on your site. Follow the [Umbraco Cloud Quick Start](../../setup-a-hosted-mcp-server/cloud-quickstart.md) or the [Self-Hosted Quick Start](../../setup-a-hosted-mcp-server/self-hosted-quickstart.md).
+2. Connect your AI client to the Forms MCP URL. For an Umbraco Cloud project, the URL is `https://forms.17.mcp.umbraco.ai/at/{alias}.{region}/mcp`. See [Hosted MCP Setup](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md) for the client setup guides.
+
+Umbraco Forms has its own permissions, such as **Manage Forms** and **View Entries**. Check that your user account has the Forms permissions your tasks need.
+
+The chained `cms--` tools use the same sign-in, so you don't need a separate connection to the CMS Developer MCP Server.
+
+### Local Setup
+
+A local setup runs the Forms MCP Server as a Node.js process on your machine, connected through an API user.
+
+#### Umbraco Setup
 
 Before connecting the MCP Server, create an [API User](https://docs.umbraco.com/umbraco-cms/fundamentals/data/users/api-users) in Umbraco. Grant this user access to the **Forms** section, plus any additional sections (such as **Content**) reached through the chained CMS tools.
 
@@ -82,7 +105,7 @@ Umbraco Forms also has its own permissions, such as **Manage Forms** and **View 
 Only use a dedicated API user for MCP connections. Do not share or reuse credentials from an existing backoffice user.
 {% endhint %}
 
-### Host Setup
+#### Host Setup
 
 Each MCP-compatible host application has its own setup process. See the [Local MCP Setup](../../connect-to-an-mcp-server/local-mcp-setup/README.md) guides for the main developer environments: Claude Desktop, Claude Code, Cursor, GitHub Copilot, and OpenAI Codex.
 
@@ -115,7 +138,7 @@ The same setup pattern applies here, using the Forms server's package instead of
 
 Restart your MCP client after saving the configuration.
 
-### Verify the Connection
+#### Verify the Connection
 
 You can check the server without connecting an MCP client. The following commands list the available tools and show the resolved configuration, with secrets masked:
 
@@ -134,26 +157,10 @@ Choosing the right tools improves how efficiently the AI communicates with Umbra
 
 For advanced configuration options and environment variable settings, see the [Configuration guide](configuration.md).
 
-#### Never Use Against Production Environments
+#### Personal Data in Submitted Entries
 
-{% hint style="danger" %}
-**Critical: Do not connect the Forms MCP Server to a production Umbraco environment.**
-
-The Forms MCP Server provides powerful, direct access to your Umbraco Forms Management API - and, through chaining, to the CMS Management API as well. Misconfigurations or misunderstood commands can cause immediate and potentially destructive damage to forms, workflows, submitted entries, or content.
-
+{% hint style="warning" %}
 Submitted entries often contain personal data. Any entry that the AI agent reads is sent to the AI tool as part of the conversation.
-
-**Always use the Forms MCP Server with:**
-
-* Local development instances only
-* Isolated staging or test environments
-* Environments where data loss or corruption would not impact live users or business operations
-
-**Never connect to:**
-
-* Production websites
-* Live client sites
-* Any environment where forms, entries, or configuration changes could affect real users
 {% endhint %}
 
 ## Working with the MCP Server

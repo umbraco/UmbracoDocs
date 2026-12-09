@@ -19,6 +19,14 @@ See [Configuration Options](configuration.md#cms-mcp-server-chaining) to learn m
 ## Requirements
 
 * An Umbraco 17 installation with **Umbraco Engage** 17.5.0 or later installed and licensed
+
+For a hosted connection, you also need:
+
+* `Umbraco.Mcp.HostedAuth` 17.2.0 or later installed on the site. See [Set Up a Hosted MCP Server](../../setup-a-hosted-mcp-server/README.md).
+* A backoffice user account with access to the **Engage** section, and to **Content** (or other sections) if you plan to use the chained CMS tools
+
+For a local connection, you also need:
+
 * An [API User](https://docs.umbraco.com/umbraco-cms/fundamentals/data/users/api-users) with access to the **Engage** section, and to **Content** (or other sections) if you plan to use the chained CMS tools
 * `Node.js` 22 (22.23.4 or later), 24 (24.22.1 or later), or 26.12.1 or later. Earlier releases have a known [security vulnerability](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases).
 
@@ -30,6 +38,8 @@ The Engage MCP Server has a separate release line for each Umbraco major version
 | --- | --- | --- |
 | 17 | 17.5.0 or later | `@umbraco-engage/mcp@lts-17` |
 | 18 | 18.2.0 or later | `@umbraco-engage/mcp` |
+
+A hosted connection has no package to install. The Umbraco major version is part of the [MCP URL](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md#finding-your-mcp-url).
 
 The package was previously published as `@umbraco-engage/mcp-dev`. The command is now `engage-mcp-server` (it was `umbraco-engage-mcp-dev`), so also update any script that runs the old command. If your MCP client configuration still uses the old name, change it to the package in the table.
 
@@ -60,7 +70,22 @@ Do not connect the Engage MCP Server to a production Umbraco environment. Always
 
 ## Getting started
 
-### Umbraco Setup
+You can connect to the Engage MCP Server as a hosted service, or run it locally.
+
+### Hosted Setup
+
+A hosted connection runs the Engage MCP Server as a remote service. You sign in with your own Umbraco backoffice account, and the tools act with your permissions.
+
+1. Enable hosted MCP on your site. Follow the [Umbraco Cloud Quick Start](../../setup-a-hosted-mcp-server/cloud-quickstart.md) or the [Self-Hosted Quick Start](../../setup-a-hosted-mcp-server/self-hosted-quickstart.md).
+2. Connect your AI client to the Engage MCP URL. For an Umbraco Cloud project, the URL is `https://engage.developer.17.mcp.umbraco.ai/at/{alias}.{region}/mcp`. See [Hosted MCP Setup](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md) for the client setup guides.
+
+The chained `cms--` tools use the same sign-in, so you don't need a separate connection to the CMS Developer MCP Server.
+
+### Local Setup
+
+A local setup runs the Engage MCP Server as a Node.js process on your machine, connected through an API user.
+
+#### Umbraco Setup
 
 Before connecting the MCP Server, create an [API User](https://docs.umbraco.com/umbraco-cms/fundamentals/data/users/api-users) in Umbraco. Grant this user access to the **Engage** section, plus any additional sections (such as **Content**) reached through the chained CMS tools.
 
@@ -68,7 +93,7 @@ Before connecting the MCP Server, create an [API User](https://docs.umbraco.com/
 Only use a dedicated API user for MCP connections. Do not share or reuse credentials from an existing backoffice user.
 {% endhint %}
 
-### Host Setup
+#### Host Setup
 
 Each MCP-compatible host application has its own setup process. See the [Local MCP Setup](../../connect-to-an-mcp-server/local-mcp-setup/README.md) guides for the main developer environments: Claude Desktop, Claude Code, Cursor, GitHub Copilot, and OpenAI Codex.
 
