@@ -20,7 +20,7 @@ If you are upgrading to a new major version, you can find information about the 
 
 This section contains the release notes for Umbraco Forms 18 including all changes for this version.
 
-### [18.4.0](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F18.4.0) (release date to be confirmed)
+### [18.4.0-rc](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F18.4.0) (release date to be confirmed)
 
 #### Workflow settings checked when a form is saved
 
@@ -38,6 +38,16 @@ The new checks are:
 * Form Design: Wrap long field captions and condition summaries in the **Design** view, and show each field's alias on its own line [#1815](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1815)
 * Workflows: Ignore empty entries in a Change Record State workflow's **Words**, so a trailing comma no longer matches every entry [#1830](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1830)
 * Management API: Validate workflow settings with the same checks as form save, and name the refused settings in the error's `detail` [#1825](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1825)
+* Multi-page Forms: Skip an advanced validation rule that uses a field on another page, so the rule no longer stops **Next** from working [#1839](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1839)
+* Date Picker: Store a date typed into the field, instead of saving the entry without a date when no date was picked from the calendar [#1840](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1840)
+* Themes: Scroll to and focus a mandatory Single Choice or Multiple Choice field that is left empty when the form is submitted [#1841](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1841)
+* Form Design: Accept a field's existing alias while it's unchanged, so a form with an alias containing characters such as `æ`, `ø` or `å` can be saved [#1843](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1843)
+* Form Templates: Read the workflow settings of a form exported from Forms 14 or later and used as a template, instead of failing to create the form [#1846](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1846)
+* Form Templates: Add a template's **On Reject** workflows to the new form, instead of dropping them [#1846](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1846)
+* Backoffice: Show the message from a notification handler that cancels a save, instead of only a cross on the **Save** button [#1847](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1847)
+* Entries: Show **This value is hidden.** for a sensitive value withheld from the user, instead of `[isSensitiveValue]` [#1848](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1848)
+* Entries: Leave withheld sensitive values out of the editable fields when editing an entry, so saving can't overwrite the stored value [#1848](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1848)
+* Record Storage: On SQLite, stop submitting, approving, rejecting or deleting an entry from hanging and then failing with "database is locked" while workflows run [#1820](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1820)
 
 {% hint style="warning" %}
 This release changes some existing behaviour. Check the [Workflow settings checked when a form is saved](upgrading/version-specific.md#workflow-settings-checked-when-a-form-is-saved) section of the Version Specific Upgrade Notes article before upgrading.
