@@ -26,7 +26,7 @@ This section contains the release notes for Umbraco Deploy 18, including all cha
 
 * Fix transfers and restores that run at the same time failing with a duplicate key error on `PK_deploySignature`. Deploy now locks its signature table while writing to it. Upgrading adds this lock to the database.
 * Show the login dialog when the backoffice session ends during Deploy requests, instead of repeated `Unknown error` notifications. After signing in again, Deploy retries the request and reconnects the progress updates of running operations.
-* Include the start node and the dynamic root of a Multi Node Tree Picker as dependencies of its Data Type, so the Data Type isn't deployed without the content, media, or Document Types it refers to.
+* Include the start node and the dynamic root of a Multi Node Tree Picker as dependencies of its Data Type. The Data Type is no longer deployed without the content, media, or Document Types it refers to.
 * Fix restoring a Document Blueprint that was moved to another folder. Previously, the restore failed with `Parent does not exist or is trashed`.
 * Detect moving or trashing an Element folder as a change, and move the folder on restore when its parent changed. Previously, the restore failed with `Moving containers is not supported`.
 * Detect moving a Member Type into or out of a folder as a change, and update its `.uda` file.

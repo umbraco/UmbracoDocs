@@ -29,7 +29,7 @@ This section contains the release notes for Umbraco Deploy 19, including all cha
 * Compatibility with Umbraco CMS 19.0.0-rc5.
   * See full details of breaking changes under [Breaking Changes Overview](upgrading/version-specific.md).
 * Fix transfers and restores that run at the same time failing with a duplicate key error on `PK_deploySignature`. Deploy now locks its signature table while writing to it. Upgrading adds this lock to the database.
-* Include the start node and the dynamic root of a Multi Node Tree Picker as dependencies of its Data Type, so the Data Type isn't deployed without the content, media, or Document Types it refers to.
+* Include the start node and the dynamic root of a Multi Node Tree Picker as dependencies of its Data Type. The Data Type is no longer deployed without the content, media, or Document Types it refers to.
 * Fix restoring a Document Blueprint that was moved to another folder. Previously, the restore failed with `Parent does not exist or is trashed`.
 * Detect trashing an Element folder as a change.
 * Detect moving a Member Type into or out of a folder as a change, and update its `.uda` file.
