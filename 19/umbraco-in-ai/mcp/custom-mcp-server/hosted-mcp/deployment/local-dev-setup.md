@@ -1,5 +1,7 @@
 ---
-description: Step-by-step guide to running the Hosted MCP server locally with wrangler dev and a local Umbraco instance.
+description: >-
+  Step-by-step guide to running the Hosted MCP server locally with wrangler dev
+  and a local Umbraco instance.
 ---
 
 # Local Development Setup
@@ -7,7 +9,7 @@ description: Step-by-step guide to running the Hosted MCP server locally with wr
 This guide walks you through running the hosted MCP server locally with `wrangler dev` and a local Umbraco instance.
 
 {% hint style="info" %}
-The [`create-umbraco-mcp-server`](../../create-umbraco-mcp-server/README.md) CLI handles all of this setup automatically. Use this page as a reference for understanding the configuration or troubleshooting issues.
+The [`create-umbraco-mcp-server`](../../create-umbraco-mcp-server/) CLI handles all of this setup automatically. Use this page as a reference for understanding the configuration or troubleshooting issues.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -16,9 +18,9 @@ Running one of Umbraco's pre-built Editor or Developer MCP servers locally, rath
 
 ## Prerequisites
 
-- Node.js 22+
-- .NET 11 SDK (for the Umbraco instance)
-- A local Umbraco 18+ instance with Management API enabled
+* Node.js 22+
+* .NET 11 SDK (for the Umbraco instance)
+* A local Umbraco 18+ instance with Management API enabled
 
 ## Step 1: Register the OAuth Client
 
@@ -47,12 +49,12 @@ UMBRACO_OAUTH_CLIENT_ID=umbraco-back-office-hosted-mcp
 COOKIE_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 ```
 
-| Variable | Purpose |
-|----------|---------|
-| `UMBRACO_BASE_URL` | HTTPS URL used for browser redirects. The user's browser handles the self-signed cert. |
-| `UMBRACO_SERVER_URL` | HTTP URL used for server-side calls (token exchange, API requests). Avoids the self-signed cert problem. |
-| `UMBRACO_OAUTH_CLIENT_ID` | Must match the `clientId` in the Composer. |
-| `COOKIE_ENCRYPTION_KEY` | Any 64-char hex string for local dev. Generate properly for production: `openssl rand -hex 32`. |
+| Variable                  | Purpose                                                                                                  |
+| ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `UMBRACO_BASE_URL`        | HTTPS URL used for browser redirects. The user's browser handles the self-signed cert.                   |
+| `UMBRACO_SERVER_URL`      | HTTP URL used for server-side calls (token exchange, API requests). Avoids the self-signed cert problem. |
+| `UMBRACO_OAUTH_CLIENT_ID` | Must match the `clientId` in the Composer.                                                               |
+| `COOKIE_ENCRYPTION_KEY`   | Any 64-char hex string for local dev. Generate properly for production: `openssl rand -hex 32`.          |
 
 {% hint style="info" %}
 **Why two URLs?** `UMBRACO_BASE_URL` (HTTPS) is what the user's browser navigates to. The browser trusts the self-signed cert. `UMBRACO_SERVER_URL` (HTTP) is what `workerd` uses for server-side calls. `workerd` does not trust self-signed certs, so it uses the HTTP port instead.
@@ -105,7 +107,7 @@ npm run dev:worker
 
 1. Visit `http://localhost:8787`. You should see the landing page.
 2. Visit `http://localhost:8787/info`. This shows the server configuration and tool collections.
-3. Use the [MCP Inspector](https://inspector.tools.modelcontextprotocol.io/) in **Direct** mode with the URL `http://localhost:8787/`.
+3. Use the MCP Inspector in **Direct** mode with the URL `http://localhost:8787/`.
 4. The Inspector triggers the OAuth flow: consent screen, then Umbraco login, then connected.
 
 ## Step 6: Cloudflare Tunnels (for Remote MCP Clients)
@@ -154,9 +156,9 @@ This requires [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/c
 
 **Fix**: Check the following:
 
-- `ASPNETCORE_ENVIRONMENT` is set to `Development` in your launch profile.
-- The `Configure<OpenIddictServerAspNetCoreOptions>` call is before `builder.Build()`.
-- You restarted the Umbraco instance after the change.
+* `ASPNETCORE_ENVIRONMENT` is set to `Development` in your launch profile.
+* The `Configure<OpenIddictServerAspNetCoreOptions>` call is before `builder.Build()`.
+* You restarted the Umbraco instance after the change.
 
 ### "Token exchange failed" / TLS errors
 
@@ -176,9 +178,9 @@ This requires [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/c
 
 **Fix**: Check the following:
 
-- Umbraco is running and reachable.
-- `UMBRACO_SERVER_URL` points to the correct HTTP port.
-- The HTTP transport security requirement is disabled (Step 2).
+* Umbraco is running and reachable.
+* `UMBRACO_SERVER_URL` points to the correct HTTP port.
+* The HTTP transport security requirement is disabled (Step 2).
 
 ### Consent screen does not show tool collections
 
