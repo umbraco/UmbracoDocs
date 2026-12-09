@@ -53,6 +53,8 @@ The same project connects its Forms MCP client to:
 https://forms.17.mcp.umbraco.ai/at/my-project.euwest01/mcp
 ```
 
+Each hosted MCP server has its own URL. To use more than one, add each one to your AI client as a separate connector. For example, add the CMS Editor MCP and the Forms MCP as two connectors.
+
 {% hint style="info" %}
 See [URL-Based Routing](../../custom-mcp-server/hosted-mcp/deployment/url-based-routing.md) for the full mechanics behind this URL shape.
 {% endhint %}

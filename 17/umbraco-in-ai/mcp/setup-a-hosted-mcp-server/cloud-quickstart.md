@@ -30,6 +30,8 @@ The Automate and Forms MCP servers need `Umbraco.Mcp.HostedAuth` 17.2.0 or later
 
 Your site is reachable at the URLs in [Finding Your MCP URL](../connect-to-an-mcp-server/hosted-mcp-setup/README.md#finding-your-mcp-url). Connect an MCP client using that URL — see the [Setup Guides](../connect-to-an-mcp-server/hosted-mcp-setup/README.md#setup-guides). The client should trigger the OAuth flow: consent screen, then Umbraco login, then connected.
 
+Each hosted MCP server has its own URL. To use more than one, add each one to your AI client as a separate connector. For example, add the CMS Editor MCP and the Forms MCP as two connectors.
+
 ## Next Steps
 
 * Setting up a self-hosted or agency instance instead? See the [Self-Hosted Quick Start](self-hosted-quickstart.md).
