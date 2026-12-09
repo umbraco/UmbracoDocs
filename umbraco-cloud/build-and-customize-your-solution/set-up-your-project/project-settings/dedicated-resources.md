@@ -20,14 +20,14 @@ The first step in moving to a dedicated resource is to access your project in th
 
 <figure><img src="../../../.gitbook/assets/image (10).png" alt="Dedicated resources"><figcaption><p>Dedicated resources</p></figcaption></figure>
 
-* Choose from the dedicated options available on your plan. For each dedicated option, you will find its name, the memory and CPU cores, and the price per month.
+* Choose from the dedicated options available on your plan. For each dedicated option, you see its name, the memory and CPU cores, and the price. For how the price is billed, see [How dedicated resources are billed](#how-dedicated-resources-are-billed).
 
 <figure><img src="../../../.gitbook/assets/Dedicated_Options_Standard.png" alt="Dedicated plan options for Standard plan"><figcaption><p>Dedicated plan options (Standard plan)</p></figcaption></figure>
 
 * By hitting the "Upgrade" button on your dedicated option of choice and confirming this, you will be redirected to the project page, where you will be notified when the move to a dedicated resource has been completed.
 
 {% hint style="info" %}
-Are you moving your Cloud project to a dedicated resource in the middle of the month? Dedicated resources are reserved on a per-month basis. The price of the dedicated resource will take effect from the next period of your subscription. The time from that date until the start of the next subscription period will be added to the next invoice.
+Are you moving your Cloud project to a dedicated resource in the middle of the month? What you pay depends on how you pay for the project. For details, see [How dedicated resources are billed](#how-dedicated-resources-are-billed).
 {% endhint %}
 
 ## Moving to a higher or lower dedicated server
@@ -44,6 +44,35 @@ Moving away from dedicated resources and back to a shared plan can be done from 
 
 * By hitting "Downgrade to shared" and confirming your choice, you will be redirected to the project page, where you will be notified when the move back to a shared resource has been completed.
 * Your Cloud project is now back on a shared resource.
+
+## How dedicated resources are billed
+
+How Umbraco Cloud bills a dedicated option depends on how you pay for the project.
+
+### Projects paid by credit card
+
+From 1 January 2027, dedicated resources on projects paid by credit card are billed per hour of use. Until 31 December 2026, dedicated resources are billed per month in advance.
+
+With hourly billing, you pay the hourly price for each hour that the dedicated server runs. Umbraco Cloud bills the hours after you use them. For the usage period that each invoice covers, see [How your invoice is calculated](../../../begin-your-cloud-journey/the-cloud-portal/payments.md#how-your-invoice-is-calculated).
+
+The Cloud Portal shows the monthly price and the hourly price of each dedicated option. Your monthly invoice shows the total for the hours you used. As a result, the amount for a month depends on the number of hours in that month:
+
+* A month with 31 days costs a little more than the monthly price.
+* A month with 28 days costs a little less than the monthly price.
+
+For example, with the 2027 prices, the Small option costs €0.43 per hour and €315 per month. A full month of 31 days (744 hours) costs €319.92.
+
+If you scale the dedicated server up or down, you pay the hours on each dedicated option at the hourly price of that option.
+
+### Earlier dedicated options
+
+Some projects use an earlier dedicated option, for example Dedicated Standard 1 or Dedicated Pro 2. Earlier dedicated options are billed per month in advance, also after 1 January 2027.
+
+When you move a project from an earlier dedicated option to a current one, hourly billing starts on the day of the move. The current options are Extra Small, Small, Medium, and Large. The month that you already paid for the earlier dedicated option is not refunded.
+
+### Projects billed by invoice
+
+The billing of dedicated resources on projects billed by invoice does not change.
 
 ## Frequently asked questions
 

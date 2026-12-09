@@ -5,6 +5,7 @@ In this article, you can find information on the following:
 * How to add, change, and remove credit cards.
 * What happens when a payment fails.
 * How to view and download invoices.
+* How your invoice is calculated.
 
 ## Open your organization
 
@@ -101,6 +102,35 @@ To view your invoices, go to **Finance** and select **Payment History**. The lis
 Some older invoices can be missing from the list because of an upgrade of the payment system. To get a missing invoice, contact Umbraco Support.
 {% endhint %}
 
-The downloaded invoice lists all projects that you paid for during the month.
+The downloaded invoice lists the projects that you pay for by credit card. For what each line covers, see [How your invoice is calculated](#how-your-invoice-is-calculated).
 
 ![Invoice for projects](../../.gitbook/assets/invoice.png)
+
+## How your invoice is calculated
+
+Umbraco Cloud creates the invoice on the 1st of each month. The invoice has two types of lines:
+
+* Plans and earlier dedicated options are billed per month, in advance, for the month that starts on the invoice date.
+* Dedicated resources and Redis cache are billed per hour, after use. Hourly billing starts on 1 January 2027.
+
+For the dedicated options that are billed per hour, see [Dedicated Resources](../../build-and-customize-your-solution/set-up-your-project/project-settings/dedicated-resources.md#how-dedicated-resources-are-billed).
+
+### Usage period for hourly lines
+
+A usage period starts on the 26th of one month and ends on the 25th of the next month. The invoice bills the usage period that ended on the 25th of the previous month. For example, the invoice of 1 March 2027 bills the hours from 26 January to 25 February 2027.
+
+The usage period ends on the 25th so that all usage data is ready when Umbraco Cloud creates the invoice.
+
+### The first invoices with hourly billing
+
+* The invoice of 1 January 2027 has no lines for dedicated resources that are billed per hour.
+* The invoice of 1 February 2027 bills the hours from 1 to 25 January 2027.
+* The invoice of 1 March 2027 bills the hours from 26 January to 25 February 2027.
+
+### What an hourly line shows
+
+Each hourly line shows the number of hours, the price per hour, and the days that the server ran. If the server did not run for some days in the usage period, the invoice has one line for each continuous set of days. For example, a project that was on shared resources for some days in the middle of the usage period gets two lines.
+
+### When you delete a project
+
+When you delete a project, Umbraco Cloud bills the hours up to the day of the delete. The hours are on the invoice for the usage period that includes the day of the delete.

@@ -47,7 +47,7 @@ On load-balanced environments, Umbraco Cloud also configures a SignalR backplane
 
 | Prerequisite | What it is | Learn more |
 | --- | --- | --- |
-| Payment plan | Cache is only available on projects with an **Invoiced** or **Credits** payment plan. | [Payments](../../begin-your-cloud-journey/the-cloud-portal/payments.md) |
+| Payment plan | Cache is available on projects with an **Invoiced** or **Credits** payment plan. From 1 January 2027, Cache is also available on projects paid by credit card. On those projects, Cache is billed per hour of use. | [Payments](../../begin-your-cloud-journey/the-cloud-portal/payments.md#how-your-invoice-is-calculated) |
 
 ## Available Redis SKUs
 
