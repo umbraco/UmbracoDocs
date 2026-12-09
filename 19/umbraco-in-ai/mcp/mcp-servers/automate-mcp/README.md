@@ -18,11 +18,7 @@ See [Configuration Options](configuration.md#cms-mcp-server-chaining) to learn m
 
 ## Requirements
 
-{% hint style="warning" %}
-There is no release of this MCP Server for Umbraco 19 yet. Until one is available, this article describes the Umbraco 18 line. The Umbraco 18 line is not built for Umbraco 19, and its [version check](configuration.md#version-check) warns when it connects to an Umbraco 19 site.
-{% endhint %}
-
-* An Umbraco 18 installation with **Umbraco Automate** 18 installed
+* An Umbraco 19 installation with **Umbraco Automate** 19 installed
 
 For a hosted connection, you also need:
 
@@ -41,24 +37,18 @@ The Automate MCP Server has a separate release line for each Umbraco major versi
 | Umbraco | Umbraco Automate | Package |
 | --- | --- | --- |
 | 17 | 17.x | `@umbraco-automate/mcp@lts-17` |
-| 18 | 18.x | `@umbraco-automate/mcp` |
-| 19 | 19.x | Not yet available |
+| 18 | 18.x | `@umbraco-automate/mcp@18` |
+| 19 | 19.x | `@umbraco-automate/mcp` |
 
 A hosted connection has no package to install. The Umbraco major version is part of the [MCP URL](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md#finding-your-mcp-url).
 
 The package was previously published as `@umbraco-automate/mcp-dev`. If your MCP client configuration still uses the old name, change it to the package in the table.
 
-There is no Umbraco 19 line yet, so this article covers the Umbraco 18 line. For an Umbraco 17 site, install `@umbraco-automate/mcp@lts-17` and follow the Umbraco 17 version of this documentation.
+This article covers the Umbraco 19 line. For an Umbraco 17 or 18 site, install the package from the table and follow the documentation for that version.
 
 When the server starts, it checks the Umbraco version of the connected instance. If the major version does not match, the first tool call returns a warning instead of running. See [Configuration Options](configuration.md#version-check) for details.
 
-Some features were added in later 18.x minor releases. On an older release, the tools refuse those features with a message, or fall back to an alternative:
-
-| Feature | Minimum Umbraco Automate version | On older versions |
-| --- | --- | --- |
-| `done` output on While, ForEach, and Parallel steps | 18.3 | `connect-automation-steps` refuses the `done` outcome. Connect steps to the `body` output instead. |
-| Webhook URLs reported by Umbraco | 18.4 | `get-automation-webhook-url` builds the URL from `UMBRACO_BASE_URL` and adds a note. |
-| `supportsManualRun` on triggers | 18.4 | `list-catalogue-triggers` leaves the field out. |
+All Umbraco Automate 19.x releases are supported.
 
 ## Intended audience
 
