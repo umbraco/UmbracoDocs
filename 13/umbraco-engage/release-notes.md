@@ -16,6 +16,11 @@ When upgrading to a major version, be sure to look at the breaking changes outli
 
 This section contains the release notes for Umbraco Engage 13, including all changes for this version.
 
+[**13.8.4**](https://www.nuget.org/packages/Umbraco.Engage/13.8.4) **(December 10th 2026)**
+
+* The Cockpit now hides the **Analytics** and **Personalization** panels when the user does not have permission to view them.
+* Persona, customer journey step and variant names in the Cockpit are now always rendered as plain text.
+
 [**13.8.3**](https://www.nuget.org/packages/Umbraco.Engage/13.8.3) **(November 17th 2026)**
 
 Resolves security advisory [GHSA-gq5w-hprc-q59x](https://github.com/umbraco/Umbraco.Engage.Issues/security/advisories/GHSA-gq5w-hprc-q59x)
