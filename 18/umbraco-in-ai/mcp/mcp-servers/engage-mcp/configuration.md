@@ -47,7 +47,7 @@ The Engage MCP ships with the following modes:
 | `campaigns` | `campaigns`, `campaign-group`, `goal`, `goals`, `annotations` | Campaigns, campaign groups, goals, and annotations. |
 | `scoring` | `content-scoring`, `referral-scoring`, `referral-group` | Content and referral scoring. |
 | `profiles` | `profile` | Visitor profiles. |
-| `administration` | `configuration`, `main-switch`, `package`, `add-ons`, `cultures`, `content-types`, `document-type-permissions`, `user-group-permissions`, `data-cleanup`, `traffic-filter`, `suspicious-activity` | Configuration, permissions, data cleanup, main switch, package, and add-ons. |
+| `administration` | `configuration`, `main-switch`, `package`, `cultures`, `content-types`, `document-type-permissions`, `data-cleanup`, `traffic-filter`, `suspicious-activity` | Configuration, permissions, data cleanup, main switch, and package. |
 
 Set `UMBRACO_TOOL_MODES` (or `--umbraco-tool-modes`) to one or more comma-separated mode names to enable all collections in those modes at once. See [Available Tools](available-tools.md) for the full list of collections and the tools within each.
 

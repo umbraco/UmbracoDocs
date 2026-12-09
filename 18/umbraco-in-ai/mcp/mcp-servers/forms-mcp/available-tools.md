@@ -35,6 +35,7 @@ The two tools in the `member` collection need Umbraco Forms 18.1 or later. See [
 - [Prevalue Source (`prevalue-source`)](#prevalue-source-prevalue-source)
 - [Prevalue Source Type (`prevalue-source-type`)](#prevalue-source-type-prevalue-source-type)
 - [Record (`record`)](#record-record)
+- [Recycle Bin (`recycle-bin`)](#recycle-bin-recycle-bin)
 - [Theme (`theme`)](#theme-theme)
 - [Umbraco Server (`umbraco-server`)](#umbraco-server-umbraco-server)
 - [Updates (`updates`)](#updates-updates)
@@ -113,6 +114,7 @@ The two tools in the `member` collection need Umbraco Forms 18.1 or later. See [
 - `delete-form` — Delete a form
 - `delete-form-field` — Remove a single field from a form without sending the full form design
 - `export-form` — Download a prepared form export by its export ID
+- `get-form-audit-log` — List the audit log of a form
 - `get-form-by-id` — Get the full design of a single form
 - `get-form-has-relations` — Check whether a form is related to other Umbraco content
 - `get-form-items-by-ids` — Get the name and ID of one or more forms
@@ -124,12 +126,16 @@ The two tools in the `member` collection need Umbraco Forms 18.1 or later. See [
 - `get-form-tree-ancestors` — Get the ancestor folders of a form or folder in the Forms tree
 - `get-form-tree-children` — List the folders and forms under a folder in the Forms tree
 - `get-form-tree-root` — List the root-level folders and forms in the Forms tree
+- `get-form-version` — Get one saved version of a form
 - `get-forms-are-referenced` — Check which forms in a list are referenced elsewhere in Umbraco
 - `import-form` — Create a form from an uploaded form export file
 - `list-all-forms` — List all forms without paging
+- `list-form-versions` — List the saved versions of a form, most recent first
 - `list-forms` — List forms, with paging
 - `move-form` — Move a form to another folder or to the root
+- `rollback-form-version` — Roll a form back to a saved version
 - `search-forms` — Search forms by name, with paging
+- `set-form-version-prevent-cleanup` — Protect a saved form version from automatic version cleanup, or remove that protection
 - `update-form` — Replace the full design of an existing form
 - `validate-form-field-settings` — Validate the settings of a field against its field type without saving
 - `validate-form-workflow-settings` — Validate the settings of a workflow against its workflow type without saving
@@ -189,6 +195,8 @@ See [Forms Delivery API](configuration.md#forms-delivery-api) for the setup.
 
 ## Record (`record`)
 
+- `create-record` — Add a record to a form
+- `delete-record` — Permanently delete a record
 - `execute-record-action` — Run a record action, such as approve or delete, on one or more records
 - `get-record-audit-trail` — Get the update history of a record
 - `get-record-metadata` — Get the number of matching records and the date of the latest submission
@@ -198,6 +206,22 @@ See [Forms Delivery API](configuration.md#forms-delivery-api) for the setup.
 - `retry-record-workflow` — Retry a workflow that already ran on a record
 - `search-records` — Search the records of a form, with filters, sorting, and paging
 - `update-record` — Update field values on an existing record
+
+## Recycle Bin (`recycle-bin`)
+
+{% hint style="info" %}
+The Forms recycle bin is available from Umbraco Forms 18.2.
+{% endhint %}
+
+- `delete-folder-permanently` — Permanently delete a folder in the recycle bin, with every form and folder inside it
+- `delete-form-permanently` — Permanently delete a form in the recycle bin
+- `empty-recycle-bin` — Permanently delete every form and folder in the recycle bin
+- `get-folder-restore-destination` — Preview where `restore-folder` would restore a folder
+- `get-form-restore-destination` — Preview where `restore-form` would restore a form
+- `get-recycle-bin-children` — List the forms and folders inside a folder in the recycle bin
+- `get-recycle-bin-root` — List the forms and folders at the top level of the recycle bin
+- `restore-folder` — Restore a folder from the recycle bin
+- `restore-form` — Restore a form from the recycle bin
 
 ## Theme (`theme`)
 
