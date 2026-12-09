@@ -22,4 +22,4 @@ The right server depends on your role and which Umbraco product you are working 
 | Engage MCP | Developers using Umbraco Engage | Umbraco Engage, plus hosted setup or Node.js 22+ and API User |
 | Forms MCP | Developers using Umbraco Forms | Umbraco Forms, plus hosted setup or Node.js 22+ and API User |
 
-The Automate, Engage, and Forms servers automatically chain to the CMS Developer MCP Server. This gives your AI agent access to both product-specific and CMS tools in a single session.
+The Automate, Engage, and Forms servers automatically chain to the CMS Developer MCP Server. This gives your AI agent access to both product-specific and CMS tools in a single session. Chaining is not available on the hosted servers on Umbraco Cloud.

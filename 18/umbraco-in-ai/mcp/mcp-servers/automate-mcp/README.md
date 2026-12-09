@@ -11,7 +11,7 @@ Like the [CMS Developer MCP Server](../cms-developer-mcp/README.md), this MCP Se
 The Automate MCP Server is available as a local MCP server and as a hosted MCP server, both on Umbraco Cloud and self-hosted. For hosted use, see [Set Up a Hosted MCP Server](../../setup-a-hosted-mcp-server/README.md) and [Hosted MCP Setup](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md). For local use, see [Getting started](#getting-started).
 
 {% hint style="info" %}
-The Automate MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix.
+The Automate MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix. Chaining is not available on the hosted Automate MCP Server on Umbraco Cloud.
 
 This gives your AI agent access to both Automate and CMS capabilities in a single session. Chaining is useful when automations work with content, such as looking up the documents or Document Types that a trigger or step refers to.
 
