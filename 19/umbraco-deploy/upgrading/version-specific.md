@@ -50,6 +50,12 @@ The obsolete `Upstream` project setting is removed and ignored without a warning
 
 Deploy only connects to environments on a configured workspace URL. It now also uses the configured URL instead of the URL another environment sends. Make sure every environment you transfer to or restore from is configured as a workspace, using the URL Deploy can reach it on.
 
+### Delete leftover export archives
+
+Deploy 17.5 and 18.3 keep export archives as temporary files of Umbraco CMS, which the CMS removes by itself. Deploy 19 therefore no longer lists, serves, or deletes the archives that Deploy 17.4, 18.2, and earlier versions left in the local temp folder.
+
+When you upgrade from one of these versions, delete the `export-{id}.zip` files in the `Deploy/Export` folder below the local temp folder by hand. On a load-balanced site, do this on every server. When you upgrade from Deploy 17.5 or 18.3, delete them from the **Status** workspace before you upgrade.
+
 ### Update your UDA files after the upgrade
 
 The Umbraco 19 upgrade changes some schema in the database, for example the configuration of Data Types. The `.uda` files written by Deploy 18 still hold the earlier format. A schema deployment reads `.uda` files without migrating them, so deploying these files can undo the changes made by the upgrade.
@@ -69,7 +75,7 @@ Umbraco Deploy 19 contains the following breaking changes.
 
 ### Umbraco CMS 19 and .NET 11
 
-Deploy 19.0.0-rc1 has a minimum dependency on Umbraco CMS `19.0.0-rc1` and targets `net11.0`.
+Deploy 19.0.0-rc2 has a minimum dependency on Umbraco CMS `19.0.0-rc3` and targets `net11.0`.
 
 ### Suspension options removed
 
@@ -235,6 +241,27 @@ Umbraco 19 orders action menus by action groups. Deploy registers its own groups
 
 Packages that add Deploy actions can use these group aliases to show their actions together with the Deploy actions.
 
+### Publish and unpublish time
+
+Umbraco 19 names the scheduled dates of a document publish time and unpublish time. Deploy follows these names:
+
+* The `ReleaseDate` property is renamed to `PublishTime` on `QueueItem`, `DeployItemOptions`, and `DeployItemCultureOptions`, together with the matching constructor parameters.
+* `DeployItemOptions.TryGetReleaseDateForCulture()` is renamed to `TryGetPublishTimeForCulture()`.
+* The `ReleaseDate` and `ExpireDate` properties of `ContentSummaryModel` are renamed to `PublishTime` and `UnpublishTime`.
+* In the Deploy Management API, `releaseDate` is renamed to `publishTime` on the queue, deploy, and history models. The content comparison returns `publishTime` and `unpublishTime`.
+
+### Schema changes in read-only disk mode
+
+With the [`DiskMode`](../getting-started/deploy-settings.md#disk-mode) setting set to `ReadOnly`, the deployed build is the only source of schema. The backoffice now denies creating, updating, and deleting schema in this mode. Previously, these changes were saved without a `.uda` file and overwritten by the next schema deployment.
+
+This applies to the entity types that Deploy stores on disk. Dictionary items and member groups are excluded when you transfer them as content.
+
+### Batch settings removed
+
+The `SourceDeployBatchSize` and `PackageBatchSize` settings are removed, and transfers and restores are no longer split into batches. Remove both settings from your configuration. A site that still has them starts as before, because the values are ignored.
+
+The `BatchIndex` and `BatchReprocessing` properties of `Package`, and the batch parameters of the protected methods of `DeployRestoreWorkItemBase` and `LoggingWorkItemBase`, are removed as well.
+
 ### Removed APIs
 
 Deploy 19 removes the APIs that were marked as obsolete for removal in Deploy 19. Resolve the obsolete warnings in your code before you upgrade. The warning text names the replacement to use, if there is one.
@@ -249,6 +276,9 @@ The removed APIs include:
 * The `operation/trigger` and `tree/external/*` endpoints of the Deploy Management API.
 * The `Udi` and `Id` properties of `PartialRestoreNodeModel`, the `Id` property of `TreeExportModel`, and the `nodeName` and `entityType` properties of `RemoteTreeDetailModel`.
 * `IUmbracoEnvironment.CreateManifestAsync()`.
+* The `IProvideInstalledLanguages` interface and the `InstalledLanguages` class. Umbraco CMS validates the culture of a deployed language.
+* The `DeleteExportArchivesWorkItem` class, the `deploy-deleteexportarchives` trigger file, and the `operation/delete-export-archives` endpoint of the Deploy Management API.
+* The `Deploy.EntityAction.Import` alias of the `DeployEntityActionType` type in `@umbraco-deploy/backoffice`.
 * `AmbigiousMatchException`. A duplicate service connector for an entity type now throws an `InvalidOperationException`.
 
 ### Other API changes
