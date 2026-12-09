@@ -75,7 +75,7 @@ Umbraco Deploy 19 contains the following breaking changes.
 
 ### Umbraco CMS 19 and .NET 11
 
-Deploy 19.0.0-rc2 has a minimum dependency on Umbraco CMS `19.0.0-rc3` and targets `net11.0`.
+Deploy 19.0.0 has a minimum dependency on Umbraco CMS `19.0.0` and targets `net11.0`.
 
 ### Suspension options removed
 

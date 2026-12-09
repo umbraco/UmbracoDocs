@@ -18,6 +18,23 @@ If you are upgrading to a new major version, you can find the details about the 
 
 This section contains the release notes for Umbraco Deploy 19, including all changes for this version.
 
+### [19.0.0](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F19.0.0) (December 10th 2026)
+
+* Compatibility with Umbraco CMS 19.0.0.
+  * See full details of breaking changes under [Breaking Changes Overview](upgrading/version-specific.md).
+* All items from 19.0.0-rc1, 19.0.0-rc2, and 19.0.0-rc3.
+
+### [19.0.0-rc3](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F19.0.0) (December 9th 2026)
+
+* Compatibility with Umbraco CMS 19.0.0-rc5.
+  * See full details of breaking changes under [Breaking Changes Overview](upgrading/version-specific.md).
+* Fix transfers and restores that run at the same time failing with a duplicate key error on `PK_deploySignature`. Deploy now locks its signature table while writing to it. Upgrading adds this lock to the database.
+* Include the start node and the dynamic root of a Multi Node Tree Picker as dependencies of its Data Type, so the Data Type isn't deployed without the content, media, or Document Types it refers to.
+* Fix restoring a Document Blueprint that was moved to another folder. Previously, the restore failed with `Parent does not exist or is trashed`.
+* Detect trashing an Element folder as a change.
+* Detect moving a Member Type into or out of a folder as a change, and update its `.uda` file.
+* Require Microsoft.AspNetCore.SignalR.Common 11.0.1 or later, the .NET 11 security release.
+
 ### [19.0.0-rc2](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F19.0.0) (December 8th 2026)
 
 * Compatibility with Umbraco CMS 19.0.0-rc3.
