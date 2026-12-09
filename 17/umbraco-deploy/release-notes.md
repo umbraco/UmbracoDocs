@@ -18,6 +18,31 @@ If you are upgrading to a new major version, you can find the details about the 
 
 This section contains the release notes for Umbraco Deploy 17, including all changes for this version.
 
+### [17.5.0-rc2](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.5.0) (December 8th 2026)
+
+* Add version 2 of the API that environments use to transfer and restore, for load-balanced environments without sticky sessions (session affinity). Version 2 keeps no session on a single server, so the requests of an operation can reach different servers.
+  * Set the [`EnvironmentApiVersion`](getting-started/deploy-settings.md#environment-api-version) setting to `V2` on a load-balanced environment to use it. The default is `V1`.
+  * An environment set to `V2` only accepts transfers and restores from environments that run Deploy 17.5 or later. These environments switch to version 2 by themselves, without a change to their settings.
+  * Umbraco Cloud environments with load balancing enabled use `V2` by default.
+  * Version 2 stores the files of a running operation in the `umbraco/Data/TEMP/DeployOperations` folder. Set the [`OperationFileStore`](getting-started/deploy-settings.md#operation-file-store) setting to `Database` when the servers share the database, but not this folder. The media folder must still be shared between the servers or stored in blob storage.
+  * Version 2 ignores the [`SourceDeployBatchSize` and `PackageBatchSize`](getting-started/deploy-settings.md#batch-settings) settings. Both settings are obsolete and will be removed in Deploy 19.
+* Record every transfer, restore, partial restore, export, and import in a history, with the items and dependencies it included. Open it with the **History** button on the Deploy dashboard.
+* Keep export archives as temporary files of Umbraco CMS, so the download also works when it reaches another server. The CMS removes them after the `TemporaryFileLifeTime`, which is a day by default.
+* Fix **Queue for transfer** failing with `Unknown error` for users without access to all languages [#358](https://github.com/umbraco/Umbraco.Deploy.Issues/issues/358). Users with access to some languages can now queue invariant documents, media, and schema items. For documents that vary by culture, the dialog only lists the languages of the document and disables the ones the user can't access.
+* Explain why a Deploy operation is denied, such as missing permissions or missing language access, instead of showing `Unknown error`.
+* Use the Umbraco CMS terms in the transfer queue and in the queue, restore, and export dialogs. Examples are **Include descendants**, **Publish at**, and **Language**. These labels now follow the backoffice language.
+* Show the number of queued items above the transfer queue. Previously, it showed the number of entity types.
+* Import languages with a culture that Umbraco CMS accepts but the server doesn't list, such as `en-FR` [#360](https://github.com/umbraco/Umbraco.Deploy.Issues/issues/360). The `IProvideInstalledLanguages` interface is obsolete and no longer used.
+* Stop updating the Deploy signature of a member on every login [#361](https://github.com/umbraco/Umbraco.Deploy.Issues/issues/361). This lowers the database load on sites with many member logins.
+* Fix Document Types without a history cleanup policy showing as changed in the schema comparison when their `.uda` file has no `HistoryCleanup` property. The checksum of every Document Type without a cleanup policy changes once. Environments on different versions show these Document Types as changed until all of them are upgraded.
+* Deploy the schema when a `deploy` trigger file arrives while another operation runs. Previously, the trigger file was skipped and stayed in place. Deploy now retries until the [`DiskOperationsTimeout`](getting-started/deploy-settings.md#timeout-settings) passes.
+* Run schema deployments on Umbraco Cloud while the license is still being validated. Previously, the first schema deployment of a new environment could fail with `license check failed with status: Pending`. Deploy now requires Umbraco.Licenses 17.0.7 or later.
+* Release media files after calculating their checksum. Previously, a file could stay locked for minutes after a restore or export, and a following import or transfer failed with `being used by another process`.
+* Return a validation error instead of a server error when importing schema in `ReadOnly` [disk mode](getting-started/deploy-settings.md#disk-mode).
+* Convert a media path in the settings of legacy grid content when migrating it. Previously, the value was lost.
+* Read the transfer queue once per request when marking the queued items in trees and collections.
+* Log expected failures, such as a busy environment, as warnings instead of errors.
+
 ### [17.5.0-rc1](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.5.0) (November 12th 2026)
 
 * Add three health checks in a new **Deploy** group on the **Health Check** dashboard in the **Settings** section. Each check offers actions to fix what it reports:

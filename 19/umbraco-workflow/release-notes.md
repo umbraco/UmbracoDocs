@@ -16,6 +16,11 @@ Check the [Version Specific Upgrade Notes](upgrading/version-specific.md) articl
 
 This section contains the release notes for Umbraco Workflow 19, including all changes for this version.
 
+### [19.0.0-rc3](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F19.0.0-rc3) (December 4 2026)
+
+* Fixes the export button in the workflow history and active workflows views showing a success state when the export failed.
+* Fixes an error while mapping workflows, tasks, approval groups, alternate versions, or release sets stopping the site. The request now fails with the error instead.
+
 ### [19.0.0-rc1](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F19.0.0-rc1) (November 17 2026)
 
 {% hint style="warning" %}
@@ -91,4 +96,6 @@ The full list of removed and changed types and members is in the [Version Specif
 * Removes the group deletion cleanup from `DeleteApprovalGroupController`. Cancelling workflows and removing permissions for a deleted approval group is now done by a notification handler.
 * Renames `ApprovalGroupCollectionReponseModel` to `ApprovalGroupCollectionResponseModel`.
 * Fixes release set collections showing no items.
+* Fixes sorting workflows by node name having no effect.
+* Fixes advanced search offering label properties as search fields. Umbraco CMS 19 splits the label property editor into typed editors, which advanced search now recognizes.
 * Sets the permitted state of backoffice conditions to `false` when their context is lost.
