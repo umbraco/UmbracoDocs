@@ -100,7 +100,7 @@ You can mark specific versions as **Prevent cleanup** so they are never removed.
 
 3. Click **Prevent cleanup** next to each version you want to keep. The change is saved immediately.
 
-  <figure><img src="../../.gitbook/assets/prevent-cleanup-part-2.png" alt="Prevent cleanup buttons in the Rollback dialog's Versions list"><figcaption>Rollback dialog, Versions list</figcaption></figure>
+  <figure><img src="../../.gitbook/assets/prevent-cleanup-part-2.png" alt="Prevent cleanup buttons in the Rollback dialog Versions list"><figcaption>Rollback dialog, Versions list</figcaption></figure>
 
 To allow cleanup of a version again, click **Enable cleanup** next to it.
 
