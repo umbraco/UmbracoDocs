@@ -32,9 +32,11 @@ The new checks are:
 * Post to URL, Post as XML and Slack workflows: the URL must be a full `http://` or `https://` address. A URL containing a placeholder is still accepted, except for the Slack **Webhook URL** [#1830](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1830)
 * Post as XML workflow: **Method** is now mandatory [#1830](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1830)
 
+An existing Send email or Send XSLT email workflow with a sender taken from the submission, such as `{email}`, keeps sending. The next save of its form is refused until the sender is changed.
+
 #### Other
 
-* Record Index: Remove a field's values from the records index for existing entries when the field is made sensitive or deleted. Before, the values stayed until the index was rebuilt
+* Record Index: Remove a field's values from the records index for existing entries when the field is made sensitive or deleted. Before, the values stayed until the index was rebuilt. The form's records are re-indexed in the background. If the log reports that the re-index failed, rebuild the records index from the **Examine Management** dashboard
 * Form Design: Wrap long field captions and condition summaries in the **Design** view, and show each field's alias on its own line [#1815](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1815)
 * Workflows: Ignore empty entries in a Change Record State workflow's **Words**, so a trailing comma no longer matches every entry [#1830](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1830)
 * Management API: Validate workflow settings with the same checks as form save, and name the refused settings in the error's `detail` [#1825](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1825)
@@ -47,7 +49,7 @@ The new checks are:
 * Backoffice: Show the message from a notification handler that cancels a save, instead of only a cross on the **Save** button [#1847](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1847)
 * Entries: Show **This value is hidden.** for a sensitive value withheld from the user, instead of `[isSensitiveValue]` [#1848](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1848)
 * Entries: Leave withheld sensitive values out of the editable fields when editing an entry, so saving can't overwrite the stored value [#1848](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1848)
-* Record Storage: On SQLite, stop submitting, approving, rejecting or deleting an entry from hanging and then failing with "database is locked" while workflows run [#1820](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1820)
+* Record Storage: On SQLite, stop submitting, approving, rejecting or deleting an entry from hanging and then failing with "database is locked" while workflows run. The operation now holds the database write lock until its workflows finish. A slow workflow, such as sending email or posting to a URL, delays other writes until then. SQL Server is unaffected, and SQLite isn't recommended for production sites [#1820](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1820)
 
 {% hint style="warning" %}
 This release changes some existing behaviour. Check the [Workflow settings checked when a form is saved](upgrading/version-specific.md#workflow-settings-checked-when-a-form-is-saved) section of the Version Specific Upgrade Notes article before upgrading.

@@ -27,7 +27,11 @@ Saving a form now refuses these workflow settings:
 * A Post to URL, Post as XML or Slack URL that isn't a full `http://` or `https://` address.
 * A Post as XML workflow without a **Method**.
 
-The check applies to saves from the backoffice, the Management API and Umbraco Deploy. Existing forms aren't changed, but a form with one of these settings can't be saved until you change the setting.
+The check runs when a user who can manage workflows saves a form in the backoffice or through the Management API. Users who can't manage workflows can still save the form. Importing a form, copying a form and Umbraco Deploy don't run the check.
+
+Existing forms aren't changed when you upgrade. A form with a refused setting can't be saved until the setting is changed, and the error names the workflow and the setting. The check covers every workflow on the form, including inactive workflows and **On Approve** and **On Reject** workflows. A refused setting in an imported, copied or deployed form shows up the next time the form is saved in the form designer.
+
+After upgrading, check the settings of forms that have an email, Post to URL, Post as XML or Slack workflow.
 
 ### Forms Delivery API OpenAPI document
 
