@@ -43,6 +43,7 @@ There is no Umbraco 19 release of this MCP Server yet. The tools on this page ar
 - [Reporting (`reporting`)](#reporting-reporting)
 - [Search Terms (`search-terms`)](#search-terms-search-terms)
 - [Segments (`segments`)](#segments-segments)
+- [Start Page (`start-page`)](#start-page-start-page)
 - [Statistics (`statistics`)](#statistics-statistics)
 - [Suspicious Activity (`suspicious-activity`)](#suspicious-activity-suspicious-activity)
 - [Traffic Filter (`traffic-filter`)](#traffic-filter-traffic-filter)
@@ -90,6 +91,7 @@ There is no Umbraco 19 release of this MCP Server yet. The tools on this page ar
 
 - `get-analytics-distinct` — List the distinct values recorded for a given analytics dimension
 - `post-analytics-query` — Run a read-only aggregated analytics report over a date range, grouped by dimensions and measured by metrics
+- `post-analytics-rendered-segments` — Report which personalization segments were rendered to visitors over a date range, and the pageviews for each
 
 ## Annotations (`annotations`)
 
@@ -254,9 +256,14 @@ There is no Umbraco 19 release of this MCP Server yet. The tools on this page ar
 - `delete-segments` — Delete a segment
 - `get-segments` — Get a single segment
 - `get-segments-all` — List all visitor segments
+- `get-segments-editable-segments` — List the segments a content editor can create segment-specific content for
 - `get-segments-locations-data` — List all countries, provinces, cities, and counties seen across visitor traffic
 - `post-segments` — Create a new visitor segment, or update an existing one
 - `post-segments-update-priority` — Reorder segments by updating their sort order values
+
+## Start Page (`start-page`)
+
+- `get-start-page-setup-status` — Check which Umbraco Engage setup steps are complete, such as recorded pageviews and created segments, goals, A/B tests, and personalizations
 
 ## Statistics (`statistics`)
 

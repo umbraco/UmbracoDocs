@@ -24,7 +24,7 @@ The Developer MCP ships with the following modes:
 | `content-modeling` | `document-type`, `data-type`, `media-type`                        | Document and media type definitions.               |
 | `front-end`        | `template`, `partial-view`, `stylesheet`, `script`, `static-file` | Templates, views, and assets.                      |
 | `media`            | `media`, `imaging`, `temporary-file`                              | Media library and file uploads.                    |
-| `search`           | `indexer`, `searcher`                                             | Examine indexes and search.                        |
+| `search`           | `search`                                                          | Umbraco Search indexes and search.                 |
 | `users`            | `user`, `user-group`, `user-data`                                 | Back office user management.                       |
 | `members`          | `member`, `member-type`, `member-group`                           | Front-end member management.                       |
 | `health`           | `health`, `log-viewer`                                            | Health checks and diagnostics.                     |
@@ -65,6 +65,6 @@ The Developer MCP ships with the following slices:
 | `scaffolding`   | Content creation helpers.                                                                |
 | `blueprints`    | Blueprint specialized operations.                                                        |
 | `server-info`   | Server status and information.                                                           |
-| `diagnostics`   | Health checks, log viewer, indexer operations.                                           |
+| `diagnostics`   | Health checks, log viewer, search index operations.                                      |
 | `templates`     | Template and snippet helpers.                                                            |
 | `recycle-bin`   | Recycle bin operations (combine with `delete`, `move`, `read`, `references`, or `tree`). |
