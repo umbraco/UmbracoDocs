@@ -11,7 +11,7 @@ Like the [CMS Developer MCP Server](../cms-developer-mcp/README.md), this MCP Se
 The Forms MCP Server is available as a local MCP server and as a hosted MCP server, both on Umbraco Cloud and self-hosted. For hosted use, see [Set Up a Hosted MCP Server](../../setup-a-hosted-mcp-server/README.md) and [Hosted MCP Setup](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md). For local use, see [Getting started](#getting-started).
 
 {% hint style="info" %}
-The Forms MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix. Chaining is not available on the hosted Forms MCP Server on Umbraco Cloud.
+The Forms MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix. Chaining is not turned on for the hosted Forms MCP Server on Umbraco Cloud.
 
 This gives your AI agent access to both Forms and CMS capabilities in a single session. Chaining is useful when you work with forms and content together, such as adding a new form to a content page.
 
