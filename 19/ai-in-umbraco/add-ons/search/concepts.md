@@ -27,7 +27,7 @@ When content is published:
 
 Inline blocks in Block List, Block Grid, and rich text properties are indexed by default. A block that uses a Library element is different. The element's text is only indexed when the CMS setting `Umbraco:CMS:Indexing:IndexExternalBlockElements` is `true`. The setting is `false` by default.
 
-With the setting on, publishing a Library element re-indexes the pages that use it. Pages published before you turned the setting on aren't updated by an index rebuild. Republish those pages to index their Library element text.
+With the setting on, publishing a Library element re-indexes the pages that use it.
 
 For more information, see the [Indexing Settings](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/indexingsettings) article.
 
