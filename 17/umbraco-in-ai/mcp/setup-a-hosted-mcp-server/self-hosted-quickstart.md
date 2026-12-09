@@ -4,9 +4,9 @@ description: Deploy any Umbraco MCP server — pre-built or your own — to your
 
 # Self-Hosted Quick Start
 
-This guide deploys an Umbraco MCP server to your own Cloudflare account and connects it to your Umbraco site. It works for any Umbraco MCP Worker — a pre-built CMS, Automate, Engage, or Forms MCP server, or a custom server you've built yourself.
+This guide deploys an Umbraco MCP server to your own Cloudflare account and connects it to your Umbraco site. It works for any Umbraco MCP Worker — a pre-built CMS Editor, CMS Developer, Automate, Engage, or Forms MCP server, or a custom server you've built yourself.
 
-It uses the Editor MCP as the running example.
+It uses the CMS Editor MCP as the running example.
 
 {% hint style="info" %}
 Deploying a different Umbraco MCP server? Clone its repository in step 1, and use a different `ClientId` in steps 3 and 5:
