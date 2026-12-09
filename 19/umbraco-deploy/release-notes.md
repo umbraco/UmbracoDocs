@@ -101,6 +101,19 @@ This section contains the release notes for Umbraco Deploy 19, including all cha
 
 ## Umbraco.Deploy.Contrib
 
+### [19.0.0](https://github.com/umbraco/Umbraco.Deploy.Contrib/releases/tag/release-19.0.0) (December 10th 2026)
+
+* Compatibility with Umbraco CMS 19.0.0 and Deploy 19.0.0.
+* All items from 19.0.0-rc1, 19.0.0-rc2, and 19.0.0-rc3.
+
+### [19.0.0-rc3](https://github.com/umbraco/Umbraco.Deploy.Contrib/releases/tag/release-19.0.0-rc3) (December 9th 2026)
+
+* Compatibility with Umbraco CMS 19.0.0-rc5 and Deploy 19.0.0-rc3.
+
+### [19.0.0-rc2](https://github.com/umbraco/Umbraco.Deploy.Contrib/releases/tag/release-19.0.0-rc2) (December 9th 2026)
+
+* Compatibility with Umbraco CMS 19.0.0-rc3 and Deploy 19.0.0-rc2.
+
 ### [19.0.0-rc1](https://github.com/umbraco/Umbraco.Deploy.Contrib/releases/tag/release-19.0.0-rc1) (November 13th 2026)
 
 * Compatibility with Umbraco CMS 19.0.0-rc1, Deploy 19.0.0-rc1, and .NET 11.
