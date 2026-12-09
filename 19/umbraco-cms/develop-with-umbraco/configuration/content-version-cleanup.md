@@ -65,7 +65,7 @@ The feature can be configured in the `appSettings.json`:
 }
 ```
 
-To change the defaults for the whole site, see [ContentSettings](<existing link>). To change them for a single Document Type, see [Overriding global settings](#overriding-global-settings).
+To change the defaults for the whole site, see [ContentSettings](contentsettings.md#content-version-cleanup-policy). To change them for a single Document Type, see [Overriding global settings](#overriding-global-settings).
 
 To keep cleanup enabled but protect specific versions, see [Prevent cleanup of important versions](#prevent-cleanup-of-important-versions).
 
@@ -94,18 +94,16 @@ You can mark specific versions as **Prevent cleanup** so they are never removed.
 1. Go to the **Content** section and open the document. For an Element, go to the **Library** section and open the Element.
 2. Open the **Rollback** dialog in one of these ways:
     * On the **Info** tab, click **Rollback** in the **History** box.
-    *  Select **…** next to the document name, then select **Rollback…**.
+    * Select **…** next to the document name, then select **Rollback…**.
 
-  <figure><img src="../../.gitbook/assets/prevent-cleanup-part-1.png" alt=""><figcaption>Info tab, History box with Rollback button</figcaption></figure>
+  <figure><img src="../../.gitbook/assets/prevent-cleanup-part-1.png" alt="Rollback button in the History box on the Info tab"><figcaption>Info tab, History box with Rollback button</figcaption></figure>
 
 3. Click **Prevent cleanup** next to each version you want to keep. The change is saved immediately.
 
-  <figure><img src="../../.gitbook/assets/prevent-cleanup-part-2.png" alt=""><figcaption>Rollback dialog, Versions list</figcaption></figure>
+  <figure><img src="../../.gitbook/assets/prevent-cleanup-part-2.png" alt="Prevent cleanup buttons in the Rollback dialog Versions list"><figcaption>Rollback dialog - Versions list</figcaption></figure>
 
 To allow cleanup of a version again, click **Enable cleanup** next to it.
 
 {% hint style="info" %}
 The **Rollback** option is only available to users with the **Rollback** permission.
 {% endhint %}
-
-The same steps apply to Elements in the Library.

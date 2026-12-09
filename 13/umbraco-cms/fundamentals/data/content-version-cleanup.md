@@ -63,7 +63,7 @@ The feature can be configured in the `appSettings.json`:
 }
 ```
 
-To change the defaults for the whole site, see [ContentSettings](<existing link>). To change them for a single Document Type, see [Overriding global settings](#overriding-global-settings).
+To change the defaults for the whole site, see [ContentSettings](../../reference/configuration/contentsettings.md#content-version-cleanup-policy). To change them for a single Document Type, see [Overriding global settings](#overriding-global-settings).
 
 To keep cleanup enabled but protect specific versions, see [Prevent cleanup of important versions](#prevent-cleanup-of-important-versions).
 
@@ -91,10 +91,10 @@ You can mark specific versions as **Prevent cleanup** so they are never removed.
 2. Go to the **Info** Content App.
 3. Click **Rollback** in the **History** box.
 
-  <figure><img src="../../.gitbook/assets/prevent-cleanup-part-1 (1).png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../../.gitbook/assets/prevent-cleanup-part-1 (1).png" alt="Rollback button in the History box on the Info tab"><figcaption>Info tab, History box with Rollback button</figcaption></figure>
 
 4. Click **Prevent cleanup** next to each version you want to keep.
 
-  <figure><img src="../../.gitbook/assets/prevent-cleanup-part-2 (1).png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../../.gitbook/assets/prevent-cleanup-part-2 (1).png" alt="Prevent cleanup buttons in the Rollback dialog Versions list"><figcaption>Rollback dialog, Versions list</figcaption></figure>
 
 To allow cleanup of a version again, click **Enable cleanup** next to it.
