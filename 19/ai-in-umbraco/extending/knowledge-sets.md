@@ -8,7 +8,7 @@ description: >-
 
 A knowledge set is a collection of background knowledge about a subject — for example, a product such as Umbraco Engage. It is defined in code and shipped inside a package, so the AI can draw on it.
 
-A package author ships knowledge by dropping a single decorated class into an assembly. The set is discovered at startup, needs no configuration, and its content flows to the model on demand.
+A package author ships knowledge by dropping a single decorated class into an assembly. The set is discovered at startup. Once the set is assigned to an agent or a prompt, its content flows to the model on demand.
 
 Knowledge sets are the content complement to [Contexts](../concepts/contexts.md): context resource types define the _shape_ of context, while knowledge sets provide ready-made _content_.
 
@@ -19,12 +19,12 @@ Each knowledge set:
 * Has a stable ID, a display name, and an optional description and icon
 * Contains one or more **items** (shown as "Topics" in the backoffice), each a chunk of markdown
 * Is auto-discovered at startup via the `[AIKnowledgeSet]` attribute — no registration code
-* Is auto-active — installed sets are available to every request with nothing to configure
+* Is opt-in — a set is only used by the agents and prompts it's assigned to
 * Is surfaced **on demand** — the model retrieves an item's content only when it is relevant
 
 ## How It Works
 
-Installed knowledge sets flow through the same context resolution pipeline as contexts. For each request, the AI is shown a grouped list of the available items, where each item's name and description act as a breadcrumb. The model then pulls an item's full markdown content only when it decides the item is relevant. Item content is produced lazily, so listing a set never loads its content.
+Assigned knowledge sets flow through the same context resolution pipeline as contexts. For each request, the AI is shown a grouped list of the items in the sets assigned to the agent or prompt. Each item's name and description act as a breadcrumb. The model then pulls an item's full markdown content only when it decides the item is relevant. Item content is produced lazily, so listing a set never loads its content.
 
 ## Creating a Knowledge Set
 
@@ -57,7 +57,7 @@ public sealed class EngageKnowledgeSet : AIKnowledgeSetBase
 ```
 {% endcode %}
 
-That is the complete happy path. On startup the class is discovered, and its items become knowledge the AI can draw on — no further wiring required.
+On startup, the class is discovered. Once you assign the set to an agent or a prompt, its items become knowledge the AI can draw on there.
 
 ### Loading Content Dynamically
 
@@ -109,9 +109,29 @@ public class KnowledgeSetComposer : IComposer
 
 The builder also exposes `.Add<T>()`, but you rarely need it. A decorated set is already registered by discovery. `.Add<T>()` only helps for the uncommon case of a set that implements `IAIKnowledgeSet` directly, without the `[AIKnowledgeSet]` attribute.
 
+## Assigning Knowledge Sets
+
+A knowledge set reaches the AI only through the agents and prompts it's assigned to. Plain chat requests, orchestrated agents, and agents or prompts without assigned sets get no knowledge set content.
+
+In the backoffice, use the **Knowledge** field below **Contexts** on a standard agent or a prompt. Tests and test variations have the same field. A test's list replaces the list of the agent or prompt it runs. The field only shows when at least one knowledge set is installed, or when the item already holds knowledge set IDs.
+
+In code, use the set's ID, for example `umbraco-engage`:
+
+| Where | Property or method |
+| --- | --- |
+| Standard agent | `AIStandardAgentConfig.KnowledgeSetIds` |
+| Prompt | `AIPrompt.KnowledgeSetIds` |
+| One agent run | `AIAgentExecutionOptions.KnowledgeSetIdsOverride` |
+| One prompt run | `AIPromptExecutionOptions.KnowledgeSetIdsOverride` |
+| Inline agent | `WithKnowledgeSets(...)` or `SetKnowledgeSets(...)` on the builder |
+
+An override replaces the assigned list for that run. An empty override list means the run gets no knowledge. An ID that matches no installed set is skipped, for example after the package that shipped it is removed. In the backoffice, the **Knowledge** field shows such a set as missing so you can remove it.
+
+When a site upgrades to version 19, every installed set is assigned once to the existing standard agents and prompts that have none.
+
 ## Viewing Installed Knowledge Sets
 
-Installed sets appear under **AI Configuration > Knowledge Sets** in the backoffice. This view is read-only: you can browse the installed sets and open a topic to inspect its content. Knowledge sets are defined in code, so they cannot be created or edited from the backoffice.
+Installed sets appear under **AI Configuration > Knowledge Sets** in the backoffice. The menu item only shows when at least one knowledge set is installed. This view is read-only: you can browse the installed sets and open a topic to inspect its content. Knowledge sets are defined in code, so they cannot be created or edited from the backoffice.
 
 ## Related
 

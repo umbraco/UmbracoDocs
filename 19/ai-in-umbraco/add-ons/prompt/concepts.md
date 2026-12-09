@@ -12,6 +12,7 @@ A prompt is a reusable template that defines instructions for an AI operation. P
 - **Instructions** - The actual prompt text with variable placeholders
 - **Profile** - Which AI profile (model/settings) to use
 - **Contexts** - Brand voice and guidelines to inject
+- **Knowledge sets** - Background knowledge from installed packages that the prompt can look up
 - **Scope** - Allow and deny rules defining where this prompt can run
 
 ## Prompt Properties
@@ -24,6 +25,7 @@ A prompt is a reusable template that defines instructions for an AI operation. P
 | `Instructions`         | Prompt template text                                           |
 | `ProfileId`            | Associated AI profile (optional)                               |
 | `ContextIds`           | AI Contexts to inject                                          |
+| `KnowledgeSetIds`      | IDs of the [knowledge sets](../../extending/knowledge-sets.md) the prompt can look up |
 | `GuardrailIds`         | Guardrails to evaluate during execution                        |
 | `Tags`                 | Organization tags                                              |
 | `IsActive`             | Whether the prompt is available                                |

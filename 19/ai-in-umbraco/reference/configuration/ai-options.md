@@ -177,7 +177,7 @@ Database settings (configured via backoffice) take precedence over configuration
 
 ### Setting Defaults
 
-When you call `IAIChatService.GetChatResponseAsync()` without specifying a profile ID, it first checks for a default in database settings. If not found, it falls back to the profile with the alias specified in `DefaultChatProfileAlias`.
+When you call `IAIChatService.GetChatResponseAsync()` and the builder doesn't call `.WithProfile(...)`, it first checks for a default in database settings. If not found, it falls back to the profile with the alias specified in `DefaultChatProfileAlias`.
 
 {% code title="Example" %}
 
