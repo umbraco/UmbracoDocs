@@ -1,24 +1,50 @@
 # Content Version Cleanup
 
-A new version is created whenever you save and publish a content item in Umbraco. This is how you can roll back to a previous version. Every saved version stores a record in the database, not only for the version but also for each content item property for that version. In a multi-lingual site, further rows are added for every culture variation. Over time this amount of data can build and swallow up the capacity of your SQL Server and slow the performance of the Umbraco backoffice.
+A new version is created whenever you save and publish a content item in Umbraco. This is how you can roll back to a previous version. Each published version stores a record in the database, not only for the version but also for each content item property for that version. In a multi-lingual site, further rows are added for every culture variation. Over time this amount of data can build and swallow up the capacity of your SQL Server and slow the performance of the Umbraco backoffice.
 
 ## How it works
 
-The default cleanup policy will:
-
-* Not delete any versions created over the previous 7 days. The recent version history is preserved. See the `KeepAllVersionsNewerThanDays` setting.
-* 'Prune' versions 7 days after they are created. The last version of a content item saved on a particular day will be kept but earlier versions from that day will be deleted.
-* Delete all versions older than 90 days. See the `KeepLatestVersionPerDayForDays` setting.
-* Never delete any versions that are currently 'published'.
-* Never delete any specific versions marked as 'Prevent Cleanup' in the Backoffice version history.
+Content version cleanup runs as a scheduled job every hour. The job only deletes versions when `EnableCleanup` is set to `true`.
 
 {% hint style="info" %}
-Based on the default cleanup policy, you can roll back content to the latest version saved on a particular day as long as it was
+`EnableCleanup` defaults to `false` when it is not set in the configuration. Projects created with the `dotnet new umbraco` template set it to `true` in `appsettings.json`.
+{% endhint %}
 
-* Created within the last 90 days, or
-* Marked as "Prevent Cleanup" in the Backoffice version history.
+Each time the job runs, it checks how old each content version is. Two settings divide the version history into three stages:
 
-The **History** section, which acts as an audit log, is not cleared out, and will continue to show logs for versions older than 90 days.
+| Version age | What happens | Controlled by |
+| --- | --- | --- |
+| Up to `KeepAllVersionsNewerThanDays` (default: 7 days) | All versions are kept. | `KeepAllVersionsNewerThanDays` |
+| Between `KeepAllVersionsNewerThanDays` and `KeepLatestVersionPerDayForDays` (default: 7–90 days) | The latest version saved on each day is kept. Earlier versions from that day are deleted. | `KeepLatestVersionPerDayForDays` |
+| Older than `KeepLatestVersionPerDayForDays` (default: 90 days) | All versions are deleted. | `KeepLatestVersionPerDayForDays` |
+
+Both settings count days from the date a version was created. `KeepLatestVersionPerDayForDays` is not added to `KeepAllVersionsNewerThanDays`.
+
+Days are calendar days in UTC. For example, on a server in UTC+1, a version saved at `00:30` local time belongs to the previous day.
+
+The following versions are never deleted, regardless of age:
+
+* The current draft version.
+* The currently published version.
+* Versions marked as **Prevent cleanup**. See [Prevent cleanup of important versions](#prevent-cleanup-of-important-versions).
+* All versions of content based on a Document Type set to **Prevent cleanup**. See [Overriding global settings](#overriding-global-settings).
+
+### Example
+
+An editor publishes a page five times on 1 March: at 09:00, 11:00, 13:00, 15:00, and 17:00. The page is published again on 2 March, so none of the 1 March versions is the current or published version. With the default settings:
+
+* On 5 March, all five versions are kept, because they are less than 7 days old.
+* On 10 March, only the 17:00 version is kept. The four earlier versions from 1 March are deleted.
+* On 1 June, the 17:00 version is also deleted, because it is more than 90 days old.
+
+{% hint style="info" %}
+With the default settings, you can roll back to:
+
+* Any version from the last 7 days.
+* The latest version saved on each day in the last 90 days.
+* Any version marked as **Prevent cleanup**.
+
+The **History** box on the **Info** tab works as an audit log. Cleanup does not clear it, so it still lists entries for deleted versions.
 {% endhint %}
 
 The feature can be configured in the `appSettings.json`:
@@ -39,25 +65,47 @@ The feature can be configured in the `appSettings.json`:
 }
 ```
 
-For sites with stricter requirements, it is possible to opt-out of both options globally, see [ContentSettings](contentsettings.md#content-version-cleanup-policy) and by Document Type.
+To change the defaults for the whole site, see [ContentSettings](<existing link>). To change them for a single Document Type, see [Overriding global settings](#overriding-global-settings).
 
-Additionally, it is possible to keep the feature enabled but mark specific versions to keep forever.
+To keep cleanup enabled but protect specific versions, see [Prevent cleanup of important versions](#prevent-cleanup-of-important-versions).
 
-It is worth noting that whilst we delete rows, we do not shrink database files or rebuild indexes. For upgraded sites with a lot of history you may wish to perform these tasks. If they are not part of your regular database maintenance plan already.
+Cleanup deletes database rows, but it does not shrink database files or rebuild indexes. Upgraded sites with a long version history may need these tasks. Add them to your regular database maintenance plan if they are not already part of it.
 
 ## Overriding global settings
 
-It is possible to override the global settings per Document Type in the backoffice to prevent unwanted cleanup. This can be managed in the "permissions" Content App for each Document Type.
+You can override the global settings for a specific Document Type:
 
-<figure><img src="../../.gitbook/assets/image (22).png" alt="Content Version Cleanup - Document Type overrides"><figcaption><p>Content Version Cleanup - Document Type overrides</p></figcaption></figure>
+1. Go to the **Settings** section.
+2. Open the Document Type.
+3. Go to the **Settings** workspace view.
+4. In the **History cleanup** group, do one of the following:
+    * Turn on **Prevent cleanup** to keep all versions of content based on this Document Type.
+    * Enter values in **Keep all versions newer than days** and **Keep latest version per day for days**. Leave a field empty to use the global setting.
+5. Click **Save**.
+
+<figure><img src="../../.gitbook/assets/prevent-cleanup.png" alt="Content Version Cleanup - Document Type overrides"><figcaption><p>Content Version Cleanup - Document Type overrides</p></figcaption></figure>
+
+For Element Types, the **History cleanup** settings are only available when **Allow in Library** is turned on in the **Structure** view. The settings then apply to Elements in the **Library** section.
 
 ## Prevent cleanup of important versions
 
-It is possible to mark important content versions as "prevent cleanup" to ensure they are never removed. This happens via the new and improved rollback modal which can be found on the "info" content app for each document.
+You can mark specific versions as **Prevent cleanup** so they are never removed.
 
-1.  Open rollback modal.
+1. Go to the **Content** section and open the document. For an Element, go to the **Library** section and open the Element.
+2. Open the **Rollback** dialog in one of these ways:
+    * On the **Info** tab, click **Rollback** in the **History** box.
+    *  Select **…** next to the document name, then select **Rollback…**.
 
-    <figure><img src="../../.gitbook/assets/prevent-cleanup-part-1.png" alt=""><figcaption></figcaption></figure>
-2.  Click **Prevent cleanup** button for each important version.
+  <figure><img src="../../.gitbook/assets/prevent-cleanup-part-1.png" alt=""><figcaption>Info tab, History box with Rollback button</figcaption></figure>
 
-    <figure><img src="../../.gitbook/assets/prevent-cleanup-part-2.png" alt=""><figcaption></figcaption></figure>
+3. Click **Prevent cleanup** next to each version you want to keep. The change is saved immediately.
+
+  <figure><img src="../../.gitbook/assets/prevent-cleanup-part-2.png" alt=""><figcaption>Rollback dialog, Versions list</figcaption></figure>
+
+To allow cleanup of a version again, click **Enable cleanup** next to it.
+
+{% hint style="info" %}
+The **Rollback** option is only available to users with the **Rollback** permission.
+{% endhint %}
+
+The same steps apply to Elements in the Library.
