@@ -1115,7 +1115,7 @@ No, a shared database should not be used. Umbraco Cloud is designed so each team
 
 Using a shared database can cause two major issues:
 
-1. [Umbraco's flexible load balancing](https://docs.umbraco.com/umbraco-cms/fundamentals/setup/server-setup/load-balancing) automatically activates when multiple developers share a database. Without proper load balancing setup, changes made by one developer may not be visible to others, leading to potential data overwrites.
+1. [Umbraco's flexible load balancing](https://docs.umbraco.com/umbraco-cms/run-in-production/infrastructure-and-ops/server-setup/load-balancing) automatically activates when multiple developers share a database. Without proper load balancing setup, changes made by one developer may not be visible to others, leading to potential data overwrites.
 2. The deployment engine (Umbraco Deploy) is not designed for shared databases. Local sites may quickly fall out of sync, causing errors and mismatches when changes are pushed to the Cloud instance.
 
 ### Can custom .NET code be used?
@@ -1271,7 +1271,7 @@ To move a project to another region, see the [Migrate between regions](../../opt
 
 ### How is file and media storage replicated?
 
-File and media storage uses Azure locally redundant storage (LRS). LRS keeps three copies of your data within a single data center. The copies protect against disk and server failures.
+File and media storage uses Azure Locally Redundant Storage (LRS). LRS keeps three copies of your data within a single data center. The copies protect against disk and server failures.
 
 LRS doesn't replicate your data to other availability zones or regions. For more information, see the [Azure Storage redundancy](https://learn.microsoft.com/azure/storage/common/storage-redundancy) article in the Microsoft documentation.
 
@@ -1285,6 +1285,6 @@ Load Balancing protects against instance failures within a region. Load Balancin
 
 ### What are the recovery targets for Umbraco Cloud?
 
-The [Umbraco Trust Center](https://umbraco.com/trust-center/) lists the recovery point objective (RPO) and recovery time objective (RTO) for each plan. The values are targets, not guarantees.
+The [Umbraco Trust Center](https://umbraco.com/trust-center/) lists the Recovery Point Objective (RPO) and Recovery Time Objective (RTO) for each plan. The values are targets, not guarantees.
 
 During a regional Azure outage, recovery can take longer than the targets.
