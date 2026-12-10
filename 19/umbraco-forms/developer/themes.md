@@ -134,7 +134,7 @@ Files which can be overridden:
 * Script.cshtml (overrides the way files are included with the form)
 * ScrollToFormScript.cshtml (overrides the script used to scroll to the form after submission)
 * Submitted.cshtml (overrides the message shown when the form is submitted)
-* DatePicker.cshtml (overrides the date picker initialization script)
+* DatePicker.cshtml (adds scripts or styles for a custom date picker; empty in the default theme, which uses the browser's native date input)
 * MultiPageFormPagingDetails.cshtml (overrides the paging details shown on multi-page forms)
 * MultiPageFormSummary.cshtml (overrides the summary shown on multi-page forms)
 * /Fieldtypes/FieldType.\*.cshtml (overrides a specific view for a field)
