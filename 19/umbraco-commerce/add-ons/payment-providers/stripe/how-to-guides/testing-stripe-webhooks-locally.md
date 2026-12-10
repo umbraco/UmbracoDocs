@@ -18,11 +18,11 @@ You could expose your website through your network's firewall or use tools to cr
 
 ### Step 1: Install the Stripe CLI
 
-Go to the [stripe documentation](https://stripe.com/docs/stripe-cli#install) and install the stripe CLI.
+Go to the [stripe documentation](https://docs.stripe.com/stripe-cli) and install the stripe CLI.
 
 ### Step 2: Log in to the Stripe CLI
 
-Go to the [stripe documentation](https://stripe.com/docs/stripe-cli#login-account) and log in to the CLI.
+Go to the [stripe documentation](https://docs.stripe.com/cli/login) and log in to the CLI.
 
 ### Step 3: Forward the stripe events to your local environment
 
@@ -44,7 +44,7 @@ stripe listen --forward-to https://localhost:44321/umbraco/commerce/payment/api/
 
 ### Step 4: Configure your Stripe test webhook signing secret
 
-When you start listening to Stripe events, the command line will give you a webhook signing secret. This should be used to set the `Test Webhook Signing Secret` setting, shown in the Umbraco [configure payment provider settings](../configuring-umbraco.md##step-2-configure-payment-provider-settings) step.
+When you start listening to Stripe events, the command line will give you a webhook signing secret. This should be used to set the `Test Webhook Signing Secret` setting, shown in the Umbraco [configure payment provider settings](../configuring-umbraco.md#step-2-configure-payment-provider-settings) step.
 
 ### Step 5: Test the site
 

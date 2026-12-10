@@ -21,7 +21,7 @@ When logged in to the [Buckaroo Dashboard](https://plaza.buckaroo.nl/) it is imp
 * **Test mode** allows you to perform test transactions to ensure your solution is set up correctly.
 * **Live mode** is where real-life transactions will take place.
 
-In order to enable test mode, you can check the [Buckaroo documentation](https://docs.buckaroo.io/docs/test-transactions#how-to-make-a-test-transaction).
+In order to enable test mode, you can check the [Buckaroo documentation](https://docs.buckaroo.io/docs/test-transactions#enabling-test-transactions).
 
 <figure><img src="../../../.gitbook/assets/enable-test-mode.png" alt=""><figcaption><p>Enable test mode</p></figcaption></figure>
 
