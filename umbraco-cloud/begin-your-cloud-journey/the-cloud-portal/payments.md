@@ -110,8 +110,8 @@ The downloaded invoice lists the projects that you pay for by credit card. For w
 
 Umbraco Cloud creates the invoice on the 1st of each month. The invoice has two types of lines:
 
-* Plans and earlier dedicated options are billed per month, in advance, for the month that starts on the invoice date.
-* Dedicated resources and Redis cache are billed per hour, after use. Hourly billing starts on 1 January 2027.
+* Plans and legacy Dedicated Resource options are billed per month, in advance, for the month that starts on the invoice date.
+* Dedicated Resources and Redis Cache are billed per hour, after use.
 
 For the dedicated options that are billed per hour, see [Dedicated Resources](../../build-and-customize-your-solution/set-up-your-project/project-settings/dedicated-resources.md#how-dedicated-resources-are-billed).
 
@@ -123,14 +123,15 @@ The usage period ends on the 25th so that all usage data is ready when Umbraco C
 
 ### The first invoices with hourly billing
 
-* The invoice of 1 January 2027 has no lines for dedicated resources that are billed per hour.
+* The invoice of 1 January 2027 has no lines for Dedicated Resources that are billed per hour.
 * The invoice of 1 February 2027 bills the hours from 1 to 25 January 2027.
 * The invoice of 1 March 2027 bills the hours from 26 January to 25 February 2027.
 
 ### What an hourly line shows
 
-Each hourly line shows the number of hours, the price per hour, and the days that the server ran. If the server did not run for some days in the usage period, the invoice has one line for each continuous set of days. For example, a project that was on shared resources for some days in the middle of the usage period gets two lines.
+Each hourly line shows the number of hours, the price per hour, and the number of days Dedicated Resources were enabled. 
+If the project was not on Dedicated Resources for the entire usage period, the invoice has one line for each continuous set of days.
 
 ### When you delete a project
 
-When you delete a project, Umbraco Cloud bills the hours up to the day of the delete. The hours are on the invoice for the usage period that includes the day of the delete.
+When you delete a project, Umbraco Cloud bills the hours up to the day of deletion. The hours are on the invoice for the usage period that includes the day of deletion.
