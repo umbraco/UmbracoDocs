@@ -106,9 +106,10 @@ colours
 coloured
 compareTo
 comparisonOperator
+compilable
 composable
 config/S
-configurator
+configurator/S
 connectionstring
 contactForm
 contentblock
@@ -184,6 +185,7 @@ endcode
 endembed
 endfile
 endhint
+endopenapi
 endswagger
 endstep
 endstepper
@@ -205,6 +207,7 @@ ESModules
 eval/S
 existingAmount
 existingPrice
+expandables
 extensionless
 extranets
 facelift
@@ -408,6 +411,7 @@ olderThan
 onboarding
 onwards
 Opayo
+openapi
 operationStatus
 Optimizely
 orderCalculator
@@ -463,6 +467,7 @@ propertyAction
 propertyAlias
 propertyType
 propertyValues
+PRs
 Prowork's
 proxied
 proxying
@@ -498,6 +503,8 @@ reindex/G
 renderbody
 repo
 Repos
+reroll
+rerolling
 resave
 Retargeted
 retrigger

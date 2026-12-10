@@ -46,6 +46,8 @@ For example, you can specify a different title for this variant:
 
 ![Split-view editor with options to create a personalized variant for the selected segment.](../../.gitbook/assets/engage-personalization-splitview-text-v16.png)
 
+To personalize the content of a block on the page, see the [Personalizing Blocks](personalizing-blocks.md) article.
+
 11. Click **Save and preview** to save and preview your applied personalization.
 
 While previewing the personalization, you will see an extra querystring in the URL: `https://<your url>/?engagePreviewAppliedPersonalization=<id>`

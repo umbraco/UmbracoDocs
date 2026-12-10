@@ -1,22 +1,35 @@
 # Content Approval Settings
 
-When working with Umbraco Workflow, you can handle the content approval settings directly in the Backoffice from the **Settings** section. 
+When working with Umbraco Workflow, you can handle the content approval settings directly in the backoffice from the **Settings** section.
 
 * [General settings](#general-settings)
-* [New node approval flow](#new-node-approval-flow)
-* [Document Type approval flows](#document-type-approval-flows)
-* [Exclude nodes](#exclude-nodes)
-* [Notification Settings](#notifications-settings)
+* [Configuration](#configuration)
+  * [New node approval flow](#new-node-approval-flow)
+  * [Exclude nodes](#exclude-nodes)
+  * [Document Type approval flows](#document-type-approval-flows)
+  * [Conditional stages](#conditional-stages)
+  * [Document Type workflow actions](#document-type-workflow-actions)
+* [Notifications settings](#notifications-settings)
 * [Email templates](#email-templates)
 
-![Workflow settings](../.gitbook/assets/workflow-settings-v14.png)
+To open the content approval settings:
+
+1. Go to the **Settings** section.
+2. Select **Content approvals** in the **Workflow** group.
+
+The settings are split across the **General**, **Configuration**, **Notifications**, and **[History cleanup](history-cleanup.md)** tabs.
+
+{% hint style="info" %}
+The Workflow settings are available only to users with access to the **Settings** section. If any settings are hidden or read-only, a message will be displayed at the top of the tab. Settings are hidden or made read-only in `appsettings.json`. For more information, see the [Configuration](configuration.md) article.
+{% endhint %}
+
+![Workflow settings](../.gitbook/assets/workflow-settings.png)
 
 ## General Settings
 
-You can configure the **General** Settings from the **Content Approvals** menu in the **Settings** section. The following settings are available:
+The **General** tab contains the following settings:
 
-![General settings](../.gitbook/assets/workflow-settings-v14.png)
-
+* **Administrators** - The users who are Workflow administrators. Workflow administrators have full control over workflow approvals and can act on tasks outside their approval group membership.
 * **Flow type** - Determines the approval flow progress. These options manage how the Change Author is included in the workflow:
   * **Explicit** - All steps of the workflow must be completed, and all users will be notified of tasks (including the Change Author).
   * **Implicit** - All steps where the original Change Author is _not_ a member of the group must be completed. Steps where the original Change Author is a member of the approving group will be completed automatically and noted in the workflow history as not required.
@@ -28,13 +41,23 @@ You can configure the **General** Settings from the **Content Approvals** menu i
 * **Rejection resets approvals** - When true, and the approval threshold is Most or All, rejecting a task resets the previous approvals for the workflow stage.
 * **Allow configuring approval threshold** - Enables setting the approval threshold for any stage of a workflow (on a content node or Document Type).
 * **Lock active content** - Determines how the content in a workflow should be managed. Set to `true` or `false` depending on whether the approval group responsible for the active workflow step should make modifications to the content. Content is locked after the first approval in the workflow - until then, the content can be edited as normal.
+* **Lock scheduled content** - Determines whether content can be edited while a scheduled publish is pending. Locked content cannot be edited until the scheduled release date has passed. Workflow administrators can release the lock.
+  * **None** - Scheduled content is not locked. This is the default.
+  * **Workflow** - Content scheduled through a workflow approval is locked.
+  * **All** - All scheduled content is locked, including schedules not created by Workflow.
 * **Administrators can edit** - Set to true to allow administrators to edit content at any stage of the workflow, ensuring flexibility and control over the content approval process.
 * **Mandatory comments** - Set to true to require comments when approving workflows. Comments are always required when submitting changes for approval, and are always optional for admin users.
 * **Allow attachments** - Provide an attachment (such as a supporting document or enable referencing a media item) when initiating a workflow. This feature is useful when a workflow requires supporting documentation.
 * **Allow scheduling** - Provides an option to select a scheduled date when initiating a workflow.
 * **Use workflow for unpublish** - Determines if unpublish actions require workflow approval. Set to true to add a **Request unpublish** option to the **Request publish** button menu.
 * **Extend permissions** - Determines if Umbraco Workflow should extend or replace the users' save and publish permissions. The default behavior is to replace the users' permissions.
-* **Require publish for initiate** - Determines the minimum user permission for initiating a workflow process. The default (false) behaviour requires the user have permission to update the entity. When true, the user must have permission to publish the entity to be able to submit for workflow approval. This setting was added in 18.0.1, defaulting to the legacy behaviour (requiring update permission only).
+* **Require publish for initiate** - Determines the minimum user permission for initiating a workflow process. The default (false) behaviour requires the user have permission to update the entity. When true, the user must have permission to publish the entity to be able to submit for workflow approval. This setting was added in 17.3.4, defaulting to the legacy behaviour (requiring update permission only).
+
+Click **Save** to apply changes on the **General** tab.
+
+## Configuration
+
+The **Configuration** tab contains the approval flows and excluded nodes. Changes on this tab are saved as soon as you make them. Changing them requires the Workflow **Configuration: Update** user permission.
 
 ### New Node Approval Flow
 
@@ -42,93 +65,84 @@ All new nodes use this workflow for initial publishing. You can add, edit, or re
 
 To add an approval group to the workflow:
 
-1. Go to the **Workflow** section.
-2. Go to the **General** tab in the **Settings** menu.
-3.  Click **Choose** in the **New node approval flow** section.
+1. Go to the **Configuration** tab.
+2. Click **Choose** in the **New node approval flow** section.
 
-    ![New Node Approval Flow](../.gitbook/assets/new-node-approval-flow-v14.png)
-4.  Select an **approval group** to add to the workflow.
+    ![New Node Approval Flow](../.gitbook/assets/new-node-approval-flow.png)
+3. Select an **approval group** to add to the workflow.
 
-    ![Add Workflow Approval Groups](../.gitbook/assets/add-approval-flow-v14.png)
-5. Click **Submit**.
-6. Click **Save**.
+    ![Add Workflow Approval Groups](../.gitbook/assets/add-approval-flow.png)
+4. Click **Submit**.
 
-When you click on the approval group, you are presented with different configuration options for that group. For more information on the approval group settings, see the [Approval Groups](../workflow-section/approval-groups.md#approval-groups-settings) article.
+To edit an approval group's settings, click **Edit** next to the group. For more information, see the [Approval Groups](../workflow-section/approval-groups.md#approval-groups-settings) article.
 
 To remove an approval group, click **Remove**.
 
-### Document Type Approval Flows
-
-Configure default workflows that should be applied to all content nodes of the selected Document Type. This feature requires a license.
-
-To add a Document type approval flow:
-
-1. Go to the **Workflow** section.
-2. Go to the **General** tab in the **Settings** menu.
-3.  Click **Add document type** in the **Document type approval flows** section.
-
-![Document Type Approval Flows](../.gitbook/assets/doc-type-approval-flows-v14.png)
-
-4. Select a **Document Type** from the drop-down list.
-5. Select a **Language** from the drop-down list.
-6. Click **Choose** in the **Approval groups**.
-7. Click **Submit**.
-8.  Click **Add condition** to add a condition to the workflow process.
-
-![Configure Document Type Approval Flow Settings](../.gitbook/assets/add-doc-type-approval-flows-settings-v14.png)
-
-9. Click **Submit**.
-10. Click **Save**.
-
-To edit a Document type approval flow:
-
-1. Go to the **Workflow** section.
-2. Go to the **General** tab in the **Settings** menu.
-3.  Click the content node in the **Document type approval flows** section.
-
-![Edit Document Type Approval Flow](../.gitbook/assets/edit-doc-type-approval-flows-v14.png)
-
-4. **Add**, **Edit**, or **Remove** approval groups from the current workflow.
-5.  Click **Add condition** to add or edit a condition to the workflow process.
-
-![Configure Document Type Approval Flow](../.gitbook/assets/edit-doc-type-approval-flows-settings-v14.png)
-
-6. Click **Submit**.
-7. Click **Save**.
-
-## Exclude Nodes
+### Exclude Nodes
 
 Nodes and their descendants selected here are excluded from the workflow process and will be published as per the configured Umbraco user permissions. This feature requires a license.
 
 To exclude a node from the workflow process:
 
-1. Go to the **Workflow** section.
-2. Go to the **General** tab in the **Settings** menu.
-3.  Click **Choose** in the **Exclude nodes** section.
+1. Go to the **Configuration** tab.
+2. Click **Choose** in the **Exclude nodes** section.
 
-![Exclude Nodes](../.gitbook/assets/exclude-nodes-v14.png)
+![Exclude Nodes](../.gitbook/assets/exclude-nodes.png)
 
-4.  Select the **Content node** from the Content tree.
+3. Select the **Content node** from the Content tree.
 
-![Select Content Node](../.gitbook/assets/select-content-from-tree-v14.png)
+![Select Content Node](../.gitbook/assets/select-content-from-tree.png)
 
-5. Click **Choose**.
-6. Click **Save**.
+4. Click **Choose**.
+
+### Document Type Approval Flows
+
+Configure default workflows that should be applied to all content nodes of the selected Document Type. This feature requires a license.
+
+To add a Document Type approval flow:
+
+1. Go to the **Configuration** tab.
+2. Click **Add** in the **Document Type approval flows** section.
+
+![Document Type Approval Flows](../.gitbook/assets/doc-type-approval-flows.png)
+
+3. Select a **Document Type** and click **Choose**.
+4. Select a **Language** from the drop-down list. This option is shown only for Document Types that vary by culture.
+5. Click **Choose** in the **Approval groups** box and select the approval groups.
+6. Click **Add condition** to add a condition to the workflow process.
+
+![Configure Document Type Approval Flow Settings](../.gitbook/assets/add-doc-type-approval-flows-settings.png)
+
+7. Click **Submit**.
+
+To edit a Document Type approval flow:
+
+1. Go to the **Configuration** tab.
+2. Click the Document Type in the **Document Type approval flows** section.
+3. **Add** or **Remove** approval groups from the current workflow.
+4. Click **Add condition** to add or edit a condition to the workflow process.
+5. Click **Submit**.
+
+To remove a Document Type approval flow, click **Remove** next to the Document Type.
+
+### Conditional stages
+
+A conditional stage is included in the workflow only when a specific property has changed. Each condition reads **Include** [approval group] **when** [property] **has changed**. A stage can have more than one condition.
 
 ## Notifications Settings
 
 Umbraco Workflow uses Notifications to allow you to configure email notifications for all workflow activities for the backoffice.
 
-From the **Content Approvals** view in the **Settings** section, the **Notifications** tab provides access to the following:
+From **Content Approvals** in the **Settings** section, the **Notifications** tab provides access to the following:
 
 * **Send notifications:** If you wish to send email notifications to approval groups, you can enable it here. If your users are active in the backoffice, email notifications might not be required.
 * **Workflow email:** Provide a sender address for email notifications. This is a mandatory field.
 * **Reminder delay (days):** Set a delay in days for sending reminder emails for outstanding workflow processes. Set to 0 to disable reminder emails.
-* **Edit site URL:** The URL for the editing environment (including schema - http\[s]). This is a mandatory field.
-* **Site URL:** The URL for the public website (including schema - http\[s]). This is a mandatory field.
+* **Edit site URL:** The URL for the editing environment, including the scheme (`http://` or `https://`). This is a mandatory field.
+* **Site URL:** The URL for the public website, including the scheme (`http://` or `https://`). This is a mandatory field.
 * [**Email templates**](#email-templates)**:** Configure which users receive emails for which workflow actions and modify the templates for those emails.
 
-![Notifications tab in the Workflow Section](../.gitbook/assets/Notifications-tab-v14.png)
+![Notifications tab in the Content approvals settings](../.gitbook/assets/notifications-tab.png)
 
 ## Notifications Overview
 
@@ -178,7 +192,7 @@ It might be useful to notify **All** the participants of completed workflows, bu
 
 ## Reminders Overview
 
-Umbraco Workflow uses a reminder email system to prompt editors to complete the pending workflows. Reminders are sent using Umbraco's internal task scheduler, every 24 hours after an initial delay. For example, setting the **Reminder delay (days)** value to 2 in the Workflow **Settings** section will allow pending workflows to sit for 2 days. After that, reminder emails will be sent every 24 hours to all members of the group assigned to the pending workflow task.
+Umbraco Workflow uses a reminder email system to prompt editors to complete the pending workflows. Reminders are sent using Umbraco's internal task scheduler, every 24 hours after an initial delay. For example, setting the **Reminder delay (days)** value to 2 on the **Notifications** tab will allow pending workflows to sit for 2 days. After that, reminder emails will be sent every 24 hours to all members of the group assigned to the pending workflow task.
 
 The emails use a similar model to the notification emails, also inheriting from `HtmlEmailBase`. In addition to the inherited fields, `ContentApprovalReminderEmailModel` includes:
 
@@ -202,7 +216,7 @@ Umbraco Workflow ships the following email templates. They are compiled into the
 | `Reminder.cshtml`                         | Workflow overdue reminder                     |
 | `ContentReview.cshtml`                    | Content review reminder                       |
 
-To get a copy of the templates to customize, go to **Content Approvals** > **Notifications** in the **Settings** section and select **Install email templates**. Workflow copies the templates to `~/Views/Partials/workflow/email/`. The option is not available in `Production` mode, and is hidden once all the templates are on disk. Keep the file names unchanged: Workflow finds each template by its name.
+To get a copy of the templates to customize, go to **Content approvals** > **Notifications** in the **Settings** section and select **Install email templates**. Workflow copies the templates to `~/Views/Partials/workflow/email/`. The option is not available in `Production` mode, and is hidden once all the templates are on disk. Keep the file names unchanged: Workflow finds each template by its name.
 
 Text in the templates is localized when the email is rendered, in the recipient's language, using `@Model.Localize("key")`. One template serves every language.
 
@@ -214,7 +228,7 @@ Razor templates must be compiled before they can render. The shipped templates a
 
 | Runtime mode                  | Your copy is used when                                                                                                                                                                             |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BackofficeDevelopment`       | The file on disk differs from the shipped template. Changes apply without restarting the site. Requires Umbraco Workflow 18.2.1 or later and the `Umbraco.Cms.DevelopmentMode.Backoffice` package. |
+| `BackofficeDevelopment`       | The file on disk differs from the shipped template. Changes apply without restarting the site. Requires the `Umbraco.Cms.DevelopmentMode.Backoffice` package. |
 | `Development` or `Production` | The template was part of your project when the site was built.                                                                                                                                    |
 
 {% hint style="warning" %}

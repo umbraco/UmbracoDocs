@@ -49,13 +49,12 @@ For illustration purposes, the following structure represents the full set of op
         "EnableSignatureCacheReads": true,
         "HttpClientTimeout": "0.0:20:00",
         "DiskOperationsTimeout": "0.0:05:00",
-        "SourceDeployBatchSize": null,
-        "PackageBatchSize": null,
         "MaxRequestLength": null,
         "AllowIgnoreDependenciesOperations": "None",
         "IgnoreBrokenDependenciesBehavior": "Restore",
         "AcceptInvalidCertificates": false,
         "TransferFormsAsContent": true,
+        "AllowFormSecurityDeploymentOperations": "FormsUserConfiguration",
         "TransferDictionaryAsContent": false,
         "IgnoreMissingLanguagesForDictionaryItems": false,
         "SetEmptyDictionaryItemsOnTransfer": true,
@@ -70,6 +69,8 @@ For illustration purposes, the following structure represents the full set of op
         "PostDeploySchemaOperation": "None",
         "DiskMode": "ReadWrite",
         "StartupOperations": "None",
+        "EnvironmentApiVersion": "V1",
+        "OperationFileStore": "FileSystem",
         "PreferLocalDbConnectionString": false,
         "MediaFileChecksumCalculationMethod": "PartialFileContents",
         "NumberOfSignaturesToUseAllRelationCache": 100,
@@ -142,9 +143,11 @@ Never commit `ChildApiSecrets` to the repository of the Baseline project, becaus
 
 Invalid entries, such as a secret shorter than 64 bytes, are skipped with a warning instead of preventing the site from starting.
 
-If `BaselineApiSecret` isn't set or is invalid, the Child project signs its requests to the Baseline project with its `ApiSecret` and logs a warning. This fallback only works when both projects use the same `ApiSecret`, and will be removed in Deploy 19.
+A `BaselineApiSecret` shorter than 64 bytes fails the Deploy settings validation, and every Deploy operation fails until you set a valid secret.
 
-These settings are available from Umbraco Deploy 18.2. `BaselineUrl` replaces the Umbraco Cloud `Upstream` project setting, which is obsolete.
+If `BaselineApiSecret` isn't set, the Child project signs its requests to the Baseline project with its `ApiSecret` and logs a warning. This fallback only works when both projects use the same `ApiSecret`, and will be removed in Deploy 20.
+
+`BaselineUrl` replaces the Umbraco Cloud `Upstream` project setting, which is removed in Deploy 19.
 
 ### Edition
 
@@ -181,7 +184,7 @@ This setting allows you to manage how relations are deployed between environment
 },
 ```
 
-As of Deploy 10.1.2, 11.0.1 and higher, if this setting is left blank, the relation types used for usage tracking are omitted. These relations are rebuilt by the CMS following a save of an item in the target environment and so don't need to be transferred.
+If this setting is left blank, the relation types used for usage tracking are omitted. These relations are rebuilt by the CMS following a save of an item in the target environment and so don't need to be transferred.
 
 If a particular relation type is not listed, it's considered as a "weak" relation.
 
@@ -214,24 +217,13 @@ These timeout settings default to 20 minutes, but if you are transferring a lot 
 It's important that these settings are added to both the source and target environments in order to work.
 {% endhint %}
 
-A fifth timeout setting is available from Umbraco Deploy 9.5 and 10.1, allowing for the adjustment of the maximum time allowed for disk operations such as schema updates.
+A fifth timeout setting allows for the adjustment of the maximum time allowed for disk operations such as schema updates.
 
 * `DiskOperationsTimeout`
 
 This setting defaults to 5 minutes.
 
 All of these times are configured using [standard timespan format strings](https://docs.microsoft.com/en-us/dotnet/standard/base-types/standard-timespan-format-strings).
-
-### Batch settings <a href="#batch-settings" id="batch-settings"></a>
-
-Even with appropriate settings of the above timeouts, Deploy's backoffice transfer operations can hit a hard limit imposed by the hosting environment. For Azure, this is around 4 minutes. This will typically only be reached if deploying a considerable amount of items in one go. For example, a media folder with thousands of items can reach this limit.
-
-An error message of "The remote API has returned a response indicating a platform timeout" will be reported.
-
-If encountering this issue, there are two batch settings that can be applied with integer values (for example 500). This will cause Deploy to transfer items in batches, up to a maximum size. This will allow each individual batch to complete within the time available. The higher the value, the bigger the batches.
-
-* `SourceDeployBatchSize` - applies a batch setting for the transfer of multiple selected items to an upstream environment (such as a media folder with many images)
-* `PackageBatchSize` - applies a batch setting to the processing of a Deploy "package", which contains all the items selected for a Deploy operation, plus all the determined dependencies and relations
 
 ### MaxRequestLength
 
@@ -241,11 +233,25 @@ If no value is set, Deploy will create 16MB chunks, unless the [CMS `MaxRequestL
 
 ### TransferFormsAsContent <a href="#transfer-forms-data-as-content" id="transfer-forms-data-as-content"></a>
 
-In order for Deploy to handle Forms data as content, you'll to ensure the `TransferFormsAsContent` setting is set to `true`. To transfer Forms data as schema via .uda files committed to source control, use a value of `false`.
+In order for Deploy to handle Forms data as content, you'll need to ensure the `TransferFormsAsContent` setting is set to `true`. To transfer Forms data as schema via .uda files committed to source control, use a value of `false`.
 
 {% hint style="info" %}
 On changing this value from `false` to `true`, make sure to remove any `.uda` files for Forms entities that have already been serialized to disk. These will no longer be updated. By deleting them you avoid any risk of them being processed in the future and inadvertently reverting a form to an earlier state.
 {% endhint %}
+
+### AllowFormSecurityDeploymentOperations <a href="#allow-form-security-deployment-operations" id="allow-form-security-deployment-operations"></a>
+
+When a deployment creates a form that's new to the target environment, Umbraco Forms Deploy applies the Forms permissions configured on the target. This setting controls which permissions are applied:
+
+```json
+"AllowFormSecurityDeploymentOperations": "None|FormsConfiguration|FormsUserConfiguration"
+```
+
+* `None` - no permissions are applied.
+* `FormsConfiguration` - the user group permissions configured in Umbraco Forms are applied. These only apply when Forms manages security with user groups, set by the [`ManageSecurityWithUserGroups`](https://docs.umbraco.com/umbraco-forms/developer/configuration#managesecuritywithusergroups) setting.
+* `FormsUserConfiguration` (default) - the configured user group permissions are applied, and the deploying user gets their own permissions to the form. Deploy finds the deploying user on the target by email address, which needs the [`ResolveUserInTargetEnvironment`](#resolve-user-in-target-environment) setting. When the user isn't found, only the user group permissions are applied.
+
+The setting doesn't change the permissions of forms that already exist on the target. Permissions aren't transferred from the source environment.
 
 ### TransferDictionaryAsContent <a href="#transfer-dictionary-items-as-content" id="transfer-dictionary-items-as-content"></a>
 
@@ -439,7 +445,7 @@ Deploy also overrides the following settings and logs a single entry at startup 
 * [Import on startup](#import-on-startup) - `FileAction` is changed to `None`, so the imported files are kept.
 * Schema and content package migrations are disabled, unless the CMS `AllowComponentOverrideOfRunSchemaAndContentMigrations` setting is `false`.
 
-Changing this setting requires a restart. The setting is available from Umbraco Deploy 18.2.
+Changing this setting requires a restart.
 
 ### StartupOperations <a href="#startup-operations" id="startup-operations"></a>
 
@@ -453,13 +459,40 @@ Combine the values to run both operations, for example `DeploySchema, CleanSchem
 
 The operations never run at the same time as another deployment on the same or another server. They wait up to the [`DiskOperationsTimeout`](#timeout-settings) for a running deployment to complete.
 
-Changing this setting requires a restart. The setting is available from Umbraco Deploy 18.2.
+Changing this setting requires a restart.
+
+### EnvironmentApiVersion <a href="#environment-api-version" id="environment-api-version"></a>
+
+Sets the version of the API that this environment uses to transfer to and restore from other environments. It's also the lowest version the environment accepts from them. The available values are:
+
+* `V1` - the requests of an operation share a session that is kept on one server (the default value if the setting is missing). The environment switches to version 2 by itself for a remote environment that requires it.
+* `V2` - no session is kept on a single server, so the requests of an operation can reach different servers. The environment refuses version 1 requests.
+
+Use `V2` on a load-balanced environment that doesn't use sticky sessions (session affinity). On Umbraco Cloud, `V2` is the default for environments with load balancing enabled, unless you set the value yourself.
+
+Version 2 keeps the files of a running operation in the location set with [`OperationFileStore`](#operation-file-store).
+
+### OperationFileStore <a href="#operation-file-store" id="operation-file-store"></a>
+
+Determines where version 2 of the [environment API](#environment-api-version) keeps the files of a running operation, such as transferred files and packages. The available values are:
+
+* `FileSystem` - the files are kept in the `umbraco/Data/TEMP/DeployOperations` folder (the default value if the setting is missing).
+* `Database` - the files are kept in the database.
+
+The servers of a load-balanced environment must be able to read each other's operation files, because the requests of an operation reach different servers. With `FileSystem`, the servers need to share this folder. That's the case for the instances of a scaled-out Azure App Service and for load-balanced Umbraco Cloud environments. Use `Database` when the servers share the database, but not this folder.
+
+The setting only moves the operation files:
+
+* The media folder must still be shared between the servers or stored in blob storage.
+* Imports and exports use the temporary files of Umbraco CMS. Set the CMS [`Umbraco:CMS:Hosting:TemporaryFileUploadLocation`](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/hostingsettings) setting to a folder that all servers can reach.
+
+Changing this setting requires a restart.
 
 ### PreferLocalDbConnectionString
 
 When using Umbraco Deploy with Umbraco Cloud, a development database is automatically created when restoring a project into a local environment for the first time.
 
-The default CMS database provider for new installs is SQLite (since version 10).
+The default CMS database provider for new installs is SQLite.
 
 If you would prefer to use SQL Server LocalDb when it's available on your local machine, set this value to `true`. If LocalDB isn't reported as being available by Umbraco, it will fallback to using a SQLite database instead.
 
@@ -509,37 +542,42 @@ When the setting is set to `false`, or a matching account isn't found, the audit
 
 ### Suspensions <a href="#suspensions" id="suspensions"></a>
 
-Deploy operations suspend scheduled publishing, Examine indexing, document cache and/or signature database update events by default. You can amend this behavior for all supported or specific operations using these settings.
+Deploy operations suspend scheduled publishing by default. You can amend this behavior for all operations or for specific operations using these settings.
 
-Each setting within this section represents a Deploy operation. For each, the suspensions that are carried out can be amended with one or more of following values:
+Each setting within this section represents a Deploy operation: `DiskRead`, `PartialRestore`, `Restore`, `Deploy`, `Import`, and `Export`. Each accepts one of the following values:
 
-* `DiskRead` - `None, ScheduledPublishing, Examine, DocumentCache, All`
-* `PartialRestore` - `None, ScheduledPublishing, Examine, DocumentCache, All`
-* `Restore` - `None, ScheduledPublishing, Examine, DocumentCache, Signatures, All`
-* `Deploy` - `None, ScheduledPublishing, All`
-* `Import` - `None, ScheduledPublishing, Examine, DocumentCache, All`
-* `Export` - `None, ScheduledPublishing, All`
+* `None` - nothing is suspended during the operation.
+* `ScheduledPublishing` - scheduled publishing is suspended during the operation.
+* `All` - everything that can be suspended is suspended during the operation. This is the same as `ScheduledPublishing`.
 
 The default value for all suspension settings is `All`.
 
-So for example if you wanted to remove Examine indexing suspension and resumption during partial restore operations, you could set the following:
+{% hint style="warning" %}
+Umbraco Deploy 19 removes the `Examine`, `DocumentCache`, and `Signatures` values. A setting that names one of these values stops the site from starting. For more information, see the [Breaking Changes Overview](../upgrading/version-specific.md#suspension-options-removed).
+{% endhint %}
+
+For example, to keep scheduled publishing running during partial restore operations, set the following:
 
 ```json
 "Suspensions": {
-  "PartialRestore": "ScheduledPublishing, DocumentCache"
+  "PartialRestore": "None"
 },
 ```
 
-It's also possible to set the values for all operations by setting `Suspensions` to a value instead of an object, for example:
+You can also set the value for all operations by setting `Suspensions` to a value instead of an object, for example:
 
 ```json
-"Suspensions": "ScheduledPublishing, DocumentCache, Signatures",
+"Suspensions": "None",
 ```
 
-If you prefer configuration in code, operators overloads on the settings class make this process straightforward, as shown in the following example:
+If you prefer configuration in code, use the operator overloads on the settings class, as shown in the following example:
+
+{% code title="DeploySuspensionsComposer.cs" %}
 
 ```csharp
+using Microsoft.Extensions.DependencyInjection;
 using Umbraco.Cms.Core.Composing;
+using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Deploy.Core.Configuration.DeployConfiguration;
 
 internal sealed class DeploySuspensionsComposer : IComposer
@@ -550,14 +588,13 @@ internal sealed class DeploySuspensionsComposer : IComposer
             // No suspensions during import
             options.Suspensions.Import = SuspensionOptions.None;
 
-            // No Examine suspensions on all operations (using bitwise negation operator)
-            options.Suspensions &= ~SuspensionOptions.Examine;
-
-            // Add scheduled publishing suspension to all operations
-            options.Suspensions |= SuspensionOptions.ScheduledPublishing;
+            // No scheduled publishing suspension during partial restores (using bitwise negation operator)
+            options.Suspensions.PartialRestore &= ~SuspensionOptions.ScheduledPublishing;
         });
 }
 ```
+
+{% endcode %}
 
 ### HideConfigurationDetails <a href="#hide-configuration-details" id="hide-configuration-details"></a>
 

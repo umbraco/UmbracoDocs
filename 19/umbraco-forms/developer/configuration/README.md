@@ -333,7 +333,7 @@ This setting provides a value to be used for the `autocomplete` attribute for ne
 
 #### DaysToRetainSubmittedRecordsFor
 
-Introduced in 10.2, this setting controls the initial value of the number of days to retain form submission records for newly created forms. By default the value is 0, which means records will not be deleted at any time and are retained forever.
+This setting controls the initial value of the number of days to retain form submission records for newly created forms. By default the value is 0, which means records will not be deleted at any time and are retained forever.
 
 If set to a positive number, a date value calculated by taking away the number of days configured from the current date is found. Records in the 'submitted' state, that are older than this date, will be flagged for removal.
 
@@ -374,10 +374,6 @@ This configuration expects a `True` or `False` string value, or a comma-separate
 ### AllowEditableFormSubmissions
 
 This configuration value expects a `true` or `false` value and can be used to toggle the functionality to allow a form submission to be editable and re-submitted. When the value is set to `true` it allows Form Submissions to be edited using the following querystring for the page containing the form on the site. `?recordId=GUID` Replace `GUID` with the GUID of the form submission. Defaults to `false`.
-
-{% hint style="info" %}
-There was a typo in this setting where it had been named as `AllowEditableFormSubmissions`. This is the name that needs to be used in configuration for Forms 9. In Forms 10 this was be corrected to the now documented value of `AllowEditableFormSubmissions`.
-{% endhint %}
 
 {% hint style="warning" %}
 Enable this feature ONLY if you understand the security implications.
@@ -471,9 +467,9 @@ Defines how often the version cleanup process will run. The default value is `1.
 
 ### DisableRecordIndexing
 
-Set this value to `true` to disable the default behavior of indexing the form submissions into the Examine index.
+Set this value to `true` to stop Forms indexing form submissions into the `UmbracoFormsRecordsIndex` records index.
 
-If indexing has already occurred, you will still need to manually remove the files (found in `App_Data\TEMP\ExamineIndexes\UmbracoFormsRecords`). They will be recreated if indexing is subsequently re-enabled.
+If indexing has already occurred, remove the index files manually. They're in the `umbraco/Data/TEMP/ExamineIndexes/UmbracoFormsRecordsIndex` folder. Forms recreates them if you turn indexing on again.
 
 ### EnableFormsApi
 
@@ -599,7 +595,7 @@ A value of `form-creator` will give access to all the user groups that the user 
 
 ### FormsApiKey and EnableAntiForgeryTokenForFormsApi
 
-Available from Forms 10.2.1, the `FormsApiKey` configuration setting can be used to secure the Forms Headless API in server-to-server integrations. When set, API calls will be rejected unless the value of this setting is provided in an HTTP header.
+The `FormsApiKey` configuration setting can be used to secure the Forms Headless API in server-to-server integrations. When set, API calls will be rejected unless the value of this setting is provided in an HTTP header.
 
 Setting the value of `EnableAntiForgeryTokenForFormsApi` to `false` will disable the anti-forgery protection for the Forms Headless/AJAX API. You need to do this for server-to-server integrations where it's not possible to provide a valid anti-forgery token in the request.
 
@@ -609,17 +605,19 @@ For more information, see the [Headless/AJAX Forms](../ajaxforms.md) article.
 
 ### Date picker field type configuration
 
+The default theme renders the Date field as a native date input, which doesn't use `DatePickerYearRange` or `DatePickerFormat`. These settings remain available for a custom theme that renders its own date picker.
+
 #### DatePickerYearRange
 
-This setting is used to configure the Date Picker form field range of years that is available in the date picker. By default this is a small range of 10 years.
+The range of years a custom date picker offers. The default is 10 years.
 
 #### DatePickerFormat
 
-A custom date format can be provided in [momentjs format](https://momentjscom.readthedocs.io/en/latest/moment/01-parsing/03-string-format/) if you want to override the default.
+The display format for a custom date picker. The default, `LL`, is in [Moment.js format](https://momentjscom.readthedocs.io/en/latest/moment/01-parsing/03-string-format/), which Forms used for its previous date picker.
 
 #### DatePickerFormatForValidation
 
-If a custom date format is provided it will be used on the client side. A matching string in [C# date format](https://learn.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings) should be provided, so that server-side validation will match the expected format of the entry.
+A [C# date format](https://learn.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings) for the submitted date. When it's set, the server-side validation also accepts dates in that format. Set it when a custom date picker submits dates in a format that .NET can't parse by default.
 
 ### reCAPTCHA v2 field type configuration
 

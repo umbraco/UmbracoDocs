@@ -56,6 +56,7 @@ For illustration purposes, the following structure represents the full set of op
         "IgnoreBrokenDependenciesBehavior": "Restore",
         "AcceptInvalidCertificates": false,
         "TransferFormsAsContent": true,
+        "AllowFormSecurityDeploymentOperations": "FormsUserConfiguration",
         "TransferDictionaryAsContent": false,
         "IgnoreMissingLanguagesForDictionaryItems": false,
         "SetEmptyDictionaryItemsOnTransfer": true,
@@ -70,6 +71,8 @@ For illustration purposes, the following structure represents the full set of op
         "PostDeploySchemaOperation": "None",
         "DiskMode": "ReadWrite",
         "StartupOperations": "None",
+        "EnvironmentApiVersion": "V1",
+        "OperationFileStore": "FileSystem",
         "PreferLocalDbConnectionString": false,
         "MediaFileChecksumCalculationMethod": "PartialFileContents",
         "NumberOfSignaturesToUseAllRelationCache": 100,
@@ -233,6 +236,8 @@ If encountering this issue, there are two batch settings that can be applied wit
 * `SourceDeployBatchSize` - applies a batch setting for the transfer of multiple selected items to an upstream environment (such as a media folder with many images)
 * `PackageBatchSize` - applies a batch setting to the processing of a Deploy "package", which contains all the items selected for a Deploy operation, plus all the determined dependencies and relations
 
+Both settings are obsolete from Umbraco Deploy 17.5 and will be removed in Deploy 19. Version 2 of the [environment API](#environment-api-version) ignores them.
+
 ### MaxRequestLength
 
 When Deploy transfers files between unconnected environments (like a non-public local environment), it falls back from fetching/downloading the files to uploading them. This is done in fixed-sized chunks, so multiple files can be combined in a single request or a large file into multiple requests. This setting can specify the size of these chunks **(in bytes)**.
@@ -241,11 +246,29 @@ If no value is set, Deploy will create 16MB chunks, unless the [CMS `MaxRequestL
 
 ### TransferFormsAsContent <a href="#transfer-forms-data-as-content" id="transfer-forms-data-as-content"></a>
 
-In order for Deploy to handle Forms data as content, you'll to ensure the `TransferFormsAsContent` setting is set to `true`. To transfer Forms data as schema via .uda files committed to source control, use a value of `false`.
+In order for Deploy to handle Forms data as content, you'll need to ensure the `TransferFormsAsContent` setting is set to `true`. To transfer Forms data as schema via .uda files committed to source control, use a value of `false`.
 
 {% hint style="info" %}
 On changing this value from `false` to `true`, make sure to remove any `.uda` files for Forms entities that have already been serialized to disk. These will no longer be updated. By deleting them you avoid any risk of them being processed in the future and inadvertently reverting a form to an earlier state.
 {% endhint %}
+
+### AllowFormSecurityDeploymentOperations <a href="#allow-form-security-deployment-operations" id="allow-form-security-deployment-operations"></a>
+
+{% hint style="info" %}
+The `AllowFormSecurityDeploymentOperations` setting is available from Umbraco Forms Deploy 17.1 and requires Umbraco Forms 17.5 or later. With an earlier Forms version, any value other than `FormsUserConfiguration` makes deploying a new form fail.
+{% endhint %}
+
+When a deployment creates a form that's new to the target environment, Umbraco Forms Deploy applies the Forms permissions configured on the target. This setting controls which permissions are applied:
+
+```json
+"AllowFormSecurityDeploymentOperations": "None|FormsConfiguration|FormsUserConfiguration"
+```
+
+* `None` - no permissions are applied.
+* `FormsConfiguration` - the user group permissions configured in Umbraco Forms are applied. These only apply when Forms manages security with user groups, set by the [`ManageSecurityWithUserGroups`](https://docs.umbraco.com/umbraco-forms/developer/configuration#managesecuritywithusergroups) setting.
+* `FormsUserConfiguration` (default) - the configured user group permissions are applied, and the deploying user gets their own permissions to the form. Deploy finds the deploying user on the target by email address, which needs the [`ResolveUserInTargetEnvironment`](#resolve-user-in-target-environment) setting. When the user isn't found, only the user group permissions are applied.
+
+The setting doesn't change the permissions of forms that already exist on the target. Permissions aren't transferred from the source environment.
 
 ### TransferDictionaryAsContent <a href="#transfer-dictionary-items-as-content" id="transfer-dictionary-items-as-content"></a>
 
@@ -454,6 +477,45 @@ Combine the values to run both operations, for example `DeploySchema, CleanSchem
 The operations never run at the same time as another deployment on the same or another server. They wait up to the [`DiskOperationsTimeout`](#timeout-settings) for a running deployment to complete.
 
 Changing this setting requires a restart. The setting is available from Umbraco Deploy 17.4.
+
+### EnvironmentApiVersion <a href="#environment-api-version" id="environment-api-version"></a>
+
+{% hint style="info" %}
+The `EnvironmentApiVersion` setting is available from Umbraco Deploy 17.5.
+{% endhint %}
+
+Sets the version of the API that this environment uses to transfer to and restore from other environments. It's also the lowest version the environment accepts from them. The available values are:
+
+* `V1` - the requests of an operation share a session that is kept on one server (the default value if the setting is missing). The environment switches to version 2 by itself for a remote environment that requires it.
+* `V2` - no session is kept on a single server, so the requests of an operation can reach different servers. The environment refuses version 1 requests.
+
+Use `V2` on a load-balanced environment that doesn't use sticky sessions (session affinity). On Umbraco Cloud, `V2` is the default for environments with load balancing enabled, unless you set the value yourself.
+
+Every environment that transfers to or restores from an environment set to `V2` must run Deploy 17.5 or later. An environment on an earlier version gets an error that asks to upgrade.
+
+Version 2 ignores the [batch settings](#batch-settings), because it applies a transfer or restore in one step.
+
+Version 2 keeps the files of a running operation in the location set with [`OperationFileStore`](#operation-file-store).
+
+### OperationFileStore <a href="#operation-file-store" id="operation-file-store"></a>
+
+{% hint style="info" %}
+The `OperationFileStore` setting is available from Umbraco Deploy 17.5.
+{% endhint %}
+
+Determines where version 2 of the [environment API](#environment-api-version) keeps the files of a running operation, such as transferred files and packages. The available values are:
+
+* `FileSystem` - the files are kept in the `umbraco/Data/TEMP/DeployOperations` folder (the default value if the setting is missing).
+* `Database` - the files are kept in the database.
+
+The servers of a load-balanced environment must be able to read each other's operation files, because the requests of an operation reach different servers. With `FileSystem`, the servers need to share this folder. That's the case for the instances of a scaled-out Azure App Service and for load-balanced Umbraco Cloud environments. Use `Database` when the servers share the database, but not this folder.
+
+The setting only moves the operation files:
+
+* The media folder must still be shared between the servers or stored in blob storage.
+* Imports and exports use the temporary files of Umbraco CMS. Set the CMS [`Umbraco:CMS:Hosting:TemporaryFileUploadLocation`](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/hostingsettings) setting to a folder that all servers can reach.
+
+Changing this setting requires a restart.
 
 ### PreferLocalDbConnectionString
 

@@ -16,7 +16,124 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 Below are the release notes for Umbraco Engage 18, detailing all changes in this version.
 
-#### [18.3.0](https://www.nuget.org/packages/Umbraco.Engage/18.3.0) (October 29th 2026)
+#### [18.3.1](https://www.nuget.org/packages/Umbraco.Engage/18.3.1) (December 10th 2026)
+
+**Analytics and reporting**
+
+* Fixed the analytics script failing to start on pages where a form's first input is not a direct child of the form, such as custom Umbraco Forms markup. The script threw a `NotFoundError` and the rest of the analytics setup did not run ([Issue #122](https://github.com/umbraco/Umbraco.Engage.Issues/issues/122)).
+* The device lookup that runs for every tracked pageview now uses an indexed hash of the user agent instead of scanning the device table ([Issue #116](https://github.com/umbraco/Umbraco.Engage.Issues/issues/116)). A migration adds a persisted `useragentHash` column and index to `umbracoEngageAnalyticsDevice` and rebuilds the table once. On a large device table, this step can take some time on the first start after upgrading.
+* Sped up reports that include subpages on large datasets. The per-page session data is now indexed by date, and sessions, visitors and entries are counted on a new `urlKey` column on the page dimension. The column is added and filled once at startup after upgrading.
+* A reporting analytics query that the data cannot answer now returns a validation error (HTTP 400) that names the metric, dimension or filter, instead of a server error (HTTP 500).
+* The **Segment insights** view in **Personalization** > **Insights** now reads from reporting data. Deleted segments are no longer listed, and the table shows the no-reporting-data message when reporting data has never been generated.
+* Fixed IP filters, persona groups and customer journey groups failing after a single failed load, for example on a database timeout. IP filters failed until the site restarted, and the groups failed until the next save. The next request now tries again.
+
+**A/B testing and personalization**
+
+* Fixed a single page A/B test failing to save with "Exactly one page should be configured".
+* An unnamed A/B test variant now blocks the save and shows a standard validation message. **Edit**, **CSS/JS** and **Preview** are disabled until the variant has a name.
+* Completing an A/B test now refreshes the advice, the test list and the document, so a promoted winner is visible without a reload.
+* Fixed session-based personalization score expiry. A score earned in session 1 never expired, and a score earned in a later session could expire at once. Groups set to never expire no longer drop their scores. Scores from goals and API calls are now stored with the visitor's current session instead of session 1. A migration corrects the session number on existing scores and locks.
+* Fixed pages with personalized content returning an error until the site restarted after a single failed load of the applied personalizations, for example on a database timeout. The next request now tries again.
+* Fixed the percentages in the A/B test scoring table showing 100 times too low, for example 0.51% instead of 51.34%.
+* Completed A/B tests no longer leave the segment content of their variants on their pages, which slowed the document workspace on long-running sites. A migration removes this content for completed tests, then rebuilds the database cache for the document types of the cleaned pages. On a document type with many documents, this step can take some time on the first start after upgrading. The cleanup also runs after each site start, and the editor now sees a warning when the content cannot be removed on completing a test.
+* A persona, a customer journey step, a persona group or a customer journey can no longer be deleted while a segment uses it. A dialog lists each segment and the item it uses. Previously the segment kept a rule that pointed at the deleted item and never matched again.
+* The `Forced-Segment` header now only selects Engage personalization and A/B test segments. Any other value, including a segment that Engage does not own or a personalization segment on a license without Personalization, returns the default content and is recorded as the default segment on the pageview. See [Forced Segment](developers/headless/forced-segment.md).
+
+**Cockpit**
+
+* The Cockpit now shows only the panels that the user's permissions and the license allow. Data for features the license does not include is no longer sent to the browser.
+* Fixed the Cockpit being added to the page twice when the Cockpit partial is also in the layout ([Issue #120](https://github.com/umbraco/Umbraco.Engage.Issues/issues/120)).
+* Fixed **Open Cockpit** linking to the wrong host for a path-only domain such as `/fr`.
+* Persona, customer journey step and variant names in the Cockpit are now always rendered as plain text.
+
+**Backoffice**
+
+* Fixed the **Analytics**, **A/B Tests** and **Personalization** tabs on a document not opening after split view was closed, until the page was reloaded. The tabs are now also visible while split view is open ([Issue #125](https://github.com/umbraco/Umbraco.Engage.Issues/issues/125)).
+
+**Performance and memory**
+
+* Fixed a memory leak where per-visitor A/B testing and tracking state was never removed, and A/B test assignments that could not be stored were retried forever ([Issue #117](https://github.com/umbraco/Umbraco.Engage.Issues/issues/117)). Idle visitors are now forgotten after the session length, and an assignment that cannot be stored is dropped with a warning in the log.
+* Fixed pageview pings that do not belong to a stored pageview staying in memory until the site restarted. They now expire after five minutes.
+* Engage now inserts its scripts directly into the response bytes instead of copying the whole page several times for each page view. This reduces large object heap allocations and garbage collection on large pages ([Issue #121](https://github.com/umbraco/Umbraco.Engage.Issues/issues/121)).
+* Fixed the cleanup of orphaned page variants scanning the whole pageview table. A migration adds an index on `umbracoPageVariantId` to `umbracoEngageAnalyticsPageview`. On a large pageview table, this step can take some time on the first start after upgrading.
+
+**Database**
+
+* A fresh install and an upgraded database now end on the same schema. A migration gives system-named defaults, primary keys and foreign keys their standard names (`DF_<table>_<column>`, `PK_<table>`, `FK_<table>_<referenced table>`), replaces `('False')` defaults on bit columns with `(0)`, and drops `IX_<table>_key` indexes that a unique index on `key` already covers. No data is changed. A constraint that cannot be renamed is left alone with a warning in the log.
+* The `CompleteAlignSchema.sql` script now also adds the `useragentHash` column and index to `umbracoEngageAnalyticsDevice`, and the `umbracoPageVariantId` index to `umbracoEngageAnalyticsPageview`, when the database does not have them yet.
+
+**Developers**
+
+* Request filters can now return their content from `IRequestFilter.GetInsertions`. The string-based `Filter` method still works, is marked as obsolete, and will be removed in Umbraco Engage 19.
+* Added `ILicensedFeatureService.IsFeatureLicensed(LicenseFeature)`, so packages outside Engage can check whether a license feature is available.
+* The A/B test archive, end and unschedule endpoints of the Management API now return a validation error (HTTP 400) when a required query parameter is missing. Previously the request ran with a default value, so archiving without `archived` un-archived the test.
+* `IAbTestRepository.DeleteVariantPropertyData` and `IDbAbTestRepository.DeleteVariantPropertyData` now throw when the delete fails, instead of logging the error.
+* The `realtime` option on analytics queries (`AnalyticsQueryBase.Realtime`) is marked as obsolete and deprecated in the Management API. Realtime analytics queries will be removed in Umbraco Engage 19. Behavior is unchanged in this release.
+* New constructors that take the analytics configuration were added to the scoring, A/B test assignment and visitor ping services. The previous constructors still work and are marked as obsolete.
+
+#### [18.3.0](https://www.nuget.org/packages/Umbraco.Engage/18.3.0) (November 17th 2026)
+
+* Resolves security advisory [GHSA-gq5w-hprc-q59x](https://github.com/umbraco/Umbraco.Engage.Issues/security/advisories/GHSA-gq5w-hprc-q59x)
+* Previously the Umbraco.Engage.Core package included its own copies of the Common, Data, Infrastructure and Web DLLs. These are now resolved as dependencies. Building after upgrading package references will ensure the stale Umbraco.Engage.Core DLL is removed.
+
+**Analytics and reporting**
+
+* Nightly reporting data generation is now spread across a time window. `DataGenerationTime` now defaults to empty. When it is empty, the processing server picks a random time between 01:00 and 05:00 in the reporting time zone. The server keeps that time across restarts.
+* An explicit `DataGenerationTime` is now scheduled in the reporting time zone instead of the server time zone. The Reporting settings panel shows the resolved time, marked "(automatic)" when it was chosen automatically.
+* After a restart, a missed automatic run for the current night runs once if it is still before 06:00 in the reporting time zone.
+* Average columns in Analytics tables no longer show a total.
+* Video playtime averages are now weighted by the number of plays.
+* Fixed the Pageviews table being slow, or failing with a server error, on large datasets when "Include subpages" was selected.
+
+**A/B testing and personalization**
+
+* Previewing a personalization or an A/B test variant now shows the variant without a visitor cookie. Previously, the editor saw the default content unless the browser already had the Engage visitor cookie. Preview no longer creates a visitor cookie or profile.
+* Fixed starting or scheduling a new A/B test saving a variant without a name. **Start** and **Schedule** are now offered only after the first save, and are refused while a variant has no name.
+* Unscheduling a test now has its own endpoint (`POST ab-test/unschedule`), which returns a scheduled test to Draft and skips configuration validation. An unnamed variant or an inactive goal no longer blocks it.
+* A variant can no longer be added to a test that has left Draft, and the name of a variant on such a test cannot be cleared.
+* Starting or scheduling a single page test on a page whose document type does not vary by segment is now refused with a message about segmentation, in place of the variant name error.
+* `AbTestValidator` has a new public constructor. The previous constructor still works and is marked as obsolete.
+
+**Permissions**
+
+* Access to the Engage backoffice API is now granted through Umbraco user group permission verbs, such as `Engage.Analytics.Read` and `Engage.AbTesting.Write`. A migration moves existing per-group settings to the new verbs.
+* The Engage Cockpit now follows the user's access to the Engage section and the Read verbs of their user groups.
+
+#### [18.3.0-rc2](https://www.nuget.org/packages/Umbraco.Engage/18.3.0) (November 5th 2026)
+
+**Analytics and reporting**
+
+* Removed the bot analytics table and chart prefabs. They requested a metric whose reporting table is never created or populated, so they could only fail. `FctPageviewBot` and `PageviewsBotMetricSqlDescriptor2` are marked as obsolete, and will be removed in Umbraco Engage 19.
+
+**A/B testing and personalization**
+
+* Fixed a stopped or completed A/B test not being savable when the test had a save validation error, such as an unnamed variant or an inactive goal. Ending a test now has its own endpoint (`POST ab-test/end`), which applies only the end state and the winner and skips configuration validation ([Issue #109](https://github.com/umbraco/Umbraco.Engage.Issues/issues/109)).
+* Saving an A/B test now rejects an empty variant name, and the variant picker shows which variant needs a name. The first save of a new test is exempt.
+* A test that is reverted to Stopped after a failed winner promotion now also loses its winner.
+* `AbTestSaveHandler` now takes `AbTestCompletion` in its public constructor in place of the variant repository.
+* Fixed headless pageviews being stored with segments the visitor only qualified for on later pageviews. Segments are now evaluated in the request, before the pageview is queued, as they are for a rendered pageview.
+* The Visited pages segment rule now looks up the visited page keys once, instead of once for every configured page.
+
+**Goals**
+
+* Custom goal triggers (`TriggerGoal` and `TriggerGoalAsync`, by ID or key) now reject inactive, invalid or unknown goals with a warning. `TriggerGoalAsync(long)` returns `false` in that case.
+* Implicit goal scoring now only loads rows for active, valid goals, and its cache is reset when goals are saved on every server. Persona and customer journey descriptions no longer report rules on inactive goals.
+* `IGoalImplicitScoringRepository` has a new `ResetCache()` method with a default no-op body, so existing implementations are not broken.
+
+**Tracking and consent**
+
+* Fixed the original referrer being lost when a page is reloaded after a visitor grants consent. Call `umbracoEngage.analytics.consentGranted()` in place of your own reload. It stores the referrer in a short-lived `ue-consent-referrer` cookie, reloads the page, and the cookie is removed when it is read. The cookie value is only accepted when it is an absolute `http` or `https` URL of at most 2048 characters ([Issue #108](https://github.com/umbraco/Umbraco.Engage.Issues/issues/108)).
+
+**Backoffice and platform**
+
+* Fixed the browser tab title showing the raw localization key instead of "Engage" after a reload.
+
+**Performance**
+
+* The A/B test variant lookup for a visitor's first page request now uses a read-only database context without a transaction, and runs asynchronously. Request threads are no longer blocked on a transaction, and aborted requests are ignored while variants are assigned.
+* Five request-time reads (sessions, visitors, bot versions, Cockpit authentication and referral groups) now use a read-only database context and make one round trip instead of three.
+
+#### [18.3.0-rc1](https://www.nuget.org/packages/Umbraco.Engage/18.3.0) (October 29th 2026)
 
 **Analytics and reporting**
 

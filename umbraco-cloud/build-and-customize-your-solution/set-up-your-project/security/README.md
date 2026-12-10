@@ -41,32 +41,15 @@ Umbraco Cloud Websites support the following TLS ciphers in this order:
 
 The different Ciphers can be enabled or disabled on the security project settings page for your Cloud projects.
 
-<figure><img src="../../../.gitbook/assets/image (36).png" alt=""><figcaption><p>Enable or disable TLS Ciphers</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (33).png" alt=""><figcaption><p>Enable or disable TLS Ciphers</p></figcaption></figure>
 
 ### HTTP Strict Transport Security (HSTS)
 
-It's possible to enforce HSTS: [HTTP Strict Transport Security](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) by adding the headers to your website. This grants Umbraco Cloud Websites an A+ security rating on sslabs (March 2020).
+It's possible to enforce [HTTP Strict Transport Security (HSTS)](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) by adding the headers to your website. This ensures that your site follows current security recommendations.
 
-You can add the header by modifying system.webServer/rewrite/outboundRules section in your web.config:
+You can add the header in your project's `Program.cs` file.
 
-```xml
- <outboundRules>
-  <rule name="Add Strict-Transport-Security when HTTPS" enabled="true">
-  <match serverVariable="RESPONSE_Strict_Transport_Security" pattern=".*" />
-  <conditions>
-   <add input="{HTTPS}" pattern="on" ignoreCase="true" />
-   <add input="{HTTP_HOST}" pattern="localhost" negate="true" />
-  </conditions>
-  <action type="Rewrite" value="max-age=63072000; includeSubDomains; preload" />
-  </rule>
- </outboundRules>
-```
-
-This adds the "Strict-Transport-Security" header telling browsers how long the browser should not make any HTTP requests to this domain. In this example, `63072000 seconds` or `730 days` is two years.
-
-Alternatively this can be done in `Program.cs`:
-
-To use it only in production:
+To use it outside the Development environment:
 
 ```csharp
 if (!app.Environment.IsDevelopment())
@@ -128,7 +111,13 @@ Basic authentication will not be available for projects running Umbraco 9. It is
 
 ### Web Application Firewall (WAF)
 
+The Web Application Firewall lets you decide which requests reach each of your sites. You can allow, challenge, or block requests for each domain and for the built-in Umbraco addresses.
+
 WAF is enabled by default on the custom hostname(s) you add to your Umbraco Cloud project. Environments created before November 2024 may have WAF turned off. [Learn more about how this feature works and helps to secure your websites](web-application-firewall.md).
+
+## Deploy API key
+
+Umbraco Deploy uses a Deploy API key when content and schema are transferred between environments. A project admin can reroll the key if you suspect the key has been shared or leaked. Find the page under **Security** -> **Deploy** on your project in the Cloud Portal. A reroll applies one new key to every environment in the project, and to every child project of a baseline project.
 
 ## Cookies and security
 

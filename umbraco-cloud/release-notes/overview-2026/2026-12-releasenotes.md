@@ -1,0 +1,56 @@
+# December 2026
+
+## Key Takeaways
+
+* **Web Application Firewall** - Decide which requests reach each of your sites. Allow, challenge, or block requests for each domain from the Cloud Portal.
+* **Hostname monitor alerts** - Get an email or webhook notification when one of your hostname monitors reports your site as down.
+* **More Hostname Monitoring locations on Starter and Standard** - Starter now checks up to 2 locations every 10 minutes. Standard checks up to 3 locations.
+
+## Web Application Firewall
+
+The new Web Application Firewall page lets you decide which requests reach each of your sites. Find the page under **Security** -> **Web Application Firewall** on your project in the Cloud Portal.
+
+Every request passes through four steps, in this order:
+
+* **Allow** - Lets the requests you choose skip the steps below. You can allow by IP address, path, country, or verified bot category.
+* **Managed Block** - Stops requests that look like known attacks, such as SQL injection and cross-site scripting (XSS).
+* **Challenge** - Answers with a "prove you are human" page. A person passes the page, a bot does not.
+* **Block** - Answers with a 403 error.
+
+You choose who is challenged or blocked by continent, country, path, verified bot category, and bot score. Block can also match IP addresses and user agents.
+
+* **Settings for each domain.** A new domain starts with the default settings of its environment. A domain can also have its own settings.
+* **Umbraco addresses.** You can block requests on the default `umbraco.io` address and on the deployment address of an environment.
+* **Test a visitor.** Preview what your settings do to a request.
+* **Pause protection.** Let every request through on one domain while your settings are kept.
+
+The WAF settings under **Transport Security** and the IP filter under **Management API Security** moved to the new page. You can no longer change them on the earlier pages. On 4 January 2027, they are removed from those pages.
+
+For more details, see the [Web Application Firewall](../../build-and-customize-your-solution/set-up-your-project/security/web-application-firewall.md) documentation.
+
+## Hostname monitor alerts
+
+[Alerting and Notifications](../../optimize-and-maintain-your-site/monitor-and-troubleshoot/alerting-and-notifications/README.md) has a new alert type: **Hostname monitor failed**. Create a rule for one of your project's hostname monitors. You get an email or webhook notification when the monitor reports your site as down.
+
+A monitor is reported as down when more than half of its locations fail their checks. With more than one location, a problem at a single location doesn't send an alert. You get one notification per outage, and the notification lists which locations failed and why.
+
+The Hostname Monitoring page now shows which of your monitors have alert rules. A crossed-out bell icon marks a monitor without one, so you can see which monitors don't send alerts. When you delete a monitor that alert rules use, the Cloud Portal warns you first.
+
+Hostname monitor rules are created on a project. Find them under **Insights** -> **Alerting & Notifications** on your project in the Cloud Portal.
+
+For more details, see the [Hostname monitor](../../optimize-and-maintain-your-site/monitor-and-troubleshoot/alerting-and-notifications/README.md#hostname-monitor) section and the [Hostname Monitoring](../../optimize-and-maintain-your-site/monitor-and-troubleshoot/hostname-monitoring.md#get-notified-when-a-monitor-fails) documentation.
+
+## More Hostname Monitoring locations on Starter and Standard
+
+Hostname monitors on Starter and Standard projects can now check from more locations:
+
+| Plan | Lowest frequency | Max locations |
+| --- | --- | --- |
+| Starter | 10 minutes (was 15) | 2 (was 1) |
+| Standard | 10 minutes | 3 (was 2) |
+
+The new limits apply to existing projects. More locations make alerts more reliable.
+
+The 60, 360, 720, and 1440 minute frequencies have been removed, because alerts aren't reliable at those intervals. Monitors now check every 5, 10, 15, or 30 minutes. Frequencies of 60 minutes and longer were migrated to 30 minutes.
+
+For more details, see the [Hostname Monitoring](../../optimize-and-maintain-your-site/monitor-and-troubleshoot/hostname-monitoring.md#plan-limitations) documentation.
