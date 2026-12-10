@@ -2,6 +2,8 @@
 description: >-
   Learn how to start testing a pre-release for the latest version of Umbraco
   CMS, and find information about new and updated documentation.
+hidden: true
+noIndex: true
 ---
 
 # Pre-Release Guide
@@ -68,11 +70,11 @@ Here is a list of all the new, updated, and removed articles in this version.
 
 ### New articles
 
-* [Search](../../develop-with-umbraco/search/README.md): Introduces Umbraco Search, which replaces the built-in Examine integration.
+* [Search](../../develop-with-umbraco/search/): Introduces Umbraco Search, which replaces the built-in Examine integration.
   * [Getting Started](../../develop-with-umbraco/search/getting-started.md): Query, filter, sort, and paginate search results with the `ISearcher` interface.
   * [The Examine Search Provider](../../develop-with-umbraco/search/examine-search-provider.md): Configure Examine, the default search provider.
   * [The Backoffice](../../develop-with-umbraco/search/backoffice.md): Work with search indexes in the **Search** section of the backoffice.
-  * [Extending Search](../../develop-with-umbraco/search/extending-search/README.md): Overview of the extension points for search.
+  * [Extending Search](../../develop-with-umbraco/search/extending-search/): Overview of the extension points for search.
   * [Extending the Examine search provider](../../develop-with-umbraco/search/extending-search/examine-search-provider.md): Extension points specific to the Examine search provider.
   * [Reindexing Content](../../develop-with-umbraco/search/extending-search/reindexing-content-programmatically.md): Trigger reindexing from code, and when to do it.
   * [Using Other Sources](../../develop-with-umbraco/search/extending-search/data-from-other-sources.md): Index and search data that does not come from Umbraco.
@@ -83,14 +85,14 @@ Here is a list of all the new, updated, and removed articles in this version.
   * [Database Cache for Index Values](../../develop-with-umbraco/search/extending-search/database-cache-for-index-values.md): How index values are cached in the database, and what that means for your code.
   * [Indexed Values of Built-in Property Editors](../../develop-with-umbraco/search/built-in-property-editors.md): The index value types for each built-in property editor.
   * [System Fields in Content Indexes](../../develop-with-umbraco/search/system-fields.md): The system fields included in all content indexes.
-  * [Searching file content](../../develop-with-umbraco/search/searching-file-content/README.md): Include the content of uploaded files in search.
+  * [Searching file content](../../develop-with-umbraco/search/searching-file-content/): Include the content of uploaded files in search.
     * [Adding file formats](../../develop-with-umbraco/search/searching-file-content/adding-file-formats.md): Extend the file-to-text indexing package with more file formats.
 * [Reusable Content in Block Editors](../../model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/reusable-content-in-block-editors.md): Reuse Library Elements as blocks in the Block List, Block Grid, Single Block, and Rich Text editors.
 * [URL Picker](../../model-your-content/property-editors/built-in-umbraco-property-editors/url-picker.md): Covers the Single URL Picker and the URL Picker (Multiple) in one article. Replaces the Multi URL Picker article.
 
 ### Removed articles
 
-The following Examine articles have been removed, because Umbraco Search replaces the built-in Examine integration. Use the [Search](../../develop-with-umbraco/search/README.md) documentation instead. For details, see the "Examine integration replaced by Umbraco Search" entry in the [Breaking Changes Overview](../../get-started/upgrading-and-migrating/version-specific.md#breaking-changes).
+The following Examine articles have been removed, because Umbraco Search replaces the built-in Examine integration. Use the [Search](../../develop-with-umbraco/search/) documentation instead. For details, see the "Examine integration replaced by Umbraco Search" entry in the [Breaking Changes Overview](../../get-started/upgrading-and-migrating/version-specific.md#breaking-changes).
 
 * Examine Management
 * Examine Manager
@@ -117,12 +119,12 @@ The following settings have been removed in Umbraco 19. For replacements, see th
 ### Updated articles
 
 * [Breaking Changes Overview](../../get-started/upgrading-and-migrating/version-specific.md): Lists the breaking changes in Umbraco 19 and how to prepare for the upgrade.
-* [Installation](../../get-started/installation/README.md): Explains how to use unique authentication cookie names to run more than one local site.
+* [Installation](../../get-started/installation/): Explains how to use unique authentication cookie names to run more than one local site.
   * [Requirements](../../get-started/installation/requirements.md): Updated for .NET 11 and Node.js 24.13.
   * [Running Umbraco in Docker using Docker Compose](../../get-started/installation/running-umbraco-on-docker-locally.md): Updated for .NET 11.
   * [Install Using Visual Studio](../../get-started/installation/visual-studio.md): Updated for .NET 11.
   * [Hosting Umbraco in IIS](../../run-in-production/infrastructure-and-ops/server-setup/iis.md): Updated for .NET 11.
-* [Application Code](../../develop-with-umbraco/application-code/README.md): Removes the Examine references from the description and the list of topics.
+* [Application Code](../../develop-with-umbraco/application-code/): Removes the Examine references from the description and the list of topics.
   * [Searching with Examine](../../develop-with-umbraco/application-code/examine.md): Marked as obsolete, with a pointer to the new Search documentation.
   * [Common Pitfalls & Anti-Patterns](../../develop-with-umbraco/application-code/common-pitfalls.md): Refers to search indexes instead of Examine.
   * [Inversion of Control / Dependency injection](../../develop-with-umbraco/application-code/backend-and-custom-logic/using-ioc.md): Replaces the `ExamineManager` example with an `ISearcher` example.
@@ -137,11 +139,11 @@ The following settings have been removed in Umbraco 19. For replacements, see th
   * [Content Settings](../../develop-with-umbraco/configuration/contentsettings.md): Removes the `AllowEditInvariantFromNonDefault` setting, which a user group permission replaces.
   * [Imaging settings](../../develop-with-umbraco/configuration/imagingsettings.md): `Memory:Enabled` now defaults to `true`.
   * [Data Types Settings](../../develop-with-umbraco/configuration/datatypes.md): Adds the `OfferDeprecatedPropertyEditors` setting, which replaces `ShowDeprecatedPropertyEditors`.
-* [Content Delivery API](../../develop-with-umbraco/headless-and-apis/content-delivery-api/README.md): Removes the steps for rebuilding the `DeliveryApiContentIndex` after enabling the API.
+* [Content Delivery API](../../develop-with-umbraco/headless-and-apis/content-delivery-api/): Removes the steps for rebuilding the `DeliveryApiContentIndex` after enabling the API.
   * [Extension API for querying](../../develop-with-umbraco/headless-and-apis/content-delivery-api/extension-api-for-querying.md): Custom query options now index data through `IContentIndexHandler`.
-  * [Protected content in the Delivery API](../../develop-with-umbraco/headless-and-apis/content-delivery-api/protected-content-in-the-delivery-api/README.md): Removes the note about rebuilding the index after changing member authentication.
+  * [Protected content in the Delivery API](../../develop-with-umbraco/headless-and-apis/content-delivery-api/protected-content-in-the-delivery-api/): Removes the note about rebuilding the index after changing member authentication.
   * [Property expansion and limiting](../../develop-with-umbraco/headless-and-apis/content-delivery-api/property-expansion-and-limiting.md): Uses the new picker names.
-* [Fetching Data](../../extend-your-project/backoffice-extensions/foundation/fetching-data/README.md): Describes the Umbraco HTTP Client sending the backoffice authentication cookie.
+* [Fetching Data](../../extend-your-project/backoffice-extensions/foundation/fetching-data/): Describes the Umbraco HTTP Client sending the backoffice authentication cookie.
   * [Fetch API](../../extend-your-project/backoffice-extensions/foundation/fetching-data/fetch-api.md): Authenticate requests with the backoffice cookie instead of an access token.
   * [Custom Generated Client](../../extend-your-project/backoffice-extensions/foundation/fetching-data/custom-generated-client.md): Authenticate generated clients with the backoffice cookie, and how login redirects are handled.
   * [Umbraco HTTP Client](../../extend-your-project/backoffice-extensions/foundation/fetching-data/http-client.md): Describes how the client handles login redirects.
@@ -160,17 +162,17 @@ The following settings have been removed in Umbraco 19. For replacements, see th
   * [ContentService Notifications](../../extend-your-project/server-side-extensions/notifications/contentservice-notifications.md): Refers to search indexes instead of Examine.
   * [MediaService Notifications Example](../../extend-your-project/server-side-extensions/notifications/mediaservice-notifications.md): Refers to search indexes instead of Examine.
   * [MemberService Notifications](../../extend-your-project/server-side-extensions/notifications/memberservice-notifications.md): Refers to search indexes instead of Examine.
-* [Defining Content](../../model-your-content/content-types-and-structure/data/defining-content/README.md): Adds `OwningContentId` to the reserved property aliases.
+* [Defining Content](../../model-your-content/content-types-and-structure/data/defining-content/): Adds `OwningContentId` to the reserved property aliases.
   * [Elements](../../model-your-content/content-types-and-structure/data/defining-content/elements.md): Covers referencing Elements as blocks in block editors.
     * [Block List](../../model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor.md): Covers reusing Library Elements as blocks.
     * [Block Grid](../../model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor.md): Covers reusing Library Elements as blocks.
     * [Blocks](../../model-your-content/property-editors/built-in-umbraco-property-editors/rich-text-editor/blocks.md): Covers inserting an Element from the Library tab in the Rich Text Editor.
     * [Umbraco Document PATCH Endpoint Guide](../../develop-with-umbraco/headless-and-apis/management-api/patching/document-endpoint-guide.md): Adds the layout item `key` and the `isExternalContent` property used for Library Elements.
     * [Umbraco Document PATCH Endpoint Specification](../../develop-with-umbraco/headless-and-apis/management-api/patching/document-endpoint-spec.md): Adds the layout item `key` and the `isExternalContent` property used for Library Elements.
-* [Backoffice](../../model-your-content/content-types-and-structure/backoffice/README.md): Updates the Document Blueprints description and screenshot.
+* [Backoffice](../../model-your-content/content-types-and-structure/backoffice/): Updates the Document Blueprints description and screenshot.
   * [Document Blueprints](../../model-your-content/content-types-and-structure/backoffice/document-blueprints.md): Document Blueprints are now managed in the Library section, with per-user access.
     * [Sections](../../get-started/backoffice-essentials/sections.md): Lists Document Blueprints under the **Library** section.
-    * [Users](../../manage-and-publish-content/users-and-members/users/README.md): Adds the **Allow editing shared content** permission, and start nodes and access for Elements and Document Blueprints.
+    * [Users](../../manage-and-publish-content/users-and-members/users/): Adds the **Allow editing shared content** permission, and start nodes and access for Elements and Document Blueprints.
     * [Filtering Allowed Content Types](../../extend-your-project/server-side-extensions/content-type-filters.md): Adds `FilterAllowedForBlueprintsAsync` for filtering the Document Types allowed for Document Blueprints.
   * [Settings Dashboards](../../model-your-content/content-types-and-structure/backoffice/settings-dashboards.md): Removes the Examine Management dashboard, which is replaced by the Search entry under Settings.
 * Pickers
