@@ -71,3 +71,4 @@ In version 19, the migrations that rebuild the records index no longer do anythi
 | 7c6dccd5-7764-4f99-8da3-cc9e92ad7c4f | 18.2.0                | Adds Trashed columns to the forms and folders tables for the recycle bin.          |
 | 5daf0e20-45f3-4963-a024-d4f5ab4570b1 | 18.2.0                | Creates the form versions table.                                                   |
 | c1d9f4a7-2b63-4e1a-8f50-9a7c3d2e6b14 | 18.2.0                | Adds a baseline audit log entry for each existing form.                       |
+| e4b8a2d6-7c15-4f39-b0a8-5d9136c2f7e1 | 19.0.0                | Flags the records index for a reset, so it repopulates on the next start.          |
