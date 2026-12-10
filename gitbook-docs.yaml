@@ -445,15 +445,15 @@ site:
           children:
             - type: space
               key: space-47
-              title: 19.latest (RC)
+              title: 19.latest
               path: 19.latest
+              default: true
               content:
                 directory: ./19/umbraco-in-ai
             - type: space
               key: space-33
               title: 18.latest
               path: 18.latest
-              default: true
               content:
                 directory: ./18/umbraco-in-ai
             - type: space
