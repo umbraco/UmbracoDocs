@@ -32,7 +32,7 @@ When you enable Cache, Umbraco Cloud provisions a managed Redis instance for you
 * **Distributed cache** — keeps cached state consistent across instances so every visitor sees the same content.
 * **SignalR backplane** — coordinates real-time backoffice messages across all running instances.
 
-Umbraco CMS uses Microsoft's HybridCache for in-memory and distributed caching. See the [HybridCacheOptions reference](https://docs.umbraco.com/umbraco-cms/reference/configuration/cache-settings#hybridcacheoptions) for more details and for how to tune the cache.
+Umbraco CMS uses Microsoft's HybridCache for in-memory and distributed caching. See the [HybridCacheOptions reference](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/cache-settings#hybridcacheoptions) for more details and for how to tune the cache.
 
 ## What Umbraco Cloud configures automatically
 
@@ -119,4 +119,4 @@ Both the registered `IConnectionMultiplexer` and the connection string are only 
 ## Related articles
 
 * [Load Balancing](load-balancing.md) — uses the managed Redis cache as a backplane and distributed cache across instances.
-* [HybridCacheOptions](https://docs.umbraco.com/umbraco-cms/reference/configuration/cache-settings#hybridcacheoptions) — CMS reference for the Hybrid Cache implementation.
+* [HybridCacheOptions](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/cache-settings#hybridcacheoptions) — CMS reference for the Hybrid Cache implementation.

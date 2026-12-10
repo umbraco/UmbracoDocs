@@ -34,7 +34,7 @@ Are you moving your Cloud project to a dedicated resource in the middle of the m
 
 When on dedicated resources, you can scale the dedicated server up or down between the dedicated options available on your plan. For the options available on each plan, see the [Umbraco Cloud scaling](https://umbraco.com/products/umbraco-cloud/umbraco-cloud-scaling/) page.
 
-Once it has been scaled, the environment will do a [Cold Boot](https://docs.umbraco.com/umbraco-cms/reference/notifications/hot-vs-cold-restarts?q=cold+boot#cold-start), which will restart the environment.
+Once it has been scaled, the environment will do a [Cold Boot](https://docs.umbraco.com/umbraco-cms/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts#cold-start), which will restart the environment.
 
 ## How to move from dedicated to shared
 
