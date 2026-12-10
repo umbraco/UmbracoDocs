@@ -277,15 +277,15 @@ site:
           children:
             - type: space
               key: space-39
-              title: 19.latest (RC)
+              title: 19.latest
               path: 19.latest
+              default: true
               content:
                 directory: ./19/umbraco-ui-builder
             - type: space
               key: space-28
               title: 18.latest
               path: 18.latest
-              default: true
               content:
                 directory: ./18/umbraco-ui-builder
             - type: space
@@ -471,15 +471,15 @@ site:
           children:
             - type: space
               key: space-40
-              title: 19.latest (RC)
+              title: 19.latest
               path: 19.latest
+              default: true
               content:
                 directory: ./19/ai-in-umbraco
             - type: space
               key: space-34
               title: 18.latest
               path: 18.latest
-              default: true
               content:
                 directory: ./18/ai-in-umbraco
             - type: space
