@@ -71,7 +71,7 @@ const { data, error } = await tryExecute(this, request, {
 
 ### Cancelling Requests
 
-Cancel a request when you no longer need its result, for example when the user navigates away or the request takes too long.
+Cancel a request when you no longer need its result, for example when the user navigates away or the request takes too long. Removing an element does not cancel its requests for you, as described in [Cancelling When the Element Is Removed](#cancelling-when-the-element-is-removed).
 
 Create an [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) and pass its signal to both the request and the `abortSignal` option of `tryExecute`. The signal on the request stops the network request. The `abortSignal` option makes `tryExecute` return straight away with an `UmbCancelError`:
 
