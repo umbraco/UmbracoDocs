@@ -18,8 +18,7 @@ Forms distributes the default theme files as part of a Razor Class Library, so y
 
 You can obtain the latest version of the Forms default theme from the following links:
 
-* [18.0.0](./files/umbraco-forms-default-theme-18.0.0.zip)
-
+* [19.0.0](./files/umbraco-forms-default-theme-19.0.0.zip)
 
 You should use the theme available for the highest version that's less or equal to the version of Forms you have installed.
 
