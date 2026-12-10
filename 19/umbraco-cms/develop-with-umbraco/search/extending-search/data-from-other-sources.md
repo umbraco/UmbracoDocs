@@ -2,7 +2,7 @@
 description: Learn how to Index and search data that does not originate from Umbraco.
 ---
 
-# Using other sources
+# Using Other Sources
 
 The search functionality in Umbraco CMS is built for handling Umbraco content (documents, media, and members). However, it is entirely possible to use it for other kinds of data as well.
 
@@ -68,13 +68,13 @@ internal sealed class BookIndexService(IIndexer indexer, IBookService bookServic
 {
     private string IndexAlias => "My_Books";
 
-    public async Task RebuildIndexAsync()
+    public async Task RebuildIndexAsync(CancellationToken cancellationToken = default)
     {
         // Fetch all books from the person service.
         var books = await bookService.GetAllAsync();
 
         // Reset (re-create) the index before rebuilding the index.
-        await indexer.ResetAsync(IndexAlias);
+        await indexer.ResetAsync(IndexAlias, cancellationToken);
 
         // Index all the books.
         foreach (var book in books)
@@ -83,7 +83,7 @@ internal sealed class BookIndexService(IIndexer indexer, IBookService bookServic
         }
     }
 
-    public async Task AddOrUpdateAsync(Book book)
+    public async Task AddOrUpdateAsync(Book book, CancellationToken cancellationToken = default)
     {
         // Extract the index fields for the book.
         IndexField[] fields =
@@ -100,11 +100,12 @@ internal sealed class BookIndexService(IIndexer indexer, IBookService bookServic
             objectType: UmbracoObjectTypes.Unknown,
             variations: [new Variation(null, null)],
             fields: fields,
-            protection: null);
+            protection: null,
+            cancellationToken: cancellationToken);
     }
 
-    public async Task DeleteAsync(Guid bookId)
-        => await indexer.DeleteAsync(IndexAlias, [bookId]);
+    public async Task DeleteAsync(Guid bookId, CancellationToken cancellationToken = default)
+        => await indexer.DeleteAsync(IndexAlias, [bookId], cancellationToken);
 }
 ```
 {% endcode %}
@@ -127,7 +128,7 @@ public class MyComposer : IComposer
 }
 ```
 
-Also, keep in mind that additional field-level configuration may be needed to suit your search requirements. See the [Examine search provider](../getting-started/examine-search-provider.md) documentation for details.
+Also, keep in mind that additional field-level configuration may be needed to suit your search requirements. See the [Examine search provider](../examine-search-provider.md) documentation for details.
 {% endhint %}
 
 ### The `ISearcher`

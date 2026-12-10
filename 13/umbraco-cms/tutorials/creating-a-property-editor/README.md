@@ -17,7 +17,7 @@ The steps we will go through in part 1 are:
 
 This tutorial covers how to use AngularJS with Umbraco, so it does not cover AngularJS itself. To read about AngularJS, you can take a look at some of the resources here:
 
-* [Egghead.io](https://egghead.io/courses/angularjs-fundamentals)
+* Egghead.io
 * [Angularjs.org/tutorial](https://docs.angularjs.org/tutorial)
 
 ## The End Result

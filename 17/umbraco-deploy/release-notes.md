@@ -18,6 +18,63 @@ If you are upgrading to a new major version, you can find the details about the 
 
 This section contains the release notes for Umbraco Deploy 17, including all changes for this version.
 
+### [17.5.0](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.5.0) (December 10th 2026)
+
+* All items from 17.5.0-rc1, 17.5.0-rc2, and 17.5.0-rc3.
+
+### [17.5.0-rc3](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.5.0) (December 9th 2026)
+
+* Fix transfers and restores that run at the same time failing with a duplicate key error on `PK_deploySignature`. Deploy now locks its signature table while writing to it. Upgrading adds this lock to the database.
+* Show the login dialog when the backoffice session ends during Deploy requests, instead of repeated `Unknown error` notifications. After signing in again, Deploy retries the request and reconnects the progress updates of running operations.
+* Include the start node and the dynamic root of a Multi Node Tree Picker as dependencies of its Data Type. The Data Type is no longer deployed without the content, media, or Document Types it refers to.
+* Fix restoring a Document Blueprint that was moved to another folder. Previously, the restore failed with `Parent does not exist or is trashed`.
+* Detect moving a Member Type into or out of a folder as a change, and update its `.uda` file.
+* Add `TryGetOwnerUserId` to the Deploy context, and export the aliases of the Deploy entity actions as constants from the backoffice package, as in Deploy 19.
+* Require Microsoft.AspNetCore.SignalR.Common and Microsoft.Extensions.Logging.Abstractions 10.0.16 or later, the .NET 10 security release.
+
+### [17.5.0-rc2](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.5.0) (December 8th 2026)
+
+* Add version 2 of the API that environments use to transfer and restore, for load-balanced environments without sticky sessions (session affinity). Version 2 keeps no session on a single server, so the requests of an operation can reach different servers.
+  * Set the [`EnvironmentApiVersion`](getting-started/deploy-settings.md#environment-api-version) setting to `V2` on a load-balanced environment to use it. The default is `V1`.
+  * An environment set to `V2` only accepts transfers and restores from environments that run Deploy 17.5 or later. These environments switch to version 2 by themselves, without a change to their settings.
+  * Umbraco Cloud environments with load balancing enabled use `V2` by default.
+  * Version 2 stores the files of a running operation in the `umbraco/Data/TEMP/DeployOperations` folder. Set the [`OperationFileStore`](getting-started/deploy-settings.md#operation-file-store) setting to `Database` when the servers share the database, but not this folder. The media folder must still be shared between the servers or stored in blob storage.
+  * Version 2 ignores the [`SourceDeployBatchSize` and `PackageBatchSize`](getting-started/deploy-settings.md#batch-settings) settings. Both settings are obsolete and will be removed in Deploy 19.
+* Record every transfer, restore, partial restore, export, and import in a history, with the items and dependencies it included. Open it with the **History** button on the Deploy dashboard.
+* Keep export archives as temporary files of Umbraco CMS, so the download also works when it reaches another server. The CMS removes them after the `TemporaryFileLifeTime`, which is a day by default.
+* Fix **Queue for transfer** failing with `Unknown error` for users without access to all languages [#358](https://github.com/umbraco/Umbraco.Deploy.Issues/issues/358). Users with access to some languages can now queue invariant documents, media, and schema items. For documents that vary by culture, the dialog only lists the languages of the document and disables the ones the user can't access.
+* Explain why a Deploy operation is denied, such as missing permissions or missing language access, instead of showing `Unknown error`.
+* Use the Umbraco CMS terms in the transfer queue and in the queue, restore, and export dialogs. Examples are **Include descendants**, **Publish at**, and **Language**. These labels now follow the backoffice language.
+* Show the number of queued items above the transfer queue. Previously, it showed the number of entity types.
+* Import languages with a culture that Umbraco CMS accepts but the server doesn't list, such as `en-FR` [#360](https://github.com/umbraco/Umbraco.Deploy.Issues/issues/360). The `IProvideInstalledLanguages` interface is obsolete and no longer used.
+* Stop updating the Deploy signature of a member on every login [#361](https://github.com/umbraco/Umbraco.Deploy.Issues/issues/361). This lowers the database load on sites with many member logins.
+* Fix Document Types without a history cleanup policy showing as changed in the schema comparison when their `.uda` file has no `HistoryCleanup` property. The checksum of every Document Type without a cleanup policy changes once. Environments on different versions show these Document Types as changed until all of them are upgraded.
+* Deploy the schema when a `deploy` trigger file arrives while another operation runs. Previously, the trigger file was skipped and stayed in place. Deploy now retries until the [`DiskOperationsTimeout`](getting-started/deploy-settings.md#timeout-settings) passes.
+* Run schema deployments on Umbraco Cloud while the license is still being validated. Previously, the first schema deployment of a new environment could fail with `license check failed with status: Pending`. Deploy now requires Umbraco.Licenses 17.0.7 or later.
+* Release media files after calculating their checksum. Previously, a file could stay locked for minutes after a restore or export, and a following import or transfer failed with `being used by another process`.
+* Return a validation error instead of a server error when importing schema in `ReadOnly` [disk mode](getting-started/deploy-settings.md#disk-mode).
+* Convert a media path in the settings of legacy grid content when migrating it. Previously, the value was lost.
+* Read the transfer queue once per request when marking the queued items in trees and collections.
+* Log expected failures, such as a busy environment, as warnings instead of errors.
+
+### [17.5.0-rc1](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.5.0) (November 12th 2026)
+
+* Add three health checks in a new **Deploy** group on the **Health Check** dashboard in the **Settings** section. Each check offers actions to fix what it reports:
+  * **UDA file versions** reports `.uda` files written by another version of Deploy, and files that can't be read. Files from a newer version are errors, files from an older major version are warnings. Use **Migrate** to update outdated files to the installed version. In `ReadOnly` [disk mode](getting-started/deploy-settings.md#disk-mode), Migrate isn't offered: migrate on a development environment and update the files in your build.
+  * **Schema comparison** reports schema items without a `.uda` file, `.uda` files without a schema item, and items that differ from their file. Use **Export schema** or **Deploy schema** to bring them in line.
+  * **Failed disk operation** reports when the last disk operation failed, such as a schema deployment. Use **Dismiss** to clear the failure. The details stay in the logs.
+* Add a **Version** column to the schema comparison, showing whether each `.uda` file was written by the installed version of Deploy.
+* Show a **View progress** button on the Deploy dashboard while an operation runs.
+* Only offer **Include all items below** when exporting or queueing an item that has children.
+* Offer **Include all items below** when exporting a dictionary item with children, with `TransferDictionaryAsContent` enabled.
+* Fix the partial restore of a dictionary item failing with `No connector registered for entity type 'dictionary'`.
+* Only offer to include the items below in the **Partial Restore** dialog for entity types that support it. Members no longer show this option.
+* Show the tree name, such as **Members** or **Dictionary**, in the header of the remote item picker instead of the entity type alias.
+
+### [17.4.0](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.4.0) (November 5th 2026)
+
+* All items from 17.4.0-rc1 and 17.4.0-rc2.
+
 ### [17.4.0-rc2](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.4.0) (October 30th 2026)
 
 * Delete the `.uda` files and signatures of the descendants when deleting a dictionary item [#356](https://github.com/umbraco/Umbraco.Deploy.Issues/issues/356). Previously, the next schema deployment failed with `ParentNotFound`. If you already committed the `.uda` files of these descendants, remove them manually.

@@ -18,6 +18,52 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 This section contains the release notes for Umbraco Commerce 17 including all changes for this version.
 
+#### 17.3.2 (8th Dec 2026)
+
+* Improved how the Storefront API handles order properties during checkout
+* Stopped the Storefront API from deleting finalized orders
+* Fixed servers in a load-balanced site running Commerce's database updates at the same time, which could stop a server from starting
+
+#### 17.3.1 (2nd Dec 2026)
+
+* Fixed the customer upgrade creating duplicate customers for emails that already had one, and merged the duplicates it created [#929](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/929)
+* Fixed variant stock always reading 0 [#933](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/933)
+* Fixed a finalized order with a discount moving to an error state when a payment callback adds payment details [#928](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/928)
+* Fixed reading customers or gift cards cancelling other changes saved at the same time [#931](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/931)
+* Fixed the Storefront API order endpoints returning an error instead of "not found" for an order that doesn't exist [#930](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/930)
+* Fixed the Zero Value payment provider finalizing orders that still had an amount to pay
+* Added a loading state to the Export dialog, which now stays open with an error when an export fails [#935](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/935)
+* Fixed the Export and Print dialogs choosing the first language instead of the site's default language [#936](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/936)
+* Fixed some backoffice screens showing no error when they can't load their data [#937](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/937)
+
+#### 17.3.0 (23rd Nov 2026)
+
+* Added customer methods to `IUmbracoCommerceApi` and a new Umbraco.Commerce.Testing package with builders that make Commerce models easier to use in unit tests [#914](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/914)
+* Fixed orders in a non-base currency being finalized without a base currency exchange rate [#922](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/922)
+* Fixed installing on SQLite failing with newer SQLite versions [#923](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/923)
+* Fixed the order editor showing a currency's format template as plain text when it uses .NET number formats such as `{0:#,0.00}` [#924](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/924)
+* Added a loading spinner to the order search [#926](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/926)
+
+#### 17.2.13 (17th Nov 2026)
+
+* Tightened permission checks in the backoffice so users only see the stores and data their sections and store access allow
+* Fixed database transactions holding a thread while waiting for a free connection, which could slow sites under heavy order load
+
+#### 17.2.12 (11th Nov 2026)
+
+* Fixed finalizing an order overwriting a customer's saved name and external ID [#912](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/912)
+* Fixed customers staying linked to a member after the member's email changed [#913](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/913)
+* Customers now get the order's telephone number when an order is finalized, if they don't have one yet [#910](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/910)
+* Fixed the customer import failing during upgrade when an order has a long address, city, postcode or telephone value [#915](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/915)
+* Fixed saving a store dropping its abandoned cart landing page URL in its Deploy file [#918](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/918)
+* Fixed unobserved task errors from session order checks [#917](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/917)
+* Fixed the variants list loading slowly for products with thousands of variants, and fixed variant SKU search [#916](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/916)
+* Fixed order email and print templates failing when billing or shipping details are missing
+* Fixed bundled products not being restocked for each refunded or cancelled bundle
+* Fixed a refund being sent with the placeholder reason, and Refund All now asks for a reason when partial refunds are off
+* Fixed the Send Test Email button staying disabled until the To field loses focus
+* Fixed analytics figures for percentage changes against empty periods and top buyers' order across pages. We also fixed period-over-period comparisons for popular discounts.
+
 #### 17.2.11 (2nd Nov 2026) 
 
 * Fixed the abandoned cart email failing when the customer's email address is not valid [#911](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/911)

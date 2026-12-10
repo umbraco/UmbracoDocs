@@ -53,12 +53,12 @@ It could look something like this:
 ```csharp
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
-using Umbraco.Engage.Common.Composing;
+using Umbraco.Engage.Infrastructure;
 using Umbraco.Engage.Infrastructure.Permissions.ModulePermissions;
 
 namespace YourNamespace
 {
-    [ComposeAfter(typeof(UmbracoEngageApplicationComposer))]
+    [ComposeAfter(typeof(UmbracoEngageInfrastructureComposer))]
     public class YourComposer : IComposer
     {
         public void Compose(IUmbracoBuilder builder)
@@ -74,13 +74,13 @@ namespace YourNamespace
 
 When `AnalyticsIsAllowed` returns false, Engage treats the visitor as the built-in Anonymous visitor. Engage still records the pageview. Only the visitor attribution changes.
 
-By default, a pageview from a logged-in member still carries that member's key when analytics is denied. The row is written either way. Denying analytics changes the visitor, not the member key.
+By default, Engage attaches a logged-in member's key to a pageview only when analytics is allowed for the request. When analytics is denied, the pageview is recorded for the Anonymous visitor with no member key.
 
-Engage provides an opt-in setting to change this behaviour. When you enable it, Engage attaches the member key only to requests where analytics is allowed.
+In Engage 18 and earlier, a pageview from a logged-in member carried that member's key even when analytics was denied. A setting restores that behaviour.
 
 ### RequireAnalyticsPermissionForMemberTracking
 
-The `RequireAnalyticsPermissionForMemberTracking` setting lives under `Engage:Analytics:DataCollection` and defaults to `false`. The setting and the rule for using it are documented on the configuration interface:
+The `RequireAnalyticsPermissionForMemberTracking` setting lives under `Engage:Analytics:DataCollection` and defaults to `true`. The setting and the rule for using it are documented on the configuration interface:
 
 {% code overflow="wrap" %}
 ```csharp
@@ -98,11 +98,11 @@ The `RequireAnalyticsPermissionForMemberTracking` setting lives under `Engage:An
 /// take that path and are evaluated against the tracking context their endpoint constructs.
 /// Replacing the built-in raw pageview extractor bypasses this setting.
 /// </remarks>
-bool RequireAnalyticsPermissionForMemberTracking => false;
+bool RequireAnalyticsPermissionForMemberTracking { get; }
 ```
 {% endcode %}
 
-To enable the setting, add it to your `appsettings.json`:
+To keep the Engage 18 behaviour, set it to `false` in your `appsettings.json`:
 
 {% code title="appsettings.json" %}
 ```json
@@ -110,7 +110,7 @@ To enable the setting, add it to your `appsettings.json`:
   "Engage": {
     "Analytics": {
       "DataCollection": {
-        "RequireAnalyticsPermissionForMemberTracking": true
+        "RequireAnalyticsPermissionForMemberTracking": false
       }
     }
   }
@@ -120,7 +120,7 @@ To enable the setting, add it to your `appsettings.json`:
 
 ### Clearing member keys from existing pageviews
 
-The setting applies going forward. It stops new pageviews from carrying a member key when analytics is denied. It does not change rows that Engage recorded before you enabled the setting.
+The setting applies going forward. It stops new pageviews from carrying a member key when analytics is denied. It does not change rows that Engage recorded before the setting was on, such as rows recorded before an upgrade to Engage 19.
 
 To remove member keys from pageviews already collected, run the following script against your database during a maintenance window.
 
@@ -153,9 +153,9 @@ If the module permission is set to true it is required to reload the current pag
 
 If no reload is performed the visitor's referrer and/or campaign information will not be tracked.
 
-Calling the `window.location.reload();` method is the preferred option, as this will preserve any referrers & query strings supplied in the current request.
+Call `umbracoEngage.analytics.consentGranted()` to reload the page. A plain `window.location.reload()` makes the browser send the site's own URL as the referrer, so the original referrer is lost. `consentGranted()` stores the original referrer in the short-lived `ue-consent-referrer` cookie, then reloads the page. Umbraco Engage uses the stored referrer and query strings for the pageview that follows.
 
-This results in Umbraco Engage processing the current page visit & visitor correctly.
+Call it once, after the consent state that `AnalyticsIsAllowed` reads has been saved, and only when consent changes from no to yes. The function exists only once the Umbraco Engage script has loaded. It does not cover headless setups.
 
 An example implementation [using Cookiebot can be found in the security and privacy section](../../../security-and-privacy/gdpr/how-to-become-gdpr-compliant-using-cookiebot.md).
 {% endhint %}
