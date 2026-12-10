@@ -67,6 +67,7 @@ These properties are shared by all agent types:
 | ---------------------- | ---------------------------------------------- |
 | `Instructions`         | System prompt defining agent behavior          |
 | `ContextIds`           | AI Contexts to inject                          |
+| `KnowledgeSetIds`      | IDs of the [knowledge sets](../../extending/knowledge-sets.md) the agent can look up |
 | `AllowedToolIds`       | Explicit tool permissions                      |
 | `AllowedToolScopeIds`  | Scope-based tool permissions                   |
 | `OutputSchema`         | Optional JSON Schema constraining output       |

@@ -23,6 +23,14 @@ When content is published:
 4. **Embedding** - Each chunk is sent to the embedding provider to generate a vector.
 5. **Storage** - Vectors are stored in the database with the document ID, culture, and chunk index.
 
+### Library Elements in Blocks
+
+Inline blocks in Block List, Block Grid, and rich text properties are indexed by default. A block that uses a Library element is different. The element's text is only indexed when the CMS setting `Umbraco:CMS:Indexing:IndexExternalBlockElements` is `true`. The setting is `false` by default.
+
+With the setting on, publishing a Library element re-indexes the pages that use it.
+
+For more information, see the [Indexing Settings](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/indexingsettings) article.
+
 ### Culture-Aware Indexing
 
 For multilingual content, the indexer generates separate embeddings per culture. Each language variant has its own set of chunks and vectors. Searches can filter by culture to return results in a specific language.
@@ -64,7 +72,7 @@ The document mode retrieves stored embeddings directly, so there is no extra emb
 
 {% hint style="info" %}
 
-`semantic_search` only finds published content. Pages are added to the index when they're published, so drafts and unpublished changes aren't found.
+`semantic_search` only finds published content. Pages are added to the index when they're published, so drafts and unpublished changes aren't found. The tool points the AI to the `search_umbraco` tool to find unpublished pages.
 
 {% endhint %}
 
