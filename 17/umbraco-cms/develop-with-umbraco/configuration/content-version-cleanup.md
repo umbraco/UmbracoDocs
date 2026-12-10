@@ -20,7 +20,7 @@ Each time the job runs, it checks how old each content version is. Two settings 
 
 Both settings count days from the date a version was created. `KeepLatestVersionPerDayForDays` is not added to `KeepAllVersionsNewerThanDays`.
 
-Days are calendar days in UTC. For example, on a server in UTC+1, a version saved at `00:30` local time belongs to the previous day.
+Ages are measured in elapsed time from when the version was saved. For example, a version stays in the "keep all" stage until 7 × 24 hours have passed. When keeping the latest version per day, versions are grouped by calendar day in UTC: on a server in UTC+1, a version saved at 00:30 local time belongs to the previous day.
 
 The following versions are never deleted, regardless of age:
 
