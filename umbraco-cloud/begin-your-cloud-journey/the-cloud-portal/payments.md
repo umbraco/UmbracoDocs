@@ -137,7 +137,7 @@ The usage period ends on the 25th so that all usage data is ready when Umbraco C
 
 ### The first invoices with hourly billing
 
-* The invoice of 1 January 2027 has no lines for Dedicated Resources that are billed per hour.
+* The invoice of 1 January 2027 shows Dedicated Resources with a price of 0, because the hours are billed after use.
 * The invoice of 1 February 2027 bills the hours from 1 to 25 January 2027.
 * The invoice of 1 March 2027 bills the hours from 26 January to 25 February 2027.
 
