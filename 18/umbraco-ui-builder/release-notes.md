@@ -18,6 +18,15 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 Below are the release notes for Umbraco UI Builder, detailing all changes in this version.
 
+### [**18.1.5**](https://github.com/umbraco/Umbraco.UIBuilder.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.1.5) **(December 10th 2026)**
+
+* Fixed encrypted properties being encrypted twice when saved.
+* Fixed relations being saved when the item itself failed to save. Failures saving or removing relations are now reported. A new item whose relations fail to save now opens as saved, so saving again no longer creates a copy [#251](https://github.com/umbraco/Umbraco.UIBuilder.Issues/issues/251).
+* Fixed CSV imports not reporting the rows that could not be imported.
+* Fixed the list not refreshing after running an action from the collection menu.
+* Fixed browser console errors when leaving a collection while it was still loading.
+* Added limits to how many IDs and filter values a single lookup can include.
+
 ### [**18.1.4**](https://github.com/umbraco/Umbraco.UIBuilder.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.1.4) **(November 16th 2026)**
 
 * Fixed the child collection tab not opening after the first save of a new item until the editor was closed and reopened [#250](https://github.com/umbraco/Umbraco.UIBuilder.Issues/issues/250).
