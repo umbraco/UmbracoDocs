@@ -25,7 +25,7 @@ https://{product}.{mcp-type}.{major}.mcp.umbraco.ai/at/{alias}.{region}/mcp
 ```
 
 * `{product}` — `cms`, `automate`, `engage`, or `forms`.
-* `{mcp-type}` — `editor` or `developer`. Automate and Forms each have a single MCP server, so their URLs leave out `{mcp-type}`.
+* `{mcp-type}` — `editor` or `developer`. Automate and Forms URLs leave out `{mcp-type}`, and Engage always uses `developer`.
 * `{major}` — the Umbraco major version your site runs: `17`, `18`, or `19`.
 * `{alias}.{region}` — your Umbraco Cloud project's alias and region, the same pair that makes up your project's own domain (`{alias}.{region}.umbraco.io`).
 
