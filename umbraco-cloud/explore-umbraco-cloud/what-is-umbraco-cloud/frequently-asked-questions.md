@@ -1085,7 +1085,7 @@ By default, Umbraco Cloud supports HTTP/2.
 
 ### Why is there an ARRAffinity cookie on my site that isn't sent over HTTPS? Is this a security risk?
 
-No, this is not a security risk. The ARRAffinity cookie is set by the load balancer (LB) to track which server the site is on. It is a built-in feature of Azure App Service and is only useful when scaling to multiple servers. Since Umbraco Cloud does not scale sites across multiple servers, this cookie remains unused.
+No, this is not a security risk. Azure App Service sets the ARRAffinity cookie to route a visitor to the same instance for the duration of their session. The cookie is used by the [Sticky Sessions](../../build-and-customize-your-solution/set-up-your-project/project-settings/platform-configuration.md#sticky-sessions) setting. Sticky Sessions are always enabled on environments that use [Load Balancing](../../optimize-and-maintain-your-site/optimize-performance/load-balancing.md).
 
 Learn more in our [Security](../../build-and-customize-your-solution/set-up-your-project/security/README.md#cookies-and-security) article.
 
@@ -1256,3 +1256,35 @@ Umbraco Cloud keeps 30 days of filesystem snapshots for disaster recovery purpos
 #### Blob Storage containers
 
 Umbraco Cloud keeps 35 days of Blob Storage container snapshots for disaster recovery purposes.
+
+## Redundancy and Disaster Recovery
+
+### Is Umbraco Cloud zone-redundant?
+
+No. Umbraco Cloud doesn't use Azure availability zone redundancy. Your environments run in a single Azure region and aren't spread across availability zones.
+
+### Does Umbraco Cloud provide cross-region failover?
+
+No. Each project runs in the region you select when you create the project. Umbraco Cloud doesn't fail over to another region automatically.
+
+To move a project to another region, see the [Migrate between regions](../../optimize-and-maintain-your-site/optimize-performance/migrate-between-regions.md) article. A migration is a planned move to a new project, not a failover.
+
+### How is file and media storage replicated?
+
+File and media storage uses Azure locally redundant storage (LRS). LRS keeps three copies of your data within a single data center. The copies protect against disk and server failures.
+
+LRS doesn't replicate your data to other availability zones or regions. For more information, see the [Azure Storage redundancy](https://learn.microsoft.com/azure/storage/common/storage-redundancy) article in the Microsoft documentation.
+
+For backup retention, see the [Backups and Data Retention](#backups-and-data-retention) section.
+
+### How can I protect my site against a failing instance?
+
+Use [Load Balancing](../../optimize-and-maintain-your-site/optimize-performance/load-balancing.md) to run an environment on two or more instances. If one instance fails, the remaining instances continue to serve traffic.
+
+Load Balancing protects against instance failures within a region. Load Balancing doesn't provide zone or region failover.
+
+### What are the recovery targets for Umbraco Cloud?
+
+The [Umbraco Trust Center](https://umbraco.com/trust-center/) lists the recovery point objective (RPO) and recovery time objective (RTO) for each plan. The values are targets, not guarantees.
+
+During a regional Azure outage, recovery can take longer than the targets.
