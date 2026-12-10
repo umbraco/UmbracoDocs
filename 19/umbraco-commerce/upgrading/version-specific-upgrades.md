@@ -35,6 +35,7 @@ Umbraco CMS 19 replaces Examine with Umbraco Search. Umbraco Commerce follows th
 * The `UmbracoProductAdapter` constructor takes `UmbracoCommerceSearchHelper` instead of `IExamineManager`. Update any custom product adapter that inherits from it.
 * The `Umbraco.Commerce.Cms.Examine` namespace has been removed.
 * Backoffice product search is now full-text across all fields. SKU matches are exact and case-insensitive.
+* Rebuild the Umbraco Search content indexes after upgrading, so variant SKUs are indexed.
 
 **Management API**
 
