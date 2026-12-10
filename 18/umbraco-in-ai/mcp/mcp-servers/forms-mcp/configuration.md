@@ -42,7 +42,7 @@ The Forms MCP ships with the following modes:
 
 | Mode | Collections | Description |
 | --- | --- | --- |
-| `forms-authoring` | `form`, `form-template`, `field-type`, `picker`, `folder`, `theme` | Building and structuring forms. |
+| `forms-authoring` | `form`, `form-template`, `field-type`, `picker`, `folder`, `recycle-bin`, `theme` | Building and structuring forms. |
 | `data-sources` | `data-source`, `data-source-type`, `prevalue-source`, `prevalue-source-type` | Data sources and prevalue sources that populate form fields. |
 | `submissions` | `record`, `analytics`, `workflow-type` | Submitted records, submission analytics, and workflow types. |
 | `admin` | `config`, `licensing`, `updates`, `member`, `email-template`, `export`, `acceptance-tests`, `media` | Server-wide configuration, licensing, updates, members, email templates, and exports. |
