@@ -20,7 +20,7 @@ Each time the job runs, it checks how old each content version is. Two settings 
 
 Both settings count days from the date a version was created. `KeepLatestVersionPerDayForDays` is not added to `KeepAllVersionsNewerThanDays`.
 
-Days are calendar days in UTC. For example, on a server in UTC+1, a version saved at `00:30` local time belongs to the previous day.
+Ages are measured in elapsed time from when the version was saved. For example, a version stays in the "keep all" stage until 7 × 24 hours have passed. When keeping the latest version per day, versions are grouped by calendar day in UTC. On a server in UTC+1, a version saved at 00:30 local time belongs to the previous day.
 
 The following versions are never deleted, regardless of age:
 
@@ -68,6 +68,8 @@ The feature can be configured in the `appSettings.json`:
 To change the defaults for the whole site, see [ContentSettings](contentsettings.md#content-version-cleanup-policy). To change them for a single Document Type, see [Overriding global settings](#overriding-global-settings).
 
 To keep cleanup enabled but protect specific versions, see [Prevent cleanup of important versions](#prevent-cleanup-of-important-versions).
+
+Each cleanup run processes up to 50,000 eligible versions by default. Any remaining versions are cleaned up in later runs. To change this limit, see [Maximum versions to delete per run](contentsettings.md#maximum-versions-to-delete-per-run).
 
 Cleanup deletes database rows, but it does not shrink database files or rebuild indexes. Upgraded sites with a long version history may need these tasks. Add them to your regular database maintenance plan if they are not already part of it.
 
