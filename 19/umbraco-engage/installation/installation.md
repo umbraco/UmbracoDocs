@@ -137,5 +137,5 @@ To generate reporting data manually on your local installation, follow these ste
 4. Click the red **Regenerate** button.
 
 {% hint style="warning" %}
-Use the **Regenerate** button only in non-production environments because it can cause temporary performance degradation.
+Regenerating can slow the site down while it runs. On a production site, use the **Regenerate** button at a quiet time.
 {% endhint %}

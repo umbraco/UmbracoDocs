@@ -16,8 +16,7 @@ The default configuration will look like this:
   "Engage": {
     "Settings": {
       "DatabaseConnectionStringName": "umbracoDbDSN",
-      "Enabled": true,
-      "UseLegacySegmentNames": false
+      "Enabled": true
     },
     "Analytics": {
       "VisitorCookie": {
@@ -28,7 +27,7 @@ The default configuration will look like this:
       },
       "DataCollection": {
         "AnonymizeIPAddress": true,
-        "RequireAnalyticsPermissionForMemberTracking": false,
+        "RequireAnalyticsPermissionForMemberTracking": true,
         "FlushRateInRecords": 100,
         "FlushIntervalInSeconds": 30,
         "InternalSiteSearch": {
@@ -129,7 +128,7 @@ The default configuration will look like this:
 {% endhint %}
 
 {% hint style="info" %}
-**RequireAnalyticsPermissionForMemberTracking:** When set to `true`, Engage attaches an Umbraco member key to a pageview only when `AnalyticsIsAllowed` returns true for the request. Requests without analytics permission are tracked as an anonymous visitor with no member key. The default is `false`.
+**RequireAnalyticsPermissionForMemberTracking:** When set to `true`, Engage attaches an Umbraco member key to a pageview only when `AnalyticsIsAllowed` returns true for the request. Requests without analytics permission are tracked as an anonymous visitor with no member key. The default is `true`.
 
 For the full behaviour and a script for clearing member keys from existing data, see [Module Permissions](../introduction/the-umbraco-engage-cookie/module-permissions.md).
 {% endhint %}
