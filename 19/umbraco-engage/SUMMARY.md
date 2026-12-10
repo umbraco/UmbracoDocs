@@ -74,6 +74,7 @@
 * [Personalization](marketers-and-editors/personalization/README.md)
   * [Creating a Segment](marketers-and-editors/personalization/creating-a-segment.md)
   * [Setting up Personalization](marketers-and-editors/personalization/setting-up-personalization.md)
+  * [Personalizing Blocks](marketers-and-editors/personalization/personalizing-blocks.md)
   * [Cockpit Insights](marketers-and-editors/personalization/cockpit-insights.md)
   * [Implicit and Explicit Personalization](marketers-and-editors/personalization/implicit-and-explicit-personalization/README.md)
     * [Setting up the customer journey](marketers-and-editors/personalization/implicit-and-explicit-personalization/setting-up-the-customer-journey.md)
