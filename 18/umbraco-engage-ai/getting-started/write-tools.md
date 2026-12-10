@@ -16,7 +16,7 @@ The write tools only create items. They don't edit or delete anything in Engage.
 
 ## Requirements
 
-* Umbraco Engage [[PLACEHOLDER: Engage floor, 18.3.1 once the stable release ships]] or later, installed and licensed.
+* Umbraco Engage 18.3.1 or later, installed and licensed.
 * `Umbraco.AI.Agent.Startup` 18.2.0 or later.
 * Umbraco CMS 18.0.0 or later.
 * An agent with the **Engage Write** permission enabled. In the **AI** section, open the agent, go to the **Governance** tab, and enable **Engage Write** under **Allowed Tool Scopes**. See [Installation](installation.md) for the agent setup.
@@ -87,4 +87,8 @@ An agent that is only on the Copilot sidebar can answer Engage questions but can
 
 ## Who created an item
 
-Each item records the backoffice user who asked for it and when. [[PLACEHOLDER: where that trail is visible, once the audit-trail work is decided]]
+Each item records the backoffice user who asked for it and when.
+
+Every write tool call also adds one entry to the Umbraco log. The entry names the tool, the signed-in user, the item, and the outcome. Refused, cancelled, and failed calls are logged too. To find the entries, search for `Engage copilot write` in **Settings** > **Log Viewer**.
+
+[[PLACEHOLDER: confirm the audit-trail wording]]

@@ -8,7 +8,7 @@ This article summarizes the changes in each version of Umbraco Engage AI. Versio
 
 ## Release History
 
-### [18.1.0](https://www.nuget.org/packages/Umbraco.Engage.AI/18.1.0) ([[PLACEHOLDER: release date; RC first, final on December 10th 2026]])
+### [18.1.0](https://www.nuget.org/packages/Umbraco.Engage.AI/18.1.0) (December 10th 2026)
 
 **Write tools**
 
@@ -16,6 +16,7 @@ This article summarizes the changes in each version of Umbraco Engage AI. Versio
 * The write tools are grouped under the new **Engage Write** permission on the agent.
 * A write tool checks the signed-in user's Engage section access, the site's Engage license, and the user's Engage permission before it saves.
 * Runs without a signed-in backoffice user, such as Umbraco Automate, are refused.
+* Every write tool call is logged to the Umbraco log, including refused, cancelled, and failed calls.
 
 **Read tools**
 
@@ -26,7 +27,7 @@ This article summarizes the changes in each version of Umbraco Engage AI. Versio
 **Version requirements**
 
 * `Umbraco.AI.Agent.Startup` 18.2.0 or later.
-* Umbraco Engage [[PLACEHOLDER: 18.3.1, once the stable release ships]] or later.
+* Umbraco Engage 18.3.1 or later.
 * Umbraco CMS 18.0.0 or later.
 
 ### [18.0.0](https://www.nuget.org/packages/Umbraco.Engage.AI/18.0.0)
