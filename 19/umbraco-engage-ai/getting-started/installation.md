@@ -15,8 +15,8 @@ Give every package a version from your Umbraco major. Without a version, `dotnet
 
 {% code title="Terminal" %}
 ```bash
-dotnet add package Umbraco.AI.Agent.Startup --version 19.0.0-rc.1
-dotnet add package Umbraco.AI.Agent.Copilot --version 19.0.0-rc.1
+dotnet add package Umbraco.AI.Agent.Startup --version 19.0.0
+dotnet add package Umbraco.AI.Agent.Copilot --version 19.0.0
 dotnet add package Umbraco.Engage.AI --version [[PLACEHOLDER: 19.0.0 once the stable release ships; 19.0.0-rc2 until then]]
 ```
 {% endcode %}
@@ -27,7 +27,7 @@ Add `Umbraco.AI.Agent.Copilot.Workspace` too if you also want agents available f
 
 {% code title="Terminal" %}
 ```bash
-dotnet add package Umbraco.AI.Agent.Copilot.Workspace --version 19.0.0-rc.1
+dotnet add package Umbraco.AI.Agent.Copilot.Workspace --version 19.0.0
 ```
 {% endcode %}
 

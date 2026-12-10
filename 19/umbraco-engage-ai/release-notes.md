@@ -26,6 +26,6 @@ First release of Umbraco Engage AI for Umbraco 19.
 
 **Version requirements**
 
-* `Umbraco.AI.Agent.Startup` 19.0.0-rc.1 or later.
+* `Umbraco.AI.Agent.Startup` 19.0.0 or later.
 * Umbraco Engage 19.0.0 or later.
 * Umbraco CMS 19.0.0 or later.

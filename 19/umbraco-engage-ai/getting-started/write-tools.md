@@ -17,7 +17,7 @@ The write tools only create items. They don't edit or delete anything in Engage.
 ## Requirements
 
 * Umbraco Engage 19.0.0 or later, installed and licensed.
-* `Umbraco.AI.Agent.Startup` 19.0.0-rc.1 or later.
+* `Umbraco.AI.Agent.Startup` 19.0.0 or later.
 * Umbraco CMS 19.0.0 or later.
 * An agent with the **Engage Write** permission enabled. In the **AI** section, open the agent, go to the **Governance** tab, and enable **Engage Write** under **Allowed Tool Scopes**. See [Installation](installation.md) for the agent setup.
 * A signed-in backoffice user with access to the Engage section and the Engage permission each tool needs. See [Permissions and license](#permissions-and-license).
