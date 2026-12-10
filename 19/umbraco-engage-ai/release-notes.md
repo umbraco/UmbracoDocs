@@ -8,7 +8,7 @@ This article summarizes the changes in each version of Umbraco Engage AI. Versio
 
 ## Release History
 
-### [19.0.0](https://www.nuget.org/packages/Umbraco.Engage.AI/19.0.0) ([[PLACEHOLDER: release date; December 10th 2026 if the stable release ships then]])
+### [19.0.0](https://www.nuget.org/packages/Umbraco.Engage.AI/19.0.0) (December 10th 2026)
 
 First release of Umbraco Engage AI for Umbraco 19.
 
