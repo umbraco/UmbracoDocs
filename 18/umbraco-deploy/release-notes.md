@@ -18,6 +18,21 @@ If you are upgrading to a new major version, you can find the details about the 
 
 This section contains the release notes for Umbraco Deploy 18, including all changes for this version.
 
+### [18.3.0](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.0) (December 10th 2026)
+
+* All items from 18.3.0-rc1, 18.3.0-rc2, and 18.3.0-rc3.
+
+### [18.3.0-rc3](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.0) (December 9th 2026)
+
+* Fix transfers and restores that run at the same time failing with a duplicate key error on `PK_deploySignature`. Deploy now locks its signature table while writing to it. Upgrading adds this lock to the database.
+* Show the login dialog when the backoffice session ends during Deploy requests, instead of repeated `Unknown error` notifications. After signing in again, Deploy retries the request and reconnects the progress updates of running operations.
+* Include the start node and the dynamic root of a Multi Node Tree Picker as dependencies of its Data Type. The Data Type is no longer deployed without the content, media, or Document Types it refers to.
+* Fix restoring a Document Blueprint that was moved to another folder. Previously, the restore failed with `Parent does not exist or is trashed`.
+* Detect moving or trashing an Element folder as a change, and move the folder on restore when its parent changed. Previously, the restore failed with `Moving containers is not supported`.
+* Detect moving a Member Type into or out of a folder as a change, and update its `.uda` file.
+* Add `TryGetOwnerUserId` to the Deploy context, and export the aliases of the Deploy entity actions as constants from the backoffice package, as in Deploy 19.
+* Require Microsoft.AspNetCore.SignalR.Common and Microsoft.Extensions.Logging.Abstractions 10.0.16 or later, the .NET 10 security release.
+
 ### [18.3.0-rc2](https://github.com/umbraco/Umbraco.Deploy.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.0) (December 8th 2026)
 
 * Add version 2 of the API that environments use to transfer and restore, for load-balanced environments without sticky sessions (session affinity). Version 2 keeps no session on a single server, so the requests of an operation can reach different servers.
