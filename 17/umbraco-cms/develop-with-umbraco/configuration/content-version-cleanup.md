@@ -69,7 +69,7 @@ To change the defaults for the whole site, see [ContentSettings](contentsettings
 
 To keep cleanup enabled but protect specific versions, see [Prevent cleanup of important versions](#prevent-cleanup-of-important-versions).
 
-From Umbraco 17.4, each cleanup run processes up to 50,000 eligible versions by default. Any remaining versions are cleaned up in later runs. To change this limit, see [Maximum versions to delete per run](contentsettings.md#maximum-versions-to-delete-per-run).
+Each cleanup run processes up to 50,000 eligible versions by default. Any remaining versions are cleaned up in later runs. To change this limit, see [Maximum versions to delete per run](contentsettings.md#maximum-versions-to-delete-per-run).
 
 Cleanup deletes database rows, but it does not shrink database files or rebuild indexes. Upgraded sites with a long version history may need these tasks. Add them to your regular database maintenance plan if they are not already part of it.
 

@@ -272,6 +272,10 @@ This variable is independent of `KeepAllVersionsNewerThanDays`, if both were set
 
 ### Maximum versions to delete per run
 
+{% hint style="info" %}
+`MaxVersionsToDeletePerRun` was added in Umbraco 17.4.
+{% endhint %}
+
 This setting controls how many content versions are processed in a single cleanup run. When more eligible versions exist than this limit, the remainder will be cleaned up in subsequent hourly runs. This allows large version histories to be cleaned incrementally without overwhelming the database.
 
 Set to 0 to disable the limit and process all eligible versions in a single run.
