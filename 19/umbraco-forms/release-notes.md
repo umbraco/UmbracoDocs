@@ -24,6 +24,8 @@ This section contains the release notes for Umbraco Forms 19 including all chang
 
 Forms 19.0.0 is the first full release of Umbraco Forms 19. It needs Umbraco CMS `19.0.0` and .NET 11. This entry lists the changes since the first prerelease. For the new major version's changes, see the 19.0.0-rc1 entry below and the [Version Specific Upgrade Notes](upgrading/version-specific.md) article.
 
+Sites that use Umbraco Deploy need Umbraco Forms Deploy `19.0.0`, released on December 10th 2026. For details, see the [Umbraco.Forms.Deploy](#umbraco.forms.deploy) section of this article.
+
 {% hint style="warning" %}
 Forms 19.0.0-rc1 doesn't run on Umbraco CMS `19.0.0-rc4` or later. If you tested the prerelease, upgrade Forms to 19.0.0 when you upgrade the CMS to 19.0.0.
 {% endhint %}
@@ -126,6 +128,13 @@ For the details and upgrade steps, see the [Version Specific Upgrade Notes](upgr
 * Security: Refuse a missing start folder when saving a user's or user group's Forms security, instead of saving part of the change
 
 ## Umbraco.Forms.Deploy
+
+### 19.0.0 (December 10th 2026)
+
+Forms Deploy 19.0.0 is the first full release of Umbraco Forms Deploy 19. It needs Umbraco CMS, Umbraco Forms and Umbraco Deploy `19.0.0`.
+
+* Forms: Fix a stack overflow when restoring or transferring a Forms folder with all items below, if the folder has subfolders
+* All items detailed under release candidates for 19.0.0.
 
 ### 19.0.0-rc1 (November 13th 2026)
 
