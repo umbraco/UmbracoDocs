@@ -1281,7 +1281,7 @@ For backup retention, see the [Backups and Data Retention](#backups-and-data-ret
 
 On eligible plans, use [Load Balancing](../../optimize-and-maintain-your-site/optimize-performance/load-balancing.md) to run an environment on two or more instances. If one instance fails, the remaining instances continue to serve traffic.
 
-Load Balancing protects against instance failures within a region. Load Balancing doesn't provide zone or region failover.
+Load Balancing protects against instance failures within a region, not against zone or region outages.
 
 ### What are the recovery targets for Umbraco Cloud?
 
