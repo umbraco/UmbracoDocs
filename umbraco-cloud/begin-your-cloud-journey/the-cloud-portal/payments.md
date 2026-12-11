@@ -5,6 +5,7 @@ In this article, you can find information on the following:
 * How to add, change, and remove credit cards.
 * What happens when a payment fails.
 * How to view and download invoices.
+* How your invoice is calculated.
 
 ## Open your organization
 
@@ -101,6 +102,50 @@ To view your invoices, go to **Finance** and select **Payment History**. The lis
 Some older invoices can be missing from the list because of an upgrade of the payment system. To get a missing invoice, contact Umbraco Support.
 {% endhint %}
 
-The downloaded invoice lists all projects that you paid for during the month.
+The downloaded invoice lists the projects that you pay for by credit card. For what each line covers, see [How your invoice is calculated](#how-your-invoice-is-calculated).
 
 ![Invoice for projects](../../.gitbook/assets/invoice.png)
+
+## How your invoice is calculated
+
+This section applies to projects paid by credit card. Hourly billing does not apply to projects billed by invoice.
+
+Umbraco Cloud creates the invoice on the 1st of each month. The invoice has two types of lines:
+
+* Plans and legacy Dedicated Resource options are billed per month, in advance, for the month that starts on the invoice date.
+* Dedicated Resources and Redis Cache are billed per hour, after use.
+
+### How Dedicated Resources are billed
+
+From 1 January 2027, Dedicated Resources are billed per hour of use. You pay the hourly price for each hour that Dedicated Resources are enabled on the project.
+
+The Cloud Portal shows the monthly price and the hourly price of each dedicated option. The invoice shows the total for the hours you used, so the amount depends on the number of hours in the month. For example, the Small option costs €0.43 per hour in 2027. A month of 31 days (744 hours) costs €319.92.
+
+If you scale to another dedicated option, you pay the hours on each option at the hourly price of that option.
+
+### Legacy Dedicated Resource options
+
+Some projects use a legacy Dedicated Resource option, for example Dedicated Standard 1 or Dedicated Pro 2. Legacy options are billed per month in advance, also after 1 January 2027.
+
+When you move a project from a legacy option to a current option, hourly billing starts on the day of the move. The current options are Extra Small, Small, Medium, and Large. The month that you already paid for the legacy option is not refunded. To change the option, see [Dedicated Resources](../../build-and-customize-your-solution/set-up-your-project/project-settings/dedicated-resources.md).
+
+### Usage period for hourly lines
+
+A usage period starts on the 26th of one month and ends on the 25th of the next month. The invoice bills the usage period that ended on the 25th of the previous month. For example, the invoice of 1 March 2027 bills the hours from 26 January to 25 February 2027.
+
+The usage period ends on the 25th so that all usage data is ready when Umbraco Cloud creates the invoice.
+
+### The first invoices with hourly billing
+
+* The invoice of 1 January 2027 shows Dedicated Resources with a price of 0, because the hours are billed after use.
+* The invoice of 1 February 2027 bills the hours from 1 to 25 January 2027.
+* The invoice of 1 March 2027 bills the hours from 26 January to 25 February 2027.
+
+### What an hourly line shows
+
+Each hourly line shows the number of hours, the price per hour, and the number of days Dedicated Resources were enabled. 
+If the project was not on Dedicated Resources for the entire usage period, the invoice has one line for each continuous set of days.
+
+### When you delete a project
+
+When you delete a project, Umbraco Cloud bills the hours up to the day of deletion. The hours are on the invoice for the usage period that includes the day of deletion.

@@ -20,21 +20,21 @@ The first step in moving to a dedicated resource is to access your project in th
 
 <figure><img src="../../../.gitbook/assets/image (10).png" alt="Dedicated resources"><figcaption><p>Dedicated resources</p></figcaption></figure>
 
-* Choose from the dedicated options available on your plan. For each dedicated option, you will find its name, the memory and CPU cores, and the price per month.
+* Choose from the dedicated options available on your plan. For each dedicated option, you see its name, the memory and CPU cores, and the price. For how the price is billed, see [Payments](../../../begin-your-cloud-journey/the-cloud-portal/payments.md#how-dedicated-resources-are-billed).
 
 <figure><img src="../../../.gitbook/assets/Dedicated_Options_Standard.png" alt="Dedicated plan options for Standard plan"><figcaption><p>Dedicated plan options (Standard plan)</p></figcaption></figure>
 
 * By hitting the "Upgrade" button on your dedicated option of choice and confirming this, you will be redirected to the project page, where you will be notified when the move to a dedicated resource has been completed.
 
 {% hint style="info" %}
-Are you moving your Cloud project to a dedicated resource in the middle of the month? Dedicated resources are reserved on a per-month basis. The price of the dedicated resource will take effect from the next period of your subscription. The time from that date until the start of the next subscription period will be added to the next invoice.
+Are you moving your Cloud project to a dedicated resource in the middle of the month? What you pay depends on how you pay for the project. For details, see [Payments](../../../begin-your-cloud-journey/the-cloud-portal/payments.md#how-dedicated-resources-are-billed).
 {% endhint %}
 
 ## Moving to a higher or lower dedicated server
 
 When on dedicated resources, you can scale the dedicated server up or down between the dedicated options available on your plan. For the options available on each plan, see the [Umbraco Cloud scaling](https://umbraco.com/products/umbraco-cloud/umbraco-cloud-scaling/) page.
 
-Once it has been scaled, the environment will do a [Cold Boot](https://docs.umbraco.com/umbraco-cms/reference/notifications/hot-vs-cold-restarts?q=cold+boot#cold-start), which will restart the environment.
+Once it has been scaled, the environment will do a [Cold Boot](https://docs.umbraco.com/umbraco-cms/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts#cold-start), which will restart the environment.
 
 ## How to move from dedicated to shared
 
@@ -44,6 +44,10 @@ Moving away from dedicated resources and back to a shared plan can be done from 
 
 * By hitting "Downgrade to shared" and confirming your choice, you will be redirected to the project page, where you will be notified when the move back to a shared resource has been completed.
 * Your Cloud project is now back on a shared resource.
+
+## How Dedicated Resources are billed
+
+From 1 January 2027, Dedicated Resources on projects paid by credit card are billed per hour of use. Legacy Dedicated Resource options are billed per month. For details, see [Payments](../../../begin-your-cloud-journey/the-cloud-portal/payments.md#how-dedicated-resources-are-billed).
 
 ## Frequently asked questions
 
