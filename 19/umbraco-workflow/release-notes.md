@@ -16,16 +16,16 @@ Check the [Version Specific Upgrade Notes](upgrading/version-specific.md) articl
 
 This section contains the release notes for Umbraco Workflow 19, including all changes for this version.
 
+### [19.0.0](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F19.0.0-rc3) (December 10 2026)
+
+* Final release, targeting Umbraco CMS 19 and .NET 11
+
 ### [19.0.0-rc3](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F19.0.0-rc3) (December 4 2026)
 
 * Fixes the export button in the workflow history and active workflows views showing a success state when the export failed.
 * Fixes an error while mapping workflows, tasks, approval groups, alternate versions, or release sets stopping the site. The request now fails with the error instead.
 
 ### [19.0.0-rc1](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F19.0.0-rc1) (November 17 2026)
-
-{% hint style="warning" %}
-Umbraco Workflow 19.0.0-rc1 requires Umbraco CMS 19.0.0-rc1 or later.
-{% endhint %}
 
 #### Updated for Umbraco CMS 19
 
