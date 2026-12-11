@@ -82,6 +82,7 @@ An agent has no tools until you grant it a tool permission. Without this step, t
 
 1. Open the agent, go to the **Governance** tab.
 2. Under **Allowed Tool Scopes**, find the **Engage** group and enable **Engage Read** (read-only access to Engage analytics and configuration data).
+   To let the agent create Engage items, enable **Engage Write** too. See [Write Tools](write-tools.md).
 3. Save.
 
 ![The Governance tab's Tool Permissions section, with Engage Read enabled](../.gitbook/assets/ai-agent-governance-tool-permissions.png)

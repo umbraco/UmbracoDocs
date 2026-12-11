@@ -8,7 +8,7 @@ description: >-
 
 Umbraco Engage AI brings a marketing-focused Copilot into Umbraco Engage. A marketer can ask questions in plain language instead of navigating dashboards. Questions can cover campaigns, segments, goals, personas, traffic, and A/B tests, with the answer coming from the same data Engage already collects.
 
-Umbraco Engage AI is **read-only**: it reports and explains, it never changes your Engage configuration or data.
+Umbraco Engage AI reports and explains your Engage data. With the **Engage Write** permission, an agent can also create Engage items. Every item it creates starts switched off or unused. See [Write Tools](getting-started/write-tools.md).
 
 ![The Copilot sidebar open in the Engage section, answering a campaign question](.gitbook/assets/sidebar-01-campaigns.png)
 
@@ -35,5 +35,6 @@ With Umbraco Engage AI installed, the Engage section is registered as Copilot-co
 
 * [Installation](getting-started/installation.md). Install the packages and set up an agent.
 * [Tools](getting-started/tools.md). The full list of tools and what each one answers.
+* [Write Tools](getting-started/write-tools.md). The tools that create Engage items, and what each item starts as.
 * [Asking Engage Questions](using-umbraco-engage-ai/asking-engage-questions.md). Example prompts, from either Copilot surface.
 * [Example: A Marketer Agent](using-umbraco-engage-ai/example-marketer-agent.md). Profile, instructions, context, and a guardrail, put together as one configuration to copy.
