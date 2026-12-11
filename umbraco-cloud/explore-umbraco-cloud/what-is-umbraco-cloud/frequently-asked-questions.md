@@ -1279,7 +1279,7 @@ For backup retention, see the [Backups and Data Retention](#backups-and-data-ret
 
 ### How can I protect my site against a failing instance?
 
-Use [Load Balancing](../../optimize-and-maintain-your-site/optimize-performance/load-balancing.md) to run an environment on two or more instances. If one instance fails, the remaining instances continue to serve traffic.
+On eligible plans, use [Load Balancing](../../optimize-and-maintain-your-site/optimize-performance/load-balancing.md) to run an environment on two or more instances. If one instance fails, the remaining instances continue to serve traffic.
 
 Load Balancing protects against instance failures within a region. Load Balancing doesn't provide zone or region failover.
 
