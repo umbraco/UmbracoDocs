@@ -22,6 +22,14 @@ This section contains the release notes for Umbraco Workflow 18, including all c
 * Fixes **View differences**, the segment selector, and the preview environments menu failing on the external approval page. These features required a Backoffice login, which a reviewer using the approval link does not have.
 * The segment selector on the external approval page lists only the segments the content has values for. The preview environments menu shows the selected environment in the approval page instead of opening a new tab.
 * The constructor of `ExternalApprovalController` has changed. The previous constructor is obsolete and is removed in Workflow 19. The `Complete` action has moved to the new `CompleteExternalApprovalController`, with no change to the URL.
+* Fixes the comment field in the approval request dialog not letting the last character be deleted [#205](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/205).
+* The approval request dialog no longer shows a validation message on a mandatory field before the field has been edited. The submit button is disabled while a mandatory field is empty.
+* Fixes the approval request dialog not opening for Release Sets. The submit button in the dialog for a Release Set is labeled **Request approval**.
+* Fixes the items and tasks in a Release Set not showing.
+* Fixes approval groups added to the Release Set workflow configuration being saved but not loaded again.
+* While a Release Set is in a workflow, the Release Set workspace shows the **Workflow detail** button and hides **Save** and **Save and publish**. The preview, differences, and attachment actions are not shown in the workflow detail for a Release Set, as they do not apply to Release Sets.
+* A new Release Set can't be saved until it has a name. **Save and publish** is hidden until the Release Set has been saved.
+* Workflow lists show the name of the Release Set for a Release Set workflow, and link to the Release Set instead of the document workspace.
 
 ### [18.3.2](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.2) (December 4 2026)
 
