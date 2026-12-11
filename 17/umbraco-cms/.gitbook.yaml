@@ -263,7 +263,7 @@ redirects:
     fundamentals/data: model-your-content/content-types-and-structure/data/README.md
     fundamentals/data/defining-content: model-your-content/content-types-and-structure/data/defining-content/README.md
     fundamentals/data/defining-content/default-document-types: model-your-content/content-types-and-structure/data/defining-content/document-type-options.md
-    fundamentals/data/defining-content/document-type-localization: model-your-content/content-types-and-structure/data/defining-content/document-type-localization.md
+    fundamentals/data/defining-content/document-type-localization: model-your-content/content-types-and-structure/data/defining-content/content-type-localization.md
     fundamentals/data/adding-tabs: model-your-content/content-types-and-structure/data/defining-content/adding-tabs.md
     fundamentals/data/creating-media: model-your-content/content-types-and-structure/data/creating-media/README.md
     fundamentals/data/creating-media/default-media-types: model-your-content/content-types-and-structure/data/creating-media/default-media-types.md
@@ -727,3 +727,4 @@ redirects:
     model-your-content/content-types-and-structure/data/defining-content/default-document-types: model-your-content/content-types-and-structure/data/defining-content/document-type-options.md
     get-started/backoffice-essentials/working-with-content: get-started/backoffice-essentials/working-with-rich-text-editors.md
     get-started/installation/install-umbraco-with-templates: get-started/installation/README.md
+    model-your-content/content-types-and-structure/data/defining-content/document-type-localization: model-your-content/content-types-and-structure/data/defining-content/content-type-localization.md
