@@ -75,7 +75,7 @@ const { data, error } = await tryExecute(this, request, {
 Cancelling requests with `abortSignal` is available from Umbraco 17.8. In earlier 17.x releases, pass the signal to the request only and set `disableNotifications: true`. The returned `error` is then an `UmbApiError`, so check `signal.aborted` to tell a cancellation apart.
 {% endhint %}
 
-Cancel a request when you no longer need its result, for example when the user navigates away or the request takes too long. Removing an element does not cancel its requests for you, as described in [Cancelling When the Element Is Removed](#cancelling-when-the-element-is-removed).
+Cancel a request when you no longer need its result, for example when the user navigates away or the request takes too long. Removing an element from the DOM does not cancel its requests. See [Cancelling When the Element Is Removed](#cancelling-when-the-element-is-removed).
 
 Create an [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) and pass its signal to both the request and the `abortSignal` option of `tryExecute`. The signal on the request stops the network request. The `abortSignal` option makes `tryExecute` return straight away with an `UmbCancelError`:
 
@@ -126,7 +126,7 @@ Pass the signal to the `abortSignal` option here too, so a timeout returns an `U
 
 #### Cancelling When the Element Is Removed
 
-Removing an element from the DOM does not cancel its requests. On disconnect, `tryExecute` only cancels a promise that has a `cancel()` method. The Umbraco HTTP Client, a generated client and the Fetch API return plain promises, which have no such method. Their requests run to the end, and `tryExecute` returns the result to the removed element. To cancel a request when the element is removed, abort its signal in `disconnectedCallback()`.
+Removing an element from the DOM does not cancel its requests. On disconnect, `tryExecute` only cancels a promise that has a `cancel()` method. The Umbraco HTTP Client, a generated client and the Fetch API return plain promises, which have no such method. Their requests run to the end, and the code after the `await` still runs in the removed element. To cancel a request when the element is removed, abort the request's `AbortController` in `disconnectedCallback()`.
 
 A newer request can also replace an older one, for example when the user clicks **Refresh** twice. Abort the previous controller before you start the next request. After the `await`, return early when `signal.aborted` is `true`. A stale response then never overwrites a newer one, without a counter that tracks the latest request:
 
@@ -187,7 +187,7 @@ export class MyServerStatusElement extends UmbLitElement {
 {% endcode %}
 
 {% hint style="warning" %}
-An element can be disconnected and connected again, for example when it moves to another place in the DOM. The example above loads its data in `connectedCallback()`, so the element loads again after the move. An element that loads its data when a property is set is left without data, because the property does not change. Load the data again in `connectedCallback()`, or do not abort the request in `disconnectedCallback()`.
+An element can be disconnected and connected again, for example when it moves to another place in the DOM. The example above loads its data in `connectedCallback()`, so the element loads again after the move. An element that loads its data when a property is set does not load again, because the property does not change. The abort in `disconnectedCallback()` cancels a request that was still running, and the element stays without data. Load the data again in `connectedCallback()`, or do not abort the request in `disconnectedCallback()`.
 {% endhint %}
 
 Functions from a client generated with `@hey-api/openapi-ts` take a `signal` option too. Use the same pattern with a [Custom Generated Client](custom-generated-client.md).
