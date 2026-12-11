@@ -8,8 +8,10 @@ The Engage [MCP Server](../../../concepts/model-context-protocol.md#mcp-servers)
 
 Like the [CMS Developer MCP Server](../cms-developer-mcp/README.md), this MCP Server acts as a secure gateway between your Umbraco installation and MCP-compatible AI environments. These include Claude (Desktop or Code), Cursor, and GitHub Copilot. It talks directly to the Umbraco Engage Management API, the same API layer that powers the Engage backoffice sections.
 
+The Engage MCP Server is available as a local MCP server and as a hosted MCP server, both on Umbraco Cloud and self-hosted. For hosted use, see [Set Up a Hosted MCP Server](../../setup-a-hosted-mcp-server/README.md) and [Hosted MCP Setup](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md). For local use, see [Getting started](#getting-started).
+
 {% hint style="info" %}
-The Engage MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix.
+The Engage MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix. Chaining is not turned on for the hosted Engage MCP Server on Umbraco Cloud.
 
 This gives your AI agent access to both Engage and CMS capabilities in a single session. It is useful when personalization rules, A/B tests, or campaigns need to reference real documents, media, or content types.
 
@@ -18,11 +20,7 @@ See [Configuration Options](configuration.md#cms-mcp-server-chaining) to learn m
 
 ## Requirements
 
-{% hint style="warning" %}
-There is no release of this MCP Server for Umbraco 19 yet. Until one is available, this article describes the Umbraco 18 line. The Umbraco 18 line is not built for Umbraco 19, and its [version check](configuration.md#version-check) warns when it connects to an Umbraco 19 site.
-{% endhint %}
-
-* An Umbraco 18 installation with **Umbraco Engage** 18.2.0 or later installed and licensed
+* An Umbraco 19 installation with **Umbraco Engage** 19 installed and licensed
 * An [API User](https://docs.umbraco.com/umbraco-cms/fundamentals/data/users/api-users) with access to the **Engage** section, and to **Content** (or other sections) if you plan to use the chained CMS tools
 * `Node.js` 22 (22.23.4 or later), 24 (24.22.1 or later), or 26.12.1 or later. Earlier releases have a known [security vulnerability](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases).
 
@@ -33,18 +31,14 @@ The Engage MCP Server has a separate release line for each Umbraco major version
 | Umbraco | Umbraco Engage | Package |
 | --- | --- | --- |
 | 17 | 17.5.0 or later | `@umbraco-engage/mcp@lts-17` |
-| 18 | 18.2.0 or later | `@umbraco-engage/mcp` |
-| 19 | 19.x | Not yet available |
+| 18 | 18.2.0 or later | `@umbraco-engage/mcp@18` |
+| 19 | 19.x | `@umbraco-engage/mcp` |
 
 The package was previously published as `@umbraco-engage/mcp-dev`. The command is now `engage-mcp-server` (it was `umbraco-engage-mcp-dev`), so also update any script that runs the old command. If your MCP client configuration still uses the old name, change it to the package in the table.
 
-There is no Umbraco 19 line yet, so this article covers the Umbraco 18 line. For an Umbraco 17 site, install `@umbraco-engage/mcp@lts-17` and follow the Umbraco 17 version of this documentation.
+This article covers the Umbraco 19 line. For an Umbraco 17 or 18 site, install the package from the table and follow the documentation for that version.
 
 When the server starts, it checks the Umbraco version of the connected instance. If the major version does not match, the first tool call returns a warning instead of running. See [Configuration Options](configuration.md#version-check) for details.
-
-Umbraco Engage changed its Management API in the 18.1 and 18.2 releases, so the Umbraco 18 line needs Umbraco Engage 18.2.0 or later. From 18.2, A/B tests and personalizations reference goals, projects, and segments by key instead of by numeric ID.
-
-When the server starts, it also reads the installed Umbraco Engage version. On an earlier release, the server shows a warning. The A/B test, personalization, analytics query, and related tools then return an error that names the version they need. All other tools work as normal. If the server cannot read the Engage version, it does not block any tools.
 
 ## Intended audience
 

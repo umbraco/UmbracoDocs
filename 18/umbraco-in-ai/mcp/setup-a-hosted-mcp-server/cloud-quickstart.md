@@ -20,11 +20,17 @@ dotnet add package Umbraco.Mcp.HostedAuth --version "18.*"
 
 That's it — no configuration is required.
 
-The package detects that your project has an `umbraco-cloud.json` file (every Cloud project does) and registers itself in **Cloud mode** automatically. On startup it checks which Umbraco products are installed. CMS is always present, and Commerce, Engage, or Workflow are picked up if their package is installed. It then registers an editor and developer OAuth client for each product it finds.
+The package detects that your project has an `umbraco-cloud.json` file (every Cloud project does) and registers itself in **Cloud mode** automatically.
+
+{% hint style="info" %}
+The Automate and Forms MCP servers need `Umbraco.Mcp.HostedAuth` 18.2.0 or later. If your project has an earlier version, update the package and deploy again.
+{% endhint %}
 
 ## Verify the Connection
 
 Your site is reachable at the URLs in [Finding Your MCP URL](../connect-to-an-mcp-server/hosted-mcp-setup/README.md#finding-your-mcp-url). Connect an MCP client using that URL — see the [Setup Guides](../connect-to-an-mcp-server/hosted-mcp-setup/README.md#setup-guides). The client should trigger the OAuth flow: consent screen, then Umbraco login, then connected.
+
+Each hosted MCP server has its own URL. To use more than one, add each one to your AI client as a separate connector. For example, add the CMS Editor MCP and the Forms MCP as two connectors.
 
 ## Next Steps
 

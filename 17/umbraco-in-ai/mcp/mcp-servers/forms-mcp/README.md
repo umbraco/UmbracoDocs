@@ -8,8 +8,10 @@ The Forms [MCP Server](../../../concepts/model-context-protocol.md#mcp-servers) 
 
 Like the [CMS Developer MCP Server](../cms-developer-mcp/README.md), this MCP Server acts as a secure gateway between your Umbraco installation and MCP-compatible AI environments. These include Claude (Desktop or Code), Cursor, and GitHub Copilot. The server talks directly to the Umbraco Forms Management API, the same API layer that powers the Forms section of the backoffice.
 
+The Forms MCP Server is available as a local MCP server and as a hosted MCP server, both on Umbraco Cloud and self-hosted. For hosted use, see [Set Up a Hosted MCP Server](../../setup-a-hosted-mcp-server/README.md) and [Hosted MCP Setup](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md). For local use, see [Getting started](#getting-started).
+
 {% hint style="info" %}
-The Forms MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix.
+The Forms MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix. Chaining is not turned on for the hosted Forms MCP Server on Umbraco Cloud.
 
 This gives your AI agent access to both Forms and CMS capabilities in a single session. Chaining is useful when you work with forms and content together, such as adding a new form to a content page.
 
@@ -65,10 +67,6 @@ Example use cases:
 **Not recommended for non-developers**
 
 As with the CMS Developer MCP Server, this server exposes powerful, direct access to the Forms Management API. Incorrect commands could unintentionally delete forms, change workflows, or alter submitted entries.
-
-{% hint style="warning" %}
-Do not connect the Forms MCP Server to a production Umbraco environment. Always use a local or isolated development instance.
-{% endhint %}
 
 ## Getting started
 
@@ -134,26 +132,10 @@ Choosing the right tools improves how efficiently the AI communicates with Umbra
 
 For advanced configuration options and environment variable settings, see the [Configuration guide](configuration.md).
 
-#### Never Use Against Production Environments
+#### Personal Data in Submitted Entries
 
-{% hint style="danger" %}
-**Critical: Do not connect the Forms MCP Server to a production Umbraco environment.**
-
-The Forms MCP Server provides powerful, direct access to your Umbraco Forms Management API - and, through chaining, to the CMS Management API as well. Misconfigurations or misunderstood commands can cause immediate and potentially destructive damage to forms, workflows, submitted entries, or content.
-
+{% hint style="warning" %}
 Submitted entries often contain personal data. Any entry that the AI agent reads is sent to the AI tool as part of the conversation.
-
-**Always use the Forms MCP Server with:**
-
-* Local development instances only
-* Isolated staging or test environments
-* Environments where data loss or corruption would not impact live users or business operations
-
-**Never connect to:**
-
-* Production websites
-* Live client sites
-* Any environment where forms, entries, or configuration changes could affect real users
 {% endhint %}
 
 ## Working with the MCP Server

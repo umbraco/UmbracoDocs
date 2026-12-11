@@ -8,8 +8,10 @@ The Automate [MCP Server](../../../concepts/model-context-protocol.md#mcp-server
 
 Like the [CMS Developer MCP Server](../cms-developer-mcp/README.md), this MCP Server acts as a secure gateway between your Umbraco installation and MCP-compatible AI environments. These include Claude (Desktop or Code), Cursor, and GitHub Copilot. The server talks directly to the Umbraco Automate Management API, the same API layer that powers the Automation section of the backoffice.
 
+The Automate MCP Server is available as a local MCP server and as a hosted MCP server, both on Umbraco Cloud and self-hosted. For hosted use, see [Set Up a Hosted MCP Server](../../setup-a-hosted-mcp-server/README.md) and [Hosted MCP Setup](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md). For local use, see [Getting started](#getting-started).
+
 {% hint style="info" %}
-The Automate MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix.
+The Automate MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix. Chaining is not turned on for the hosted Automate MCP Server on Umbraco Cloud.
 
 This gives your AI agent access to both Automate and CMS capabilities in a single session. Chaining is useful when automations work with content, such as looking up the documents or Document Types that a trigger or step refers to.
 
@@ -18,11 +20,7 @@ See [Configuration Options](configuration.md#cms-mcp-server-chaining) to learn m
 
 ## Requirements
 
-{% hint style="warning" %}
-There is no release of this MCP Server for Umbraco 19 yet. Until one is available, this article describes the Umbraco 18 line. The Umbraco 18 line is not built for Umbraco 19, and its [version check](configuration.md#version-check) warns when it connects to an Umbraco 19 site.
-{% endhint %}
-
-* An Umbraco 18 installation with **Umbraco Automate** 18 installed
+* An Umbraco 19 installation with **Umbraco Automate** 19 installed
 * An [API User](https://docs.umbraco.com/umbraco-cms/fundamentals/data/users/api-users) with access to the **Automation** section, and to **Content** (or other sections) if you plan to use the chained CMS tools
 * `Node.js` 22 (22.23.4 or later), 24 (24.22.1 or later), or 26.12.1 or later. Earlier releases have a known [security vulnerability](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases).
 
@@ -33,22 +31,16 @@ The Automate MCP Server has a separate release line for each Umbraco major versi
 | Umbraco | Umbraco Automate | Package |
 | --- | --- | --- |
 | 17 | 17.x | `@umbraco-automate/mcp@lts-17` |
-| 18 | 18.x | `@umbraco-automate/mcp` |
-| 19 | 19.x | Not yet available |
+| 18 | 18.x | `@umbraco-automate/mcp@18` |
+| 19 | 19.x | `@umbraco-automate/mcp` |
 
 The package was previously published as `@umbraco-automate/mcp-dev`. If your MCP client configuration still uses the old name, change it to the package in the table.
 
-There is no Umbraco 19 line yet, so this article covers the Umbraco 18 line. For an Umbraco 17 site, install `@umbraco-automate/mcp@lts-17` and follow the Umbraco 17 version of this documentation.
+This article covers the Umbraco 19 line. For an Umbraco 17 or 18 site, install the package from the table and follow the documentation for that version.
 
 When the server starts, it checks the Umbraco version of the connected instance. If the major version does not match, the first tool call returns a warning instead of running. See [Configuration Options](configuration.md#version-check) for details.
 
-Some features were added in later 18.x minor releases. On an older release, the tools refuse those features with a message, or fall back to an alternative:
-
-| Feature | Minimum Umbraco Automate version | On older versions |
-| --- | --- | --- |
-| `done` output on While, ForEach, and Parallel steps | 18.3 | `connect-automation-steps` refuses the `done` outcome. Connect steps to the `body` output instead. |
-| Webhook URLs reported by Umbraco | 18.4 | `get-automation-webhook-url` builds the URL from `UMBRACO_BASE_URL` and adds a note. |
-| `supportsManualRun` on triggers | 18.4 | `list-catalogue-triggers` leaves the field out. |
+All Umbraco Automate 19.x releases are supported.
 
 ## Intended audience
 
@@ -66,10 +58,6 @@ Example use cases:
 **Not recommended for non-developers**
 
 As with the CMS Developer MCP Server, this server exposes powerful, direct access to the Automate Management API. Incorrect commands could unintentionally publish automations, start runs with real side effects, or delete automations and their run history.
-
-{% hint style="warning" %}
-Do not connect the Automate MCP Server to a production Umbraco environment. Always use a local or isolated development instance.
-{% endhint %}
 
 ## Getting started
 
@@ -135,26 +123,10 @@ Choosing the right tools improves how efficiently the AI communicates with Umbra
 
 For advanced configuration options and environment variable settings, see the [Configuration guide](configuration.md).
 
-#### Never Use Against Production Environments
+#### Automations Run for Real
 
-{% hint style="danger" %}
-**Critical: Do not connect the Automate MCP Server to a production Umbraco environment.**
-
-The Automate MCP Server provides powerful, direct access to your Umbraco Automate Management API - and, through chaining, to the CMS Management API as well. Misconfigurations or misunderstood commands can cause immediate and potentially destructive damage to automations, run history, connections, or content.
-
+{% hint style="warning" %}
 Triggering or publishing an automation runs its steps for real. Steps that use connections can reach external services, even from a test environment.
-
-**Always use the Automate MCP Server with:**
-
-* Local development instances only
-* Isolated staging or test environments
-* Environments where data loss or corruption would not impact live users or business operations
-
-**Never connect to:**
-
-* Production websites
-* Live client sites
-* Any environment where automations, runs, or configuration changes could affect real users
 {% endhint %}
 
 ## Building an Automation

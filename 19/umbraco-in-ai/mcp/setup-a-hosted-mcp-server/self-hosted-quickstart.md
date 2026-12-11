@@ -4,12 +4,21 @@ description: Deploy any Umbraco MCP server — pre-built or your own — to your
 
 # Self-Hosted Quick Start
 
-This guide deploys an Umbraco MCP server to your own Cloudflare account and connects it to your Umbraco site. It works for any Umbraco MCP Worker — a pre-built Editor or Developer MCP server, or a custom server you've built yourself.
+This guide deploys an Umbraco MCP server to your own Cloudflare account and connects it to your Umbraco site. It works for any Umbraco MCP Worker, including a custom server you've built yourself. The pre-built servers are the CMS Editor, CMS Developer, Automate, Engage, and Forms MCP servers.
 
-It uses the Editor MCP as the running example.
+It uses the CMS Editor MCP as the running example.
 
 {% hint style="info" %}
-Deploying the Developer MCP instead? Clone [`umbraco/Umbraco-CMS-MCP-Dev`](https://github.com/umbraco/Umbraco-CMS-MCP-Dev) in step 1 and use a different `ClientId` in step 5. Deploying your own custom MCP server? Clone your own repository in step 1 instead — everything else here still applies.
+Deploying a different Umbraco MCP server? Clone its repository in step 1, and use a different `ClientId` in steps 3 and 5:
+
+* CMS Developer MCP: [`umbraco/Umbraco-CMS-MCP-Dev`](https://github.com/umbraco/Umbraco-CMS-MCP-Dev)
+* Automate MCP: [`umbraco/Umbraco-Automate-MCP-Dev`](https://github.com/umbraco/Umbraco-Automate-MCP-Dev)
+* Engage MCP: [`umbraco/Umbraco-Engage-MCP-Dev`](https://github.com/umbraco/Umbraco-Engage-MCP-Dev)
+* Forms MCP: [`umbraco/Umbraco-Forms-MCP-Dev`](https://github.com/umbraco/Umbraco-Forms-MCP-Dev)
+
+The Automate, Engage, and Forms MCP servers also need their product installed on your Umbraco site.
+
+Deploying your own custom MCP server? Clone your own repository in step 1 instead. Everything else here still applies.
 {% endhint %}
 
 ## Prerequisites
