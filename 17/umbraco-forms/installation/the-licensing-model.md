@@ -2,14 +2,14 @@
 
 Umbraco Forms is a commercial product. You can run Umbraco Forms unrestricted locally without the need for a license. Running Umbraco Forms in the public domain will require a valid license.
 
-Version 16 supports both the one-off purchase and (in 16.1+) subscription license.
+Umbraco Forms is available through a subscription-based license.
 
 ## How does it work?
 
 Licenses are sold per domain and will also work on all subdomains. With every license, you will be able to configure two development/testing domains.
 
 {% hint style="info" %}
-The licenses are not bound to a specific product version. They will work for all versions of the related product, but version 17+ will only be available through a subscription-based license (see [announcement](https://github.com/umbraco/Announcements/issues/25)).
+Umbraco Forms 17 and later supports only subscription licenses. One-off license files (`.lic`) are not supported. If you have a one-off license, [migrate to a subscription license](https://umbraco.com/licenses/migrate-forms) before you upgrade. For more information, see the [announcement](https://github.com/umbraco/Announcements/issues/25).
 {% endhint %}
 
 Let's say that you have a license configured for your domain, `mysite.com`, and you've configured two development domains, `devdomain.com` and `devdomain2.com`.
@@ -73,10 +73,6 @@ The free changes apply as long as you stay within the included allowance:
 To update your domains, visit the [Umbraco Forms](https://umbraco.com/products/add-ons/forms/) page or contact [Umbraco Support](mailto:support@umbraco.com).
 
 If you need more domains than your license includes, you can purchase additional domains. For more information, see [Add additional domains](#add-additional-domains).
-
-{% hint style="info" %}
-This policy applies to subscription-based licenses only. For one-off licenses, payment is required to make changes to existing domains.
-{% endhint %}
 
 ### Add additional domains
 
