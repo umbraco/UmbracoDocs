@@ -43,19 +43,19 @@ Use the [Vercel Skills CLI](https://github.com/vercel-labs/skills) with the `-a`
 
 ```bash
 # For Cursor
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v17/main --skill '*' -a cursor
 
 # For GitHub Copilot
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a github-copilot
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v17/main --skill '*' -a github-copilot
 
 # For Windsurf
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a windsurf
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v17/main --skill '*' -a windsurf
 ```
 
 You can also install specific skills instead of all of them:
 
 ```bash
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill umbraco-dashboard --skill umbraco-tree -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v17/main --skill umbraco-dashboard --skill umbraco-tree -a cursor
 ```
 
 {% hint style="warning" %}
