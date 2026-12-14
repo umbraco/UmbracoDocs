@@ -343,13 +343,13 @@ site:
               key: space-52
               title: 18.latest
               path: 18.latest
+              default: true
               content:
                 directory: ./18/umbraco-search
             - type: space
               key: space-24
               title: 17.latest (LTS)
               path: 17.latest
-              default: true
               content:
                 directory: ./17/umbraco-search
         - type: section-group
