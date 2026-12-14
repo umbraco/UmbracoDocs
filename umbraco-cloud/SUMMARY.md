@@ -168,6 +168,7 @@
 ## Release Notes
 
 * [Overview 2026](release-notes/overview-2026/README.md)
+  * [December 2026](release-notes/overview-2026/2026-12-releasenotes.md)
   * [October 2026](release-notes/overview-2026/2026-10-releasenotes.md)
   * [September 2026](release-notes/overview-2026/2026-09-releasenotes.md)
   * [August 2026](release-notes/overview-2026/2026-08-releasenotes.md)

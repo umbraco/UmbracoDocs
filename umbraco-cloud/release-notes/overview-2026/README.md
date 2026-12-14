@@ -6,6 +6,10 @@ description: Get an overview of the release notes for each month in 2026.
 
 Each item is prefixed with the date (DD/MM) it was added to the release notes. Use the dates to match a change in behaviour on your project with a release.
 
+## [December 2026](2026-12-releasenotes.md)
+
+* [14/12] - **Sign in to Kudu with Umbraco ID** - Opening Kudu in a browser now signs you in with Umbraco ID instead of a separate username and password. Git, CLI tools, and CI/CD pipelines are not affected.
+
 ## [October 2026](2026-10-releasenotes.md)
 
 * [16/10] - **Hosting resources overview** - A new **Resources** page lists every hosting resource in your project, with its environment, region, state, and tier.
