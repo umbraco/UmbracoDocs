@@ -398,6 +398,13 @@ site:
                   path: 17.latest
                   content:
                     directory: ./17/umbraco-commerce-ai
+                - type: space
+                  key: space-51
+                  title: 19.latest
+                  path: 19.latest
+                  draft: true
+                  content:
+                    directory: ./umbraco-commerce-ai/19.latest
     - type: section-group
       key: section-group-2
       title: Community & Project
