@@ -21,7 +21,7 @@ Give every package a version from your Umbraco major. Without a version, `dotnet
 
 {% code title="Terminal" %}
 ```bash
-dotnet add package Umbraco.Commerce.AI --version 17.0.0-beta1
+dotnet add package Umbraco.Commerce.AI --version 17.0.0
 dotnet add package Umbraco.AI --version 17.8.2
 dotnet add package Umbraco.AI.Agent.Copilot.Workspace --version 17.3.3
 dotnet add package Umbraco.AI.Anthropic --version 17.1.5

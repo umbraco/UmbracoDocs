@@ -10,9 +10,7 @@ Umbraco Commerce AI adds Commerce-specific tools to the Umbraco AI Copilot. A st
 
 Umbraco Commerce AI is **read-only**. The Copilot can look at your store data, but it cannot change orders, prices, stock, discounts, or settings.
 
-{% hint style="warning" %}
-Umbraco Commerce AI is in beta. Tool names, arguments, and result shapes can change between beta releases. Don't build integrations on them yet.
-
+{% hint style="info" %}
 Report problems and missing features on the [Umbraco Commerce issue tracker](https://github.com/umbraco/Umbraco.Commerce.Issues/issues). Include the tool name, the question you asked, and your Umbraco, Umbraco Commerce, and Umbraco Commerce AI versions.
 {% endhint %}
 
@@ -38,7 +36,7 @@ Umbraco Commerce AI follows the Umbraco major version. For Umbraco 17, you need:
 
 | Requirement                          | Version                 |
 | ------------------------------------ | ----------------------- |
-| `Umbraco.Commerce.AI`                | `17.0.0-beta1`          |
+| `Umbraco.Commerce.AI`                | 17.0.0 or later on 17.x |
 | Umbraco Commerce                     | 17.3.0 or later on 17.x |
 | `Umbraco.AI`                         | 17.8.2 or later on 17.x |
 | `Umbraco.AI.Agent.Copilot.Workspace` | 17.3.3 or later on 17.x |
