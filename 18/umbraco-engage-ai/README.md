@@ -22,7 +22,7 @@ It also adds an Engage knowledge set, which gives the Copilot background on Enga
 
 * **Plain-language marketing questions.** Skip the dashboard: ask things like "Which campaign is giving us the best return right now?"
 * **Explains, not only reports.** Dedicated tools explain what a segment, goal, or persona means and how it's scored, rather than only naming what it is.
-* **Works from either Copilot surface.** The same agent and tools answer from the Copilot sidebar and from Copilot Workspace. See [Asking Engage Questions](using-umbraco-engage-ai/asking-engage-questions.md).
+* **Works from either Copilot surface.** The same agent and read tools answer from the Copilot sidebar and from Copilot Workspace. The write tools run only in Copilot Workspace. See [Asking Engage Questions](using-umbraco-engage-ai/asking-engage-questions.md).
 * **Configurable, not fixed.** The agent's Instructions, AI Profile (model), and any attached Context resources shape tone and behavior. None of the answer format is hardcoded into Umbraco Engage AI itself.
 
 ## Packages

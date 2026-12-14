@@ -20,6 +20,7 @@ The write tools only create items. They don't edit or delete anything in Engage.
 * `Umbraco.AI.Agent.Startup` 17.2.0 or later.
 * Umbraco CMS 17.5.0 or later.
 * An agent with the **Engage Write** permission enabled. In the **AI** section, open the agent, go to the **Governance** tab, and enable **Engage Write** under **Allowed Tool Scopes**. See [Installation](installation.md) for the agent setup.
+* The `Umbraco.AI.Agent.Copilot.Workspace` package, with the agent available in Copilot Workspace. The Copilot sidebar does not offer the write tools. See [Where to run the write tools](#where-to-run-the-write-tools).
 * A signed-in backoffice user with access to the Engage section and the Engage permission each tool needs. See [Permissions and license](#permissions-and-license).
 
 ## The tools
@@ -34,7 +35,7 @@ The write tools only create items. They don't edit or delete anything in Engage.
 | `engage_create_segment`          | A segment from device, browser, location, session, time, member, or visited-page rules | Unused. Visitors see no difference until a personalization uses the segment. |
 | `engage_create_traffic_filter`   | A traffic filter that blocks matching visits from analytics              | Inactive. Analytics keeps recording matching visits until you switch the filter on.       |
 
-None of the seven tools asks for approval before it saves. Approval is for changes that go live for visitors or cannot be undone. You can remove each of these items again in Engage.
+Umbraco.AI can pause a tool call and ask you to approve it in the chat before it runs. None of the seven write tools asks for this approval. Each item starts switched off or unused, and you can remove it again in Engage.
 
 ## Preview before the item is saved
 
