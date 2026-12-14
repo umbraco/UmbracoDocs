@@ -341,8 +341,8 @@ site:
           children:
             - type: space
               key: space-24
-              title: 17.search.latest (LTS)
-              path: 17.search.latest-lts
+              title: 17.latest (LTS)
+              path: 17.latest
               default: true
               content:
                 directory: ./17/umbraco-search
@@ -352,7 +352,7 @@ site:
               path: 18.latest
               draft: true
               content:
-                directory: ./umbraco-search/18.latest
+                directory: ./18/umbraco-search
         - type: section-group
           key: section-group-5
           title: AI Add-ons
