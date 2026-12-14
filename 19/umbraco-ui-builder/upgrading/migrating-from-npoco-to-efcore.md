@@ -107,7 +107,8 @@ The EF Core repository handles these cases the same way as the NPoco repository.
 * On SQL Server, `DateTime` values are read back as UTC.
 * On SQL Server, a `decimal` property without a configured precision keeps the precision of its value.
 * A collection on the Umbraco database joins the ambient Umbraco scope and rolls back with it.
-* To commit a collection on its own, call `DisableUmbracoScopeSharing()` on its configuration.
+
+To commit a collection on its own, call `DisableUmbracoScopeSharing()` on its configuration.
 
 For more information, see the [Data Types](../advanced/efcore-repositories.md#data-types) section and the [Transactions and the Umbraco Scope](../collections/the-basics.md#transactions-and-the-umbraco-scope) section.
 
@@ -141,12 +142,6 @@ Repeat the test in each environment before you deploy to production.
 
 ## Step 10: Prepare for Umbraco UI Builder 21
 
-These items are scheduled for removal in Umbraco UI Builder 21. Remove your dependencies on them once your collections run on EF Core:
-
-* The NPoco repository and the `UseEFCore` setting.
-* The NPoco attributes on your models. Keep the .NET data annotations.
-* `SqlQueryBuildingNotification`, `SqlQueryBuiltNotification`, and `DatabaseCreatedNotification`.
-* `IDatabaseFactory` and `IUIBuilderDbContextAccessor`.
-* The obsolete `EFCoreRepository` constructor that takes a `UIBuilderDbContext`.
+NPoco-related APIs are scheduled for removal in Umbraco UI Builder 21. Once your collections run on EF Core, remove your dependencies on them. For the list, see the [Entity Framework Core is the default repository](version-specific.md#entity-framework-core-is-the-default-repository) section of the upgrade notes.
 
 Custom tables created with NPoco migrations also need to move. Create new tables with EF Core migrations. For the setup, see [Creating Custom Database Tables with Entity Framework](https://docs.umbraco.com/umbraco-cms/extend-your-project/tutorials/getting-started-with-entity-framework-core).
