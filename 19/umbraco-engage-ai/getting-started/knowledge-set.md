@@ -29,7 +29,7 @@ The knowledge set holds concepts only. Your site's own figures still come from t
 
 In the Umbraco backoffice, go to the **AI** section > **Knowledge Sets**. **Umbraco Engage** is listed with its four topics. It is read-only, because the text ships with the package.
 
-[[PLACEHOLDER: screenshot of AI > Knowledge Sets showing Umbraco Engage, if approved]]
+![The Knowledge Sets list in the AI section, showing Umbraco Engage with four topics](../.gitbook/assets/ai-knowledge-sets-list.png)
 
 ## Knowledge set and Contexts
 
