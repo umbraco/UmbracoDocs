@@ -8,10 +8,6 @@ description: >-
 
 Umbraco Engage AI ships seven write tools, grouped under the **Engage Write** permission. An agent granted this permission can create campaign groups, customer journeys, goals, persona groups, personalizations, segments, and traffic filters. Every item starts switched off or unused, so no visitor is affected until you switch it on or use it in Engage.
 
-{% hint style="info" %}
-Write tools are available from Umbraco Engage AI 19.0.
-{% endhint %}
-
 The write tools only create items. They don't edit or delete anything in Engage.
 
 ## Requirements
