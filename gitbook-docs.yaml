@@ -346,6 +346,13 @@ site:
               default: true
               content:
                 directory: ./17/umbraco-search
+            - type: space
+              key: space-52
+              title: 18.latest
+              path: 18.latest
+              draft: true
+              content:
+                directory: ./umbraco-search/18.latest
         - type: section-group
           key: section-group-5
           title: AI Add-ons
@@ -362,13 +369,13 @@ site:
                   key: space-37
                   title: 19.latest
                   path: 19.latest
+                  default: true
                   content:
                     directory: ./19/umbraco-engage-ai
                 - type: space
                   key: space-50
                   title: 18.latest
                   path: 18.latest
-                  default: true
                   content:
                     directory: ./18/umbraco-engage-ai
                 - type: space
