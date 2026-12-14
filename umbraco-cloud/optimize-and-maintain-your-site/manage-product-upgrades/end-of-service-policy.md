@@ -16,21 +16,27 @@ Projects on Standard-Term Support (STS) versions follow the same principle: they
 
 ## 2. After the XLTS Period Ends
 
-When the XLTS coverage period for an Umbraco version ends, all projects on that version are **automatically moved from shared to dedicated hosting**.
+When the XLTS coverage period for an Umbraco version ends, projects on that version can no longer run on shared hosting. They **must move to dedicated resources**.
 
 This is done to ensure that unsupported software does not affect the shared hosting environment.
 
-Projects can continue operating on dedicated resources for **12 months** from the end of the XLTS period.
+* **You start the move yourself.** Umbraco does not move projects automatically, because moving restarts the site. Start the move from the project page in the Umbraco Cloud Portal at a time that suits you.
+* **Dedicated Resources charges start on this date**, whether or not the project has moved.
+* Each project is charged at the lowest Dedicated Resources tier available for its Umbraco Cloud plan. You can choose a higher tier if the project needs more capacity.
+* Projects can continue operating on dedicated resources for **12 months** from the end of the XLTS period.
+* **Moving to dedicated resources does not extend the End-of-Service date.** This also applies to projects that already run on dedicated resources.
+
+Before moving, check your project configuration. Pay particular attention to external services that use IP allowlisting, as the outgoing IP address may change.
 
 ## 3. End-of-Service
 
-After the 12-month grace period on dedicated hosting:
+After 12 months on dedicated resources:
 
 * Hosting for that Umbraco version **is discontinued**.
-* Projects that have not been upgraded or migrated to a supported version will **stop working**.
-* Data and files will be accessible for an additional **30 days after End-of-Service**. 
+* Projects that have not been upgraded or migrated to a supported version are **taken offline**.
+* You have **30 days after End-of-Service** to retrieve data and files. After that, they are scheduled for permanent deletion.
 
-To avoid downtime, customers are encouraged to upgrade or migrate to a supported version well in advance of this date.
+To avoid downtime and Dedicated Resources charges, upgrade or migrate to a supported version before the end of the XLTS period.
 
 ## Example Timeline
 
@@ -38,14 +44,14 @@ To avoid downtime, customers are encouraged to upgrade or migrate to a supported
 |-----------------|---------------------------------------------------|--------------------|
 | LTS             | Full support and updates                          | Until EOL          |
 | XLTS            | Hosting continues, patches require XLTS contract  | Up to 24 months    |
-| Post-XLTS       | Projects moved to dedicated hosting               | 12 months          |
-| End-of-Service  | Hosting discontinued                              | -       
+| Post-XLTS       | Projects must run on dedicated resources (charged) | 12 months         |
+| End-of-Service  | Hosting discontinued, 30 days to retrieve data    | -       
 
 **Example dates (Umbraco 13):**
 
 * EOL: December 14, 2026
 * XLTS ends: December 14, 2028
-* Projects move to dedicated hosting: December 14, 2028
+* Dedicated Resources charges start: December 14, 2028
 * Hosting ends: December 14, 2029
 
 Subsequent Standard-term Support (STS) versions are subject to the same End-of-Service date as the preceding LTS version. This means that Umbraco 14, 15, and 16 will be End-of-Service on December 14, 2029.
@@ -60,8 +66,8 @@ By defining a clear process and timeline, every customer and partner can plan up
 
 * Hosting continues after EOL for the duration of the XLTS period.
 * Security and compliance patches are available only with an XLTS contract.
-* After XLTS ends, projects move to dedicated hosting for 12 months.
-* Hosting ends after the grace period unless the project is upgraded.
+* After XLTS ends, projects must move to dedicated resources, and Dedicated Resources charges apply, for 12 months. You start the move yourself.
+* Hosting ends after those 12 months unless the project is upgraded. Moving to dedicated resources does not extend this date.
 * Clear notifications are sent before every stage of the lifecycle.
 
 <sup>1</sup> Information and availability on Extended Long-term support for Umbraco can be found on [umbraco.com](https://umbraco.com/products/knowledge-center/long-term-support-and-end-of-life/xlts/).
@@ -99,3 +105,4 @@ By defining a clear process and timeline, every customer and partner can plan up
 | Umbraco 9      | September 28, 2021    | STS          | December 16, 2022      | *LTS Only*            | February 24, 2028              |
 | **Umbraco 8**  | **February 26, 2019** | **N/A**      | **February 24, 2025**  | **February 24, 2027** | **February 24, 2028**          |
 | **Umbraco 7**  | **November 21, 2013** | **N/A**      | **September 30, 2023** | **January 1, 2027**   | **January 1, 2028**            |
+
