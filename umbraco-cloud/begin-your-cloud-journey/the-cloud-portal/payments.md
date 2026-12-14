@@ -119,7 +119,7 @@ Umbraco Cloud creates the invoice on the 1st of each month. The invoice has two 
 
 From 1 January 2027, Dedicated Resources are billed per hour of use. You pay the hourly price for each hour that Dedicated Resources are enabled on the project.
 
-The Cloud Portal shows the monthly price and the hourly price of each dedicated option. The invoice shows the total for the hours you used, so the amount depends on the number of hours in the month. For example, the Small option costs €0.43 per hour in 2027. A month of 31 days (744 hours) costs €319.92.
+The Cloud Portal shows the monthly price and the hourly price of each dedicated option. The invoice shows the total for the hours you used, so the amount depends on the number of hours in the month. For example, at a price of €0.50 per hour, a month of 31 days (744 hours) costs €372, and a month of 30 days (720 hours) costs €360. These are example prices.
 
 If you scale to another dedicated option, you pay the hours on each option at the hourly price of that option.
 
@@ -137,15 +137,15 @@ The usage period ends on the 25th so that all usage data is ready when Umbraco C
 
 ### The first invoices with hourly billing
 
-* The invoice of 1 January 2027 shows Dedicated Resources with a price of 0, because the hours are billed after use.
+* The invoice of 1 January 2027 shows Dedicated Resources with a price of €0 because the hours are billed after use.
 * The invoice of 1 February 2027 bills the hours from 1 to 25 January 2027.
 * The invoice of 1 March 2027 bills the hours from 26 January to 25 February 2027.
 
 ### What an hourly line shows
 
-Each hourly line shows the number of hours, the price per hour, and the number of days Dedicated Resources were enabled. 
-If the project was not on Dedicated Resources for the entire usage period, the invoice has one line for each continuous set of days.
+Hourly lines for Dedicated Resources and Redis Cache show the same information: the number of hours, the price per hour, and the first and last day of use.
+If Dedicated Resources or Redis Cache were not enabled for the entire usage period, the invoice has one line for each continuous set of days.
 
 ### When you delete a project
 
-When you delete a project, Umbraco Cloud bills the hours up to the day of deletion. The hours are on the invoice for the usage period that includes the day of deletion.
+When you delete a project, Umbraco Cloud bills the hours of Dedicated Resources and Redis Cache up to the day of deletion. The hours are on the invoice for the usage period that includes the day of deletion.
