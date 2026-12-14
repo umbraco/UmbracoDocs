@@ -90,5 +90,3 @@ An agent that is only on the Copilot sidebar can answer Engage questions but can
 Each item records the backoffice user who asked for it and when.
 
 Every write tool call also adds one entry to the Umbraco log. The entry names the tool, the signed-in user, the item, and the outcome. Refused, cancelled, and failed calls are logged too. To find the entries, search for `Engage copilot write` in **Settings** > **Log Viewer**.
-
-[[PLACEHOLDER: confirm the audit-trail wording]]
