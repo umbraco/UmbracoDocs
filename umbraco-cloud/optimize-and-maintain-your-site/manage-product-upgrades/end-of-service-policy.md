@@ -72,8 +72,9 @@ By defining a clear process and timeline, every customer and partner can plan up
 
 | Version       | Release date           | Release Type | End-of-Life           | End of XLTS           | End-of-Service (Umbraco Cloud) |
 |---------------|------------------------|--------------|-----------------------|-----------------------|--------------------------------|
+| Umbraco 19     | December 10, 2026     | STS          | December 10, 2027     | *LTS Only*            | November 27, 2031              |
+| Umbraco 18     | June 25, 2026         | STS          | June 25, 2027         | *LTS Only*            | November 27, 2031              |
 | **Umbraco 17** | **November 27, 2025** | **LTS**      | **November 27, 2028** | **November 27, 2030** | **November 27, 2031**          |
-| **Umbraco 13** | **December 14, 2023** | **LTS**      | **December 14, 2026** | **December 14, 2028** | **December 14, 2029**          |
 
 
 ### Upcoming releases
@@ -82,14 +83,13 @@ By defining a clear process and timeline, every customer and partner can plan up
 |----------------|----------------------|--------------|----------------------|----------------------|--------------------------------|
 | **Umbraco 21** | **December 9, 2027** | **LTS**      | **December 9, 2030** | **December 9, 2032** | **December 9, 2033**           |
 | Umbraco 20     | June 24, 2027        | STS          | June 24, 2028        | *LTS Only*           | November 27, 2031              |
-| Umbraco 19     | December 10, 2026    | STS          | December 10, 2027    | *LTS Only*           | November 27, 2031              |
-| Umbraco 18     | June 25, 2026        | STS          | June 25, 2027        | *LTS Only*           | November 27, 2031              |
 
 
 ### End-of-life
 
 | Version        | Release date          | Release Type | End-of-Life            | End of XLTS           | End-of-Service (Umbraco Cloud) |
 |----------------|-----------------------|--------------|------------------------|-----------------------|--------------------------------|
+| **Umbraco 13** | **December 14, 2023** | **LTS**      | **December 14, 2026**  | **December 14, 2028** | **December 14, 2029**          |
 | Umbraco 16     | June 12, 2025         | STS          | June 12, 2026          | *LTS Only*            | December 14, 2029              |
 | Umbraco 15     | November 14, 2024     | STS          | November 14, 2025      | *LTS Only*            | December 14, 2029              |
 | Umbraco 14     | May 30, 2024          | STS          | May 30, 2025           | *LTS Only*            | December 14, 2029              |
@@ -99,4 +99,3 @@ By defining a clear process and timeline, every customer and partner can plan up
 | Umbraco 9      | September 28, 2021    | STS          | December 16, 2022      | *LTS Only*            | February 24, 2028              |
 | **Umbraco 8**  | **February 26, 2019** | **N/A**      | **February 24, 2025**  | **February 24, 2027** | **February 24, 2028**          |
 | **Umbraco 7**  | **November 21, 2013** | **N/A**      | **September 30, 2023** | **January 1, 2027**   | **January 1, 2028**            |
-
