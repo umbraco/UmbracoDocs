@@ -4,7 +4,7 @@ description: The full set of tools Umbraco Engage AI makes available to a Copilo
 
 # Tools
 
-Umbraco Engage AI ships these read-only tools, grouped under the **Engage Read** permission. An agent granted this permission can query Engage's campaigns, segments, goals, personas, customer journeys, performance figures, traffic, and A/B tests. It cannot create, edit, or delete anything in Engage.
+Umbraco Engage AI ships these read-only tools, grouped under the **Engage Read** permission. An agent granted this permission can query Engage's campaigns, segments, goals, personas, customer journeys, performance figures, traffic, and A/B tests. The read tools cannot create, edit, or delete anything in Engage. To let an agent create Engage items, see [Write Tools](write-tools.md).
 
 | Tool                              | Category    | Answers questions like                                                                        |
 | --------------------------------- | ----------- | --------------------------------------------------------------------------------------------- |
@@ -27,3 +27,18 @@ Umbraco Engage AI ships these read-only tools, grouped under the **Engage Read**
 | `engage_get_ab_tests`             | A/B Testing | "Should I end any of my running tests yet, or keep waiting for more data?"                    |
 
 The **Discovery** tools list what's configured. The **Performance** and **Traffic** tools report figures. The **Explain** tools answer "what does this mean and how is it scored" rather than only "what is it". All of them are available from either Copilot surface (see [Asking Engage Questions](../using-umbraco-engage-ai/asking-engage-questions.md)). The agent needs the **Engage Read** permission and must be attached to that surface.
+
+## License
+
+{% hint style="info" %}
+The license check on read tools is available from Umbraco Engage AI 18.1.
+{% endhint %}
+
+Each read tool needs the Engage license features its data comes from. If the site's Engage license is missing one, the tool returns no data. It says which features the license includes and which read tools still work on it.
+
+| License features             | Tools                                                                                                                                                                         |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Analytics                    | `engage_get_summary`, `engage_get_goals`, `engage_explain_goal`, `engage_get_goal_performance`, `engage_get_top_pages`, `engage_get_top_entry_pages`, `engage_get_top_traffic_sources` |
+| Personalization              | `engage_get_campaigns`, `engage_get_segments`, `engage_get_personas`, `engage_get_customer_journeys`                                                                         |
+| Analytics and Personalization | `engage_get_campaign_performance`, `engage_get_segment_performance`, `engage_explain_segment`, `engage_explain_persona`, `engage_explain_customer_journey`                  |
+| A/B testing                  | `engage_get_ab_tests`                                                                                                                                                         |
