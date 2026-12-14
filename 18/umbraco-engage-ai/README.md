@@ -16,6 +16,8 @@ Umbraco Engage AI reports and explains your Engage data. With the **Engage Write
 
 With Umbraco Engage AI installed, the Engage section is registered as Copilot-compatible, the same mechanism the Content and Media sections use. A set of Engage-specific tools becomes available to any agent granted access to them. See the full [Tools](getting-started/tools.md) reference for what each one answers.
 
+It also adds an Engage knowledge set, which gives the Copilot background on Engage concepts such as goals, segments, and UTM campaigns. See [Knowledge Set](getting-started/knowledge-set.md).
+
 ## Key features
 
 * **Plain-language marketing questions.** Skip the dashboard: ask things like "Which campaign is giving us the best return right now?"
@@ -36,5 +38,6 @@ With Umbraco Engage AI installed, the Engage section is registered as Copilot-co
 * [Installation](getting-started/installation.md). Install the packages and set up an agent.
 * [Tools](getting-started/tools.md). The full list of tools and what each one answers.
 * [Write Tools](getting-started/write-tools.md). The tools that create Engage items, and what each item starts as.
+* [Knowledge Set](getting-started/knowledge-set.md). The built-in background on Engage concepts.
 * [Asking Engage Questions](using-umbraco-engage-ai/asking-engage-questions.md). Example prompts, from either Copilot surface.
 * [Example: A Marketer Agent](using-umbraco-engage-ai/example-marketer-agent.md). Profile, instructions, context, and a guardrail, put together as one configuration to copy.

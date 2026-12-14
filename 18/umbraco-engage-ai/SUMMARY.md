@@ -8,6 +8,7 @@
 * [Installation](getting-started/installation.md)
 * [Tools](getting-started/tools.md)
 * [Write Tools](getting-started/write-tools.md)
+* [Knowledge Set](getting-started/knowledge-set.md)
 
 ## Using Umbraco Engage AI
 

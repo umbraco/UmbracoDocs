@@ -24,6 +24,11 @@ This article summarizes the changes in each version of Umbraco Engage AI. Versio
 * The A/B tests tool needs only A/B testing. Without Analytics, it leaves out each test's goal name.
 * The summary tool needs only Analytics. Without Personalization, it leaves out the top campaign.
 
+**Copilot**
+
+* An Engage knowledge set gives the Copilot background on Engage concepts: goals, segments, and UTM campaigns. It needs no setup. See [Knowledge Set](getting-started/knowledge-set.md).
+* In the Engage section, the Copilot sidebar button shows on item editors that open as a page.
+
 **Version requirements**
 
 * `Umbraco.AI.Agent.Startup` 18.2.0 or later.
