@@ -360,11 +360,11 @@ site:
               children:
                 - type: space
                   key: space-37
-                  title: 19.latest (RC)
+                  title: 19.latest
                   path: 19.latest
                   draft: true
                   content:
-                    directory: ./umbraco-engage-ai/19.latest-rc
+                    directory: ./19/umbraco-engage-ai
                 - type: space
                   key: space-50
                   title: 18.latest
