@@ -6,7 +6,7 @@ description: >-
 
 # Asking Engage Questions
 
-Umbraco Engage AI's tools answer the same way whether you ask from the Copilot sidebar or from Copilot Workspace. Pick whichever surface fits how you work.
+Umbraco Engage AI's read tools answer the same way whether you ask from the Copilot sidebar or from Copilot Workspace. Pick whichever surface fits how you work. The write tools run only in Copilot Workspace. See [Where to run the write tools](../getting-started/write-tools.md#where-to-run-the-write-tools).
 
 In the Engage section, the Copilot sidebar button shows on item editors that open as a page. It does not show on lists, dashboards, or editors that open in a modal. Use Copilot Workspace for those.
 
