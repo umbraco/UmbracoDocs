@@ -352,6 +352,13 @@ site:
               path: 17.latest
               content:
                 directory: ./17/umbraco-search
+            - type: space
+              key: space-53
+              title: Test site space
+              path: test-site-space
+              draft: true
+              content:
+                directory: ./umbraco-search/test-site-space
         - type: section-group
           key: section-group-5
           title: AI Add-ons
