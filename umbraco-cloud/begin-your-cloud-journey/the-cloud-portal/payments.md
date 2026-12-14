@@ -119,7 +119,14 @@ Umbraco Cloud creates the invoice on the 1st of each month. The invoice has two 
 
 From 1 January 2027, Dedicated Resources are billed per hour of use. You pay the hourly price for each hour that Dedicated Resources are enabled on the project.
 
-The Cloud Portal shows the monthly price and the hourly price of each dedicated option. The invoice shows the total for the hours you used, so the amount depends on the number of hours in the month. For example, at a price of €0.50 per hour, a month of 31 days (744 hours) costs €372, and a month of 30 days (720 hours) costs €360. These are example prices.
+The Cloud Portal shows the monthly price and the hourly price of each dedicated option. You can also find the prices on the [Umbraco Cloud scaling](https://umbraco.com/products/umbraco-cloud/umbraco-cloud-scaling) page.
+
+The invoice shows the total for the hours you used, so the amount depends on the number of hours in the month. For example, if an option costs €0.50 per hour:
+
+* A month of 31 days (744 hours) costs €372.
+* A month of 30 days (720 hours) costs €360.
+
+The price in this example is not a real price.
 
 If you scale to another dedicated option, you pay the hours on each option at the hourly price of that option.
 
@@ -143,7 +150,12 @@ The usage period ends on the 25th so that all usage data is ready when Umbraco C
 
 ### What an hourly line shows
 
-Hourly lines for Dedicated Resources and Redis Cache show the same information: the number of hours, the price per hour, and the first and last day of use.
+Each hourly line for Dedicated Resources or Redis Cache shows:
+
+* The number of hours.
+* The price per hour.
+* The first and last day of use.
+
 If Dedicated Resources or Redis Cache were not enabled for the entire usage period, the invoice has one line for each continuous set of days.
 
 ### When you delete a project
