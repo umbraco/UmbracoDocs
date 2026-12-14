@@ -17,6 +17,11 @@ First release of Umbraco Engage AI for Umbraco 19.
 * The read-only Engage tools let a Copilot agent answer questions about analytics, goals, segments, personas, customer journeys, campaigns, and A/B tests. See [Tools](getting-started/tools.md).
 * A read tool checks that the site's Engage license includes the feature its data comes from: Analytics, Personalization, or A/B testing. If the feature is missing, the tool returns no data and says which read tools still work on that license.
 
+**Copilot**
+
+* An Engage knowledge set gives the Copilot background on Engage concepts: goals, segments, and UTM campaigns. It needs no setup. See [Knowledge Set](getting-started/knowledge-set.md).
+* In the Engage section, the Copilot sidebar button shows on item editors that open as a page.
+
 **Write tools**
 
 * Seven write tools let a Copilot agent create campaign groups, customer journeys, goals, persona groups, personalizations, segments, and traffic filters. Each item starts switched off or unused. See [Write Tools](getting-started/write-tools.md).
