@@ -66,7 +66,7 @@ Packages for Umbraco 14 and up are eligible by default, even if the equivalent p
 
 Back, by popular demand, we will also be rewarding contributions that are either low-code and more importantly: no-code!
 
-Eligible contributions according to [the Hacktoberfest guidelines](https://hacktoberfest.com/about/#low-or-non-code) include:
+Eligible contributions according to the Hacktoberfest guidelines include:
 
 * Verifying documentation
 * Copy editing
@@ -101,7 +101,7 @@ And the good news is: yes, you will be able to earn Umbraco swag, proportionate 
 
 ## How we judge a Hacktoberfest-eligible contribution
 
-We use [the Hacktoberfest participation rules](https://hacktoberfest.com/participation/) to qualify, so any contributions that do not follow these standards will also not count towards Umbraco swag. These rules are to ensure we get quality contributions and that the right efforts get rewarded 🙌
+We use the Hacktoberfest participation rules to qualify, so any contributions that do not follow these standards will also not count towards Umbraco swag. These rules are to ensure we get quality contributions and that the right efforts get rewarded 🙌
 
 If you’re contributing to one of the open-source Umbraco Packages, check [the Packages Hacktoberfest guidelines](https://github.com/umbraco/Umbraco.Packages/tree/main/Hacktoberfest) to learn more about how a contribution is marked as "swag-eligible".
 

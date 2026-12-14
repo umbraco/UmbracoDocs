@@ -1,22 +1,35 @@
 # Content Approval Settings
 
-When working with Umbraco Workflow, you can handle the content approval settings directly in the Backoffice from the **Settings** section. 
+When working with Umbraco Workflow, you can handle the content approval settings directly in the backoffice from the **Settings** section.
 
 * [General settings](#general-settings)
-* [New node approval flow](#new-node-approval-flow)
-* [Document Type approval flows](#document-type-approval-flows)
-* [Exclude nodes](#exclude-nodes)
-* [Notification Settings](#notifications-settings)
+* [Configuration](#configuration)
+  * [New node approval flow](#new-node-approval-flow)
+  * [Document Type approval flows](#document-type-approval-flows)
+  * [Conditional stages](#conditional-stages)
+  * [Exclude nodes](#exclude-nodes)
+* [Notifications settings](#notifications-settings)
 * [Email templates](#email-templates)
 
-![Workflow settings](../.gitbook/assets/workflow-settings-v14.png)
+To open the content approval settings:
+
+1. Go to the **Settings** section.
+2. Expand **Workflow** in the **Advanced** group.
+3. Select **Content approvals**.
+
+The settings are split across the **General**, **Configuration**, and **Notifications** tabs.
+
+{% hint style="info" %}
+The Workflow settings are available only to users with access to the **Settings** section. If any settings are hidden or read-only, a message will be displayed at the top of the tab. Settings are hidden or made read-only in `appsettings.json`. For more information, see the [Configuration](configuration.md) article.
+{% endhint %}
+
+![Workflow settings](../.gitbook/assets/workflow-content-approvals.png)
 
 ## General Settings
 
-You can configure the **General** Settings from the **Content Approvals** menu in the **Settings** section. The following settings are available:
+The **General** tab contains the following settings:
 
-![General settings](../.gitbook/assets/workflow-settings-v14.png)
-
+* **Administrators** - The users who are Workflow administrators. Workflow administrators have full control over workflow approvals and can act on tasks outside their approval group membership.
 * **Flow type** - Determines the approval flow progress. These options manage how the Change Author is included in the workflow:
   * **Explicit** - All steps of the workflow must be completed, and all users will be notified of tasks (including the Change Author).
   * **Implicit** - All steps where the original Change Author is _not_ a member of the group must be completed. Steps where the original Change Author is a member of the approving group will be completed automatically and noted in the workflow history as not required.
@@ -28,6 +41,10 @@ You can configure the **General** Settings from the **Content Approvals** menu i
 * **Rejection resets approvals** - When true, and the approval threshold is Most or All, rejecting a task resets the previous approvals for the workflow stage.
 * **Allow configuring approval threshold** - Enables setting the approval threshold for any stage of a workflow (on a content node or Document Type).
 * **Lock active content** - Determines how the content in a workflow should be managed. Set to `true` or `false` depending on whether the approval group responsible for the active workflow step should make modifications to the content. Content is locked after the first approval in the workflow - until then, the content can be edited as normal.
+* **Lock scheduled content** - Determines whether content can be edited while a scheduled publish is pending. Locked content cannot be edited until the scheduled release date has passed. Workflow administrators can release the lock.
+  * **None** - Scheduled content is not locked. This is the default.
+  * **Workflow** - Content scheduled through a workflow approval is locked.
+  * **All** - All scheduled content is locked, including schedules not created by Workflow.
 * **Administrators can edit** - Set to true to allow administrators to edit content at any stage of the workflow, ensuring flexibility and control over the content approval process.
 * **Mandatory comments** - Set to true to require comments when approving workflows. Comments are always required when submitting changes for approval, and are always optional for admin users.
 * **Allow attachments** - Provide an attachment (such as a supporting document or enable referencing a media item) when initiating a workflow. This feature is useful when a workflow requires supporting documentation.
@@ -36,113 +53,115 @@ You can configure the **General** Settings from the **Content Approvals** menu i
 * **Extend permissions** - Determines if Umbraco Workflow should extend or replace the users' save and publish permissions. The default behavior is to replace the users' permissions.
 * **Require publish for initiate** - Determines the minimum user permission for initiating a workflow process. The default (false) behaviour requires the user have permission to update the entity. When true, the user must have permission to publish the entity to be able to submit for workflow approval. This setting was added in 17.3.4, defaulting to the legacy behaviour (requiring update permission only).
 
+Click **Save** to apply changes on the **General** tab.
+
+## Configuration
+
+The **Configuration** tab contains the approval flows and excluded nodes. Changes on this tab are saved as soon as you make them. Changing them requires the Workflow **Configuration: Update** user permission.
+
+{% hint style="info" %}
+The **Configuration** tab was added in Umbraco Workflow 17.4.0. In earlier versions, these sections are on the **General** tab.
+{% endhint %}
+
 ### New Node Approval Flow
 
 All new nodes use this workflow for initial publishing. You can add, edit, or remove an approval group to/from the workflow.
 
 To add an approval group to the workflow:
 
-1. Go to the **Workflow** section.
-2. Go to the **General** tab in the **Settings** menu.
-3.  Click **Choose** in the **New node approval flow** section.
+1. Go to the **Configuration** tab.
+2. Click **Choose** in the **New node approval flow** section.
 
-    ![New Node Approval Flow](../.gitbook/assets/new-node-approval-flow-v14.png)
-4.  Select an **approval group** to add to the workflow.
+    ![New Node Approval Flow](../.gitbook/assets/new-node-approval-flow.png)
+3. Select an **approval group** to add to the workflow.
 
-    ![Add Workflow Approval Groups](../.gitbook/assets/add-approval-flow-v14.png)
-5. Click **Submit**.
-6. Click **Save**.
+    ![Add Workflow Approval Groups](../.gitbook/assets/add-approval-flow.png)
+4. Click **Submit**.
 
-When you click on the approval group, you are presented with different configuration options for that group. For more information on the approval group settings, see the [Approval Groups](../workflow-section/approval-groups.md#approval-groups-settings) article.
+To edit an approval group's settings, click **Edit** next to the group. For more information, see the [Approval Groups](../workflow-section/approval-groups.md#approval-groups-settings) article.
 
-To remove an approval group, click **Remove**.
+To remove an approval group, click **Remove** and confirm.
 
 ### Document Type Approval Flows
 
 Configure default workflows that should be applied to all content nodes of the selected Document Type. This feature requires a license.
 
-To add a Document type approval flow:
+To add a Document Type approval flow:
 
-1. Go to the **Workflow** section.
-2. Go to the **General** tab in the **Settings** menu.
-3.  Click **Add document type** in the **Document type approval flows** section.
+1. Go to the **Configuration** tab.
+2. Click **Choose** in the **Document Type approval flows** section.
 
-![Document Type Approval Flows](../.gitbook/assets/doc-type-approval-flows-v14.png)
+![Document Type Approval Flows](../.gitbook/assets/doc-type-approval-flows.png)
 
-4. Select a **Document Type** from the drop-down list.
-5. Select a **Language** from the drop-down list.
-6. Click **Choose** in the **Approval groups**.
+3. Select a **Document Type** and click **Choose**.
+4. Select a **Language** from the drop-down list. This option is shown only for Document Types that vary by culture.
+5. Click **Choose** in the **Approval groups** box and select the approval groups.
+6. [Optional] Click **Add condition** in the **Conditional stages** box to include a stage only when a specific property has changed. This box is shown after you add an approval group.
+
+![Configure Document Type Approval Flow Settings](../.gitbook/assets/add-doc-type-approval-flows-settings.png)
+
 7. Click **Submit**.
-8.  Click **Add condition** to add a condition to the workflow process.
 
-![Configure Document Type Approval Flow Settings](../.gitbook/assets/add-doc-type-approval-flows-settings-v14.png)
+To edit a Document Type approval flow:
 
-9. Click **Submit**.
-10. Click **Save**.
+1. Go to the **Configuration** tab.
+2. Click **Edit** next to the Document Type in the **Document Type approval flows** section.
+3. **Add** or **Remove** approval groups from the current workflow.
+4. Click **Add condition** to add or edit a condition to the workflow process.
+5. Click **Submit**.
 
-To edit a Document type approval flow:
+To remove a Document Type approval flow, click **Remove** next to the Document Type and confirm.
 
-1. Go to the **Workflow** section.
-2. Go to the **General** tab in the **Settings** menu.
-3.  Click the content node in the **Document type approval flows** section.
+### Conditional stages
 
-![Edit Document Type Approval Flow](../.gitbook/assets/edit-doc-type-approval-flows-v14.png)
+A conditional stage is included in the workflow only when a specific property has changed. Each condition reads **Include** [approval group] **when** [property] **has changed**. A stage can have more than one condition.
 
-4. **Add**, **Edit**, or **Remove** approval groups from the current workflow.
-5.  Click **Add condition** to add or edit a condition to the workflow process.
-
-![Configure Document Type Approval Flow](../.gitbook/assets/edit-doc-type-approval-flows-settings-v14.png)
-
-6. Click **Submit**.
-7. Click **Save**.
-
-## Exclude Nodes
+### Exclude Nodes
 
 Nodes and their descendants selected here are excluded from the workflow process and will be published as per the configured Umbraco user permissions. This feature requires a license.
 
 To exclude a node from the workflow process:
 
-1. Go to the **Workflow** section.
-2. Go to the **General** tab in the **Settings** menu.
-3.  Click **Choose** in the **Exclude nodes** section.
+1. Go to the **Configuration** tab.
+2. Click **Choose** in the **Exclude nodes** section.
 
-![Exclude Nodes](../.gitbook/assets/exclude-nodes-v14.png)
+![Exclude Nodes](../.gitbook/assets/exclude-nodes.png)
 
-4.  Select the **Content node** from the Content tree.
+3. Select the **Content node** from the Content tree.
 
-![Select Content Node](../.gitbook/assets/select-content-from-tree-v14.png)
+![Select Content Node](../.gitbook/assets/select-content-from-tree.png)
 
-5. Click **Choose**.
-6. Click **Save**.
+4. Click **Choose**.
 
 ## Notifications Settings
 
 Umbraco Workflow uses Notifications to allow you to configure email notifications for all workflow activities for the backoffice.
 
-From the **Content Approvals** view in the **Settings** section, the **Notifications** tab provides access to the following:
+From **Content Approvals** in the **Settings** section, the **Notifications** tab provides access to the following:
 
 * **Send notifications:** If you wish to send email notifications to approval groups, you can enable it here. If your users are active in the backoffice, email notifications might not be required.
 * **Workflow email:** Provide a sender address for email notifications. This is a mandatory field.
 * **Reminder delay (days):** Set a delay in days for sending reminder emails for outstanding workflow processes. Set to 0 to disable reminder emails.
-* **Edit site URL:** The URL for the editing environment (including schema - http\[s]). This is a mandatory field.
-* **Site URL:** The URL for the public website (including schema - http\[s]). This is a mandatory field.
+* **Edit site URL:** The URL for the editing environment, including the scheme (`http://` or `https://`). This is a mandatory field.
+* **Site URL:** The URL for the public website, including the scheme (`http://` or `https://`). This is a mandatory field.
 * [**Email templates**](#email-templates)**:** Configure which users receive emails for which workflow actions and modify the templates for those emails.
 
-![Notifications tab in the Workflow Section](../.gitbook/assets/Notifications-tab-v14.png)
+![Notifications tab in the Content approvals settings](../.gitbook/assets/notifications-tab.png)
 
 ## Notifications Overview
 
-Notification emails use HTML templates, which render information from the `HtmlEmailModel` type, which lives in the `Umbraco.Workflow.Core.Models.Email` namespace. While it is possible to modify the email templates from the backoffice, we recommend making changes via an Integrated Development Environment (IDE) of your choice.
+Notification emails use HTML templates, which render information from the `HtmlEmailModel` type, which lives in the `Umbraco.Workflow.Core.Email.Models` namespace. While it is possible to modify the email templates from the backoffice, you should make changes via an Integrated Development Environment (IDE) of your choice.
 
 The `HtmlEmailModel` contains the following fields:
 
 | Fields        | Data Type                 | Description                                                                                                       |
 | ------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| WorkflowType  | WorkflowType              | An `enum` value containing either 1 or 2 for Publish and Unpublish, respectively.                                  |
-| ScheduledDate | DateTime                  | If a scheduled date exists for the workflow, it is found here.                                                    |
+| WorkflowType  | WorkflowType              | An `enum` value containing either 1 or 2 for Publish and Unpublish, respectively.                                 |
+| ReleaseDate   | DateTime                  | If a scheduled release date exists for the workflow, it is found here.                                            |
+| ExpireDate    | DateTime                  | If a scheduled expiry date exists for the workflow, it is found here.                                             |
 | Summary       | IHtmlString               | A pre-generated representation of the current workflow state.                                                     |
-| CurrentTask   | WorkflowTaskViewModel     | The view model data for the current workflow task. Contains a lot of useful data, best explored via Intellisense. |
-| Instance      | WorkflowInstanceViewModel | The view model data for the current workflow. Best explored via Intellisense.                                     |
+| CurrentTask   | WorkflowTaskViewModel     | The view model data for the current workflow task. Contains a lot of useful data, best explored via IntelliSense. |
+| Instance      | WorkflowInstanceViewModel | The view model data for the current workflow. Best explored via IntelliSense.                                     |
 
 The `HtmlEmailBase` contains the following fields:
 
@@ -150,7 +169,8 @@ The `HtmlEmailBase` contains the following fields:
 | ------------ | -------------- | ---------------------------------------------------------------------------------------------------- |
 | SiteUrl      | string         | The public URL of your site.                                                                         |
 | NodeName     | string         | The name of the node from the current workflow.                                                      |
-| Type         | string         | The workflow type, including the scheduled date (if exists).                                          |
+| Type         | string         | The workflow type - 'Publish' or 'Unpublish', localized.                                             |
+| ScheduledDate | string         | A localized description of the release or expiry date, in the recipient's language and time zone. Empty when the workflow is not scheduled. |
 | EmailType    | EmailType      | An `enum` value representing the current email type that relates directly to the workflow task type. |
 | To           | EmailUserModel | The model defining the receiver of the email.                                                        |
 | Email        | string         | The user's email address or a group address (if a group email is being sent).                        |
@@ -176,7 +196,7 @@ It might be useful to notify **All** the participants of completed workflows, bu
 
 ## Reminders Overview
 
-Umbraco Workflow uses a reminder email system to prompt editors to complete the pending workflows. Reminders are sent using Umbraco's internal task scheduler, every 24 hours after an initial delay. For example, setting the **Reminder delay (days)** value to 2 in the Workflow **Settings** section will allow pending workflows to sit for 2 days. After that, reminder emails will be sent every 24 hours to all members of the group assigned to the pending workflow task.
+Umbraco Workflow uses a reminder email system to prompt editors to complete the pending workflows. Reminders are sent using Umbraco's internal task scheduler, every 24 hours after an initial delay. For example, setting the **Reminder delay (days)** value to 2 on the **Notifications** tab will allow pending workflows to sit for 2 days. After that, reminder emails will be sent every 24 hours to all members of the group assigned to the pending workflow task.
 
 The emails use a similar model to the notification emails, also inheriting from `HtmlEmailBase`. In addition to the inherited fields, `HtmlReminderEmailModel` includes:
 
@@ -187,54 +207,91 @@ The emails use a similar model to the notification emails, also inheriting from 
 
 ## Email Templates
 
-All email templates are fully localized where translations exist. You can edit the email templates in the Backoffice or in your IDE. By default, Umbraco Workflow's email templates are available in the default language.
+Umbraco Workflow ships the following email templates. They are compiled into the Workflow package, so emails render without any template files on disk.
 
-## Creating an Email Template
+| Template                                  | Email                                         |
+| ----------------------------------------- | --------------------------------------------- |
+| `ApprovalRequest.cshtml`                  | Workflow approval request                     |
+| `ApprovalRejection.cshtml`                | Workflow approval rejected                    |
+| `ApprovedAndCompleted.cshtml`             | Workflow approved and completed               |
+| `ApprovedAndCompletedForScheduler.cshtml` | Workflow approved and completed for scheduler |
+| `WorkflowCancelled.cshtml`                | Workflow cancelled                            |
+| `WorkflowErrored.cshtml`                  | Workflow error                                |
+| `Reminder.cshtml`                         | Workflow overdue reminder                     |
+| `ContentReview.cshtml`                    | Content review reminder                       |
 
-If you wish to have one or more email templates for different languages, you will need to place all the email templates into the `~/Views/Partials/workflow/email/` folder.
+To get a copy of the templates to customize, go to **Content approvals** > **Notifications** in the **Settings** section and select **Install email templates**. Workflow copies the templates to `~/Views/Partials/workflow/email/`. The option is not available in `Production` mode, and is hidden once all the templates are on disk. Keep the file names unchanged: Workflow finds each template by its name.
 
-To add templates for other languages:
+Text in the templates is localized when the email is rendered, in the recipient's language, using `@Model.Localize("key")`. One template serves every language.
 
-1. Go to the `~/Views/Partials/workflow/email` folder.
-2. Copy the required template and paste it into the same folder.
-3. Append the culture code to the file name, prefixed with an underscore.
+Dates and times in the emails are shown in the recipient's time zone. Workflow records a user's time zone from their browser each time they load the backoffice, so it reflects where they last used it. Emails sent to a group address, and to users with no recorded time zone, are sent in UTC.
 
-For example:
+## Customizing an Email Template
 
-* **Default approval request template:** `~/Views/Partials/workflow/email/ApprovalRequest.cshtml`
-* **Danish approval request template:** `~/Views/Partials/workflow/email/ApprovalRequest_da-DK.cshtml`
+Razor templates must be compiled before they can render. The shipped templates are compiled into the Workflow package, and your copy replaces one only if something compiles it. Which copy is used depends on the site's runtime mode:
+
+| Runtime mode                  | Your copy is used when                                                                                                                                                                             |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BackofficeDevelopment`       | The file on disk differs from the shipped template. Changes apply without restarting the site. Requires Umbraco Workflow 17.5.2 or later and the `Umbraco.Cms.DevelopmentMode.Backoffice` package. |
+| `Development` or `Production` | The template was part of your project when the site was built.                                                                                                                                    |
+
+### Deploying Customized Templates to Production
+
+`Production` mode compiles views only at build and publish time, so customized templates must be part of the build.
+
+1. In your local environment, select **Install email templates** to copy the templates to `~/Views/Partials/workflow/email/`.
+2. Edit the templates you want to change.
+3. Add only the templates you changed to source control. Every template in your project is compiled into your site and replaces the shipped version, including a copy you have not changed. Workflow does not update that copy when you upgrade, so it keeps rendering the version it was copied from.
+4. Make sure views are compiled at build time by removing the following properties from your `.csproj` file:
+
+    ```xml
+    <RazorCompileOnBuild>false</RazorCompileOnBuild>
+    <RazorCompileOnPublish>false</RazorCompileOnPublish>
+    ```
+
+    This is already required for `Production` mode, and is not compatible with the `InMemoryAuto` Models Builder mode. For more information, see the [Runtime Modes](https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes) article.
+5. Build, publish, and deploy the site.
+
+If a template on disk does not compile, Workflow renders the version shipped in the package instead and logs the error. To find templates that fail to compile, go to **Settings** > **Health Check** > **Workflow** > **Email Templates**. The check reports each failing template with the compiler message. It also reports culture-specific templates.
+
+{% hint style="info" %}
+Upgrading Workflow does not update the templates on disk. A copy installed by an earlier release keeps rendering as it is.
+
+Workflow never overwrites a template on disk. To get the current version of a template, delete your copy locally and select **Install email templates**. Then reapply any changes.
+{% endhint %}
+
+### Culture-Specific Templates
+
+Templates named with a culture suffix, such as `ApprovalRequest_da-DK.cshtml`, are still used for recipients whose language differs from the site's default language. Templates are localized at render time, so culture-specific templates are no longer needed. Remove them unless the wording must differ from the translation.
 
 ## Sample Email Template
 
-Below is an example of the `ApprovalRequest.cshtml` email template from the `~/Views/Partials/workflow/email/` folder:
+Below is an excerpt of the shipped `ApprovalRequest.cshtml` template:
 
 ```csharp
-@model Umbraco.Workflow.Core.Models.Email.HtmlEmailModel
-
-@*
-    Refer to the documentation for Email templates for a full rundown on the available fields
-    or (better option), edit the template in Visual Studio where Intellisense will save you
-*@
+@model Umbraco.Workflow.Core.Email.Models.HtmlEmailModel
+@addTagHelper *, Umbraco.Workflow.Core
 
 <!DOCTYPE html>
 
-<html>
+<html lang="@Model.To.Language">
 <head>
-    <!-- will be used as the email subject line -->
-    <title>Workflow: Approval request</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    @* the title is used as the email subject line *@
+    <uw-head title="@Model.Localize("emailApprovalRequestSubject")"></uw-head>
 </head>
 <body>
     <div>
-        <h1>Hello @Model.To.Name,</h1>
-        <p>Please review the following page for @Model.Type.ToLower() approval:</p>
+        <p>@Model.Localize("emailGreeting", Model.To.Name)</p>
+        <p>@Model.Localize("emailApprovalRequestIntro", Model.Type.ToLower(), Model.ScheduledDate)</p>
         <ul>
             <li>
                 <a href="@(Model.CurrentTask?.BackofficeUrl)">@(Model.CurrentTask?.Node?.Name)</a>
             </li>
         </ul>
+
+        @* approval buttons omitted - see the full template *@
+
+        @Model.Summary
     </div>
 </body>
 </html>

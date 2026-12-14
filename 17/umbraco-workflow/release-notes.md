@@ -16,6 +16,58 @@ Check the [Version Specific Upgrade Notes](upgrading/version-specific.md) articl
 
 This section contains the release notes for Umbraco Workflow 17, including all changes for this version.
 
+### [17.6.2](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.6.2) (December 10 2026)
+
+* Fixes the external approval page showing a "Page Not Found" message in the content preview on headless sites. The new `ExternalApprovalPreviewUrlProviderAlias` setting selects a URL provider, and the approval page shows the external preview URL from that provider. Refer to the [External Approval](getting-started/external-approval.md#content-preview) article for details [#204](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/204).
+* Fixes **View differences**, the segment selector, and the preview environments menu failing on the external approval page. These features required a Backoffice login, which a reviewer using the approval link does not have.
+* The segment selector on the external approval page lists only the segments the content has values for. The preview environments menu shows the selected environment in the approval page instead of opening a new tab.
+* The constructor of `ExternalApprovalController` has changed. The previous constructor is obsolete and is removed in Workflow 19. The `Complete` action has moved to the new `CompleteExternalApprovalController`, with no change to the URL.
+* Fixes the comment field in the approval request dialog not letting the last character be deleted [#205](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/205).
+* The approval request dialog no longer shows a validation message on a mandatory field before the field has been edited. The submit button is disabled while a mandatory field is empty.
+* Fixes the approval request dialog not opening for Release Sets. The submit button in the dialog for a Release Set is labeled **Request approval**.
+* Fixes the items and tasks in a Release Set not showing on Umbraco CMS 17.8 and later.
+* While a Release Set is in a workflow, the Release Set workspace shows the **Workflow detail** button and hides **Save** and **Save and publish**. The preview, differences, and attachment actions are not shown in the workflow detail for a Release Set, as they do not apply to Release Sets.
+* A new Release Set can't be saved until it has a name. **Save and publish** is hidden until the Release Set has been saved.
+* Workflow lists show the name of the Release Set for a Release Set workflow, and link to the Release Set instead of the document workspace.
+
+### [17.6.1](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.6.1) (November 30 2026)
+
+* Rejecting a change opened the "assign to" dialog missing the author's name. The dialog also opened when there was no earlier approval stage to choose from, such as in a single-stage workflow, where a reject should go straight back to the author. Both came from the reject action never learning which task was current, due to the Workflow manager context not resolving [#200](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/200).
+* Approving the last stage of a workflow briefly showed the no-permission alert in place of the action buttons, as the modal closed. The actions panel no longer modifies its content if there is no active task, so the modal closes without the message appearing [#201](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/201).
+
+### [17.6.0](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.6.0) (November 17 2026)
+
+* Fixes the scheduled date, status, and type text in workflow emails showing a raw localization key, such as `[scheduledforat]`. The key appeared when the recipient's culture had no translation. The text now falls back to the default culture [#197](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/197).
+* Fixes a request that sets only an **Unpublish on** date being labeled as a scheduled publish in the workflow detail panel and the workflow history. The label now describes an unpublish. When both dates are set, the request is still described as a scheduled publish [#198](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/198).
+* Resolves security advisory [GHSA-vw5g-jmgg-hw78](https://github.com/umbraco/Umbraco.Workflow.Issues/security/advisories/GHSA-vw5g-jmgg-hw78).
+* Resolves security advisory [GHSA-7457-w8c8-jh29](https://github.com/umbraco/Umbraco.Workflow.Issues/security/advisories/GHSA-7457-w8c8-jh29).
+
+### [17.6.0-rc1](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.6.0-rc1) (October 29 2026)
+
+#### Adds Excel export of workflow history
+
+The workflow history and active workflows views now export to Excel (`.xlsx`) instead of CSV. The workbook contains two sheets:
+
+* **Workflows** - one row per workflow task.
+* **Property Changes** - one row per changed property, culture, and segment, linked to the Workflows sheet by workflow key.
+
+The existing CSV export endpoint is unchanged.
+
+#### Email dates shown in the recipient's time zone
+
+Dates in workflow emails, including scheduled publish dates and content review due dates, are now shown in the recipient's time zone. The time zone is stored when the user signs in to the backoffice. When no time zone has been stored for a recipient, the server time zone is used [#189](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/189).
+
+{% hint style="warning" %}
+Email templates that have been customized are not updated automatically. To show dates in the recipient's time zone, update the customized templates to format dates with `Model.FormatDateTime(date, format, culture)` or `Model.FormatDate(date, format, culture)`, instead of calling `ToString` on the date. The `ApprovalRequest` template also passes `Model.ScheduledDate` as an extra argument to `emailApprovalRequestIntro`. Compare your copies with the templates shipped in `Umbraco.Workflow.StaticAssets/Views/Partials/workflow/email`.
+{% endhint %}
+
+#### Bug fixes and other changes
+
+* Fixes customized email templates in `Views/Partials/workflow/email` being ignored when running in `BackOffice` development mode.
+* Renders the template shipped with Workflow when a customized copy on disk fails to compile, instead of failing to send the email. The compilation error is logged.
+* Extends the Email Templates health check to report customized templates that fail to compile.
+* Fixes content-type approval configuration for one culture being applied to all other cultures. The configuration now resolves for the requested culture, falling back to the default culture.
+
 ### [17.5.4](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.5.4) (October 13 2026)
 
 #### Adds separate Request publish and Request unpublish actions

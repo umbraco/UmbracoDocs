@@ -16,6 +16,25 @@ If you are upgrading to a new major version, you can find information about the 
 
 This section contains the release notes for Umbraco Forms 13 including all changes for this version.
 
+### 13.9.14 (December 8th 2026)
+* Save a form submission as a new entry unless editable form submissions are switched on, so a submission can't overwrite an existing entry [GHSA-phvp-fhpw-5hc4](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-phvp-fhpw-5hc4)
+* Reject form submissions that aren't sent as form content, so they can't skip field validation and CAPTCHA checks [GHSA-r2vx-gp65-vx47](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-r2vx-gp65-vx47)
+* Stop a form submission from changing the form's scripts and stylesheets, and use the default theme for an invalid theme name [GHSA-2p5c-6rmc-gwqw](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-2p5c-6rmc-gwqw)
+* Multi-page Forms: Read only the fields of the page being submitted, and keep the validated values of earlier pages [GHSA-2p5c-6rmc-gwqw](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-2p5c-6rmc-gwqw)
+* Enforce the **Manage Workflows** permission on the server, so users without it can't change a form's workflows or read their settings [GHSA-x276-j9r5-rmjw](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-x276-j9r5-rmjw)
+* Entries: Retry only a workflow that is active and has already run for the entry
+
+{% hint style="warning" %}
+This release changes some existing behaviour:
+
+* Users without the **Manage Workflows** permission see the value of every workflow setting as `••••••••`, in the form designer and in form exports. When they save or import a form, its stored workflows are kept. A form they create gets the default workflows.
+* Forms must be submitted as form content (`application/x-www-form-urlencoded` or `multipart/form-data`). Other requests to submit a form get a `400 Bad Request` response.
+* A submission for an existing entry creates a new entry, unless [`AllowEditableFormSubmissions`](developer/configuration/README.md#alloweditableformsubmissions) is switched on.
+{% endhint %}
+
+### 13.9.13 (November 12th 2026)
+* Date Picker: Update the moment library used by the date picker to 2.31.0 [GHSA-4p3w-j4w9-5jqw](https://github.com/advisories/GHSA-4p3w-j4w9-5jqw)
+
 ### 13.9.12 (October 27th 2026)
 * Restrict the file types **Save as an XML file** can write and the templates **Send email with template (Razor)** can render [GHSA-6mm6-h9v6-mjmp](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-6mm6-h9v6-mjmp)
 * Enforce form-level access and start folder checks on entries, entry exports, and form and folder operations [GHSA-56r2-v3fp-wj6h](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-56r2-v3fp-wj6h)

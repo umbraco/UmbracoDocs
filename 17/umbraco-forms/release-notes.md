@@ -18,6 +18,136 @@ If you are upgrading to a new major version, you can find information about the 
 
 This section contains the release notes for Umbraco Forms 17 including all changes for this version.
 
+### [17.8.0-rc](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F17.8.0) (December 10th 2026)
+
+#### Workflow settings checked when a form is saved
+
+Saving a form now refuses workflow settings that make the workflow fail on every submission. The workflow editor also checks the settings when you submit a workflow. If a setting is refused, the editor stays open and names the setting to change.
+
+The new checks are:
+
+* Email workflows: **Sender Email** must be an email address, or blank to use the address from your Umbraco configuration. A `[…]` placeholder, such as `[#senderEmail]`, is still accepted. A sender taken from the submission, such as `{email}`, is refused, because it lets a visitor choose the From address [#1825](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1825)
+* Post to URL, Post as XML and Slack workflows: the URL must be a full `http://` or `https://` address. A URL containing a placeholder is still accepted, except for the Slack **Webhook URL** [#1830](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1830)
+* Post as XML workflow: **Method** is now mandatory [#1830](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1830)
+
+An existing Send email or Send XSLT email workflow with a sender taken from the submission, such as `{email}`, keeps sending. The next save of its form is refused until the sender is changed.
+
+#### Other
+
+* Record Index: Remove a field's values from the records index for existing entries when the field is made sensitive or deleted. Before, the values stayed until the index was rebuilt. The form's records are re-indexed in the background. If the log reports that the re-index failed, rebuild the records index from the **Examine Management** dashboard
+* Form Design: Wrap long field captions and condition summaries in the **Design** view, and show each field's alias on its own line [#1815](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1815)
+* Workflows: Ignore empty entries in a Change Record State workflow's **Words**, so a trailing comma no longer matches every entry [#1830](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1830)
+* Management API: Validate workflow settings with the same checks as form save, and name the refused settings in the error's `detail` [#1825](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1825)
+* Multi-page Forms: Skip an advanced validation rule that uses a field on another page, so the rule no longer stops **Next** from working [#1839](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1839)
+* Date Picker: Store a date typed into the field. Before, the entry was saved without a date unless one was picked from the calendar [#1840](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1840)
+* Themes: Scroll to and focus a mandatory Single Choice or Multiple Choice field that is left empty when the form is submitted [#1841](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1841)
+* Form Design: Save a form with a field alias containing `æ`, `ø` or `å`, as long as the alias is unchanged [#1843](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1843)
+* Forms Dashboard: Search forms by name on the server again, so search results are paged correctly and no page is empty [#1844](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1844)
+* Form Templates: Read the workflow settings of a template exported from Forms 14 or later. Before, creating a form from it failed [#1846](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1846)
+* Form Templates: Add a template's **On Reject** workflows to the new form, instead of dropping them [#1846](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1846)
+* Backoffice: Show the message from a notification handler that cancels a save, instead of only a cross on the **Save** button [#1847](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1847)
+* Entries: Show **This value is hidden.** for a sensitive value withheld from the user, instead of `[isSensitiveValue]` [#1848](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1848)
+* Entries: Leave withheld sensitive values out of the editable fields when editing an entry, so saving can't overwrite the stored value [#1848](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1848)
+* Record Storage: On SQLite, stop submitting, approving, rejecting or deleting an entry from hanging and then failing with "database is locked" while workflows run. The operation now holds the database write lock until its workflows finish. A slow workflow, such as sending email or posting to a URL, delays other writes until then. SQL Server is unaffected [#1820](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1820)
+
+{% hint style="warning" %}
+This release changes some existing behaviour. Check the [Workflow settings checked when a form is saved](upgrading/version-specific.md#workflow-settings-checked-when-a-form-is-saved) section of the Version Specific Upgrade Notes article before upgrading.
+{% endhint %}
+
+### 17.7.2 (December 8th 2026)
+
+* Save a form submission as a new entry unless editable form submissions are switched on, so a submission can't overwrite an existing entry [GHSA-phvp-fhpw-5hc4](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-phvp-fhpw-5hc4)
+* Reject form submissions that aren't sent as form content, so they can't skip field validation and CAPTCHA checks [GHSA-r2vx-gp65-vx47](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-r2vx-gp65-vx47)
+* Stop a form submission from changing the form's scripts and stylesheets, and use the default theme for an invalid theme name [GHSA-2p5c-6rmc-gwqw](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-2p5c-6rmc-gwqw)
+* Multi-page Forms: Read only the fields of the page being submitted, and keep the validated values of earlier pages [GHSA-2p5c-6rmc-gwqw](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-2p5c-6rmc-gwqw)
+* Enforce the **Manage Workflows** permission on the server, so users without it can't change a form's workflows or read their settings [GHSA-x276-j9r5-rmjw](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-x276-j9r5-rmjw)
+* Entries: Retry only a workflow that is active and has already run for the entry
+
+{% hint style="warning" %}
+This release changes some existing behaviour:
+
+* Users without the **Manage Workflows** permission see the value of every workflow setting as `••••••••`, in the form designer and in form exports. When they save or import a form, its stored workflows are kept. A form they create gets the default workflows.
+* Forms must be submitted as form content (`application/x-www-form-urlencoded` or `multipart/form-data`). Other requests to submit a form get a `400 Bad Request` response.
+* A submission for an existing entry creates a new entry, unless [`AllowEditableFormSubmissions`](developer/configuration/README.md#alloweditableformsubmissions) is switched on.
+{% endhint %}
+
+### [17.7.1](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F17.7.1) (November 19th 2026)
+
+* Sidebar Navigation: Load every user in the Forms Security tree, instead of stopping at the first 100 [#1828](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1828)
+* Provider Settings: Keep the stored value of a setting hidden by [`SettingsCustomization`](developer/configuration/README.md#settingscustomization) when its workflow or other provider is saved [#1829](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1829)
+* Export: Show a custom export type's own name and description when it has no translation [#1833](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1833)
+* Field Settings: Show the new type's setting values after switching a field's type [#1834](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1834)
+* Prevalue Sources: Show the configured default values when creating a prevalue source [#1834](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1834)
+* Workflows: Pass settings with a .NET type other than string, such as a toggle, to the Razor email template as text [#1836](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1836)
+
+### [17.7.0](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F17.7.0) (November 12th 2026)
+
+#### Consent details for the Data Consent field
+
+The Data Consent field has a new optional **Consent details** setting. It holds formatted text shown under the checkbox, such as a link to your privacy policy. The **Accept Copy** setting is now labelled **Consent text**.
+
+For more information, see the [Field Types](editor/creating-a-form/fieldtypes/README.md) article and discussion [#1508](https://github.com/umbraco/Umbraco.Forms.Issues/discussions/1508).
+
+#### Content Security Policy nonce on Forms scripts
+
+Forms now adds a nonce to the script tags it renders, including the reCAPTCHA v2 script. The scripts then run on a site with a nonce-based Content Security Policy (CSP).
+
+External script and stylesheet URLs are now rendered as registered, without the Forms version.
+
+For more information, see the [Content Security Policy nonce](developer/rendering-scripts.md#content-security-policy-nonce) section of the Rendering Forms Scripts article and discussion [#1554](https://github.com/umbraco/Umbraco.Forms.Issues/discussions/1554).
+
+#### Recycle bin notifications
+
+Moving a form or folder to the recycle bin, or restoring it, now publishes notifications that custom code can handle. There are eight: a cancelable notification before each operation and one after it, for forms and for folders.
+
+Forms also refreshes its cache on all servers when a form or folder is moved to the recycle bin or restored.
+
+For more information, see the [Recycle bin notifications](developer/extending/adding-an-event-handler.md#recycle-bin-notifications) section of the notification handler article and issue [#1803](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1803).
+
+#### Other
+
+* Multi-page Forms: Show the captions of prevalue answers given on earlier pages in workflow emails, instead of their stored values [#1821](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1821)
+* Field Types: Show field type names and descriptions in the backoffice user's language [#1819](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1819)
+* Date Picker: Update the moment library used by the date picker to 2.31.0 [GHSA-4p3w-j4w9-5jqw](https://github.com/advisories/GHSA-4p3w-j4w9-5jqw)
+* All items detailed under release candidates for 17.7.0.
+
+{% hint style="warning" %}
+This release changes some existing behaviour. Check these sections of the Version Specific Upgrade Notes article before upgrading:
+
+* [Data Consent field in custom themes](upgrading/version-specific.md#data-consent-field-in-custom-themes)
+* [Placeholder values in HTML settings](upgrading/version-specific.md#placeholder-values-in-html-settings)
+* [Content Security Policy nonce on Forms scripts](upgrading/version-specific.md#content-security-policy-nonce-on-forms-scripts)
+{% endhint %}
+
+### 17.7.0-rc2 (November 5th 2026)
+
+The changes below are the ones made since `17.7.0-rc`. For everything else in this release, see the `17.7.0-rc` notes.
+
+* Form Design: Show the **On Approve** and **On Reject** workflows in the workflow summary [#1814](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1814)
+* Workflows: Keep the run order of a stage's workflows distinct after a workflow is moved to that stage from another one
+* Data Retention: Fill in the configured default number of days, instead of 365, when a form stops retaining records forever [#1817](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1817)
+* Recycle Bin: Keep folders that hold a user's or user group's start folder when emptying the recycle bin, instead of failing. A message says how many were kept. For details, see the [Recycle Bin](editor/managing-forms/recycle-bin.md#folders-kept-because-they-hold-a-start-folder) article
+* Recycle Bin: Hide the recycle bin from users with start folders
+* Security: Show missing and trashed start folders in the start folder picker
+* Security: Refuse a missing start folder when saving a user's or user group's Forms security, instead of saving part of the change
+* Security: Security fix for start folders
+* Pickers: Clear a mandatory picker's validation error once a value is picked inside a block, so the block can be updated again. This covers the Form Picker (Single and Multiple), Theme Picker, Folder Picker and Form Details Picker, which now also block **Create** while empty [#1818](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1818)
+* Theme Picker: Show a "Choose a theme" placeholder when no theme is picked, instead of looking as if the first theme was chosen
+* Folder Picker: Keep the picked folders when a content property is saved. Values saved by earlier versions can't be recovered and now load as an empty selection
+
+### [17.7.0-rc](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F17.7.0) (October 29th 2026)
+
+* Delivery API: Return the full rich text element tree, instead of an empty root, when `RichTextOutputAsJson` is enabled [#1779](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1779)
+* Delivery API: Encode placeholder values inserted into an HTML submit message, as the Razor theme already does
+* Form Templates: Apply the configured form defaults, such as data retention and the default stylesheet setting, to forms created from a template [#1817](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1817)
+* Form Import: Keep a form's original creator and creation date when importing over an existing form
+* Copy Form: Require a name for the copied form
+* Copy Form: Treat a name for the copied form that contains only whitespace as empty, so the copy gets the usual generated name
+* Recycle Bin: Return an error when restoring a form or folder that isn't in the recycle bin, instead of renaming it
+* Forms Dashboard: Refresh the list of forms after a form is copied, moved, or moved to the recycle bin
+* Themes: Encode the page captions and summary caption shown in the multi-page paging details
+* Management API: Return a 404 status code, instead of a 500, when scaffolding a form from a template that doesn't exist
+
 ### 17.6.2 (October 27th 2026)
 * Restrict the file types **Save as an XML file** can write and the templates **Send email with template (Razor)** can render [GHSA-6mm6-h9v6-mjmp](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-6mm6-h9v6-mjmp)
 * Enforce form-level access and start folder checks on entries, entry exports, and form and folder operations [GHSA-56r2-v3fp-wj6h](https://github.com/umbraco/Umbraco.Forms.Issues/security/advisories/GHSA-56r2-v3fp-wj6h)
@@ -522,6 +652,32 @@ This change also ensures that field types remain registered. This prevents issue
 * Update dependencies to 17.0.0-rc1
 
 ## Umbraco.Forms.Deploy
+
+### 17.1.0 (November 27th 2026)
+
+* Forms: Fix a stack overflow when restoring or transferring a Forms folder with all items below, if the folder has subfolders
+* All items detailed under release candidates for 17.1.0.
+
+### 17.1.0-rc1 (November 13th 2026)
+
+#### Permissions for deployed forms
+
+A form that a deployment creates on the target environment now gets the Forms permissions configured there. The new `AllowFormSecurityDeploymentOperations` setting controls which permissions are applied:
+
+* `FormsUserConfiguration` (default): the configured user group permissions, and the deploying user's own permissions. Deploy finds the deploying user on the target by email address, which needs the `ResolveUserInTargetEnvironment` setting.
+* `FormsConfiguration`: the configured user group permissions only.
+* `None`: no permissions.
+
+User group permissions only apply when Forms manages security with user groups (`ManageSecurityWithUserGroups`). The permissions of forms that already exist on the target don't change. Permissions aren't transferred from the source environment.
+
+The setting needs Umbraco Forms 17.5.0 or later. With an earlier version, Forms applies permissions to new forms itself, as before. Any value other than the default then makes the deployment of a new form fail.
+
+For more information, see the [AllowFormSecurityDeploymentOperations](https://docs.umbraco.com/umbraco-deploy/getting-started/deploy-settings#allow-form-security-deployment-operations) section of the Deploy Settings article.
+
+#### Other
+
+* Forms: Update a form in the target's recycle bin (Umbraco Forms 17.6.0 or later) instead of inserting it again. The form gets the changes and stays in the recycle bin
+* Forms: Deploy the member mapping settings of form fields (Umbraco Forms 17.5.0 or later). Until now, deploying a form left these settings out. Forms that use member mapping show as changed once after upgrading
 
 ### 17.0.1 (July 24th 2026)
 

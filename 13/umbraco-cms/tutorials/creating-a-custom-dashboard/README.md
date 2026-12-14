@@ -20,7 +20,7 @@ The finished dashboard will give the editors an overview of which pages and medi
 
 This tutorial uses AngularJS with Umbraco, so it does not cover AngularJS itself, there are tons of resources on that already here:
 
-* [Egghead.io](https://egghead.io/courses/angularjs-fundamentals)
+* Egghead.io
 * [AngularJS.org/tutorial](https://docs.angularjs.org/tutorial)
 
 There are a lot of parallels with Creating a Property Editor. The tutorial [Creating a Property Editor Tutorial](../creating-a-property-editor/) is worth a read too.

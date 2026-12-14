@@ -985,13 +985,29 @@ All supported versions of Umbraco CMS are available on Umbraco Cloud. The [Long-
 
 ### When is Umbraco upgraded in different projects?
 
-Upgrade occurs the first Tuesday after a new patch version of Umbraco CMS, Forms, or Deploy has been released.
+Automatic upgrades start in the upgrade windows selected for each project. Each project starts with a default schedule. See the [Upgrade Windows](../../optimize-and-maintain-your-site/manage-product-upgrades/product-upgrades/minor-upgrades.md#upgrade-windows) section for the default schedule and how to change it.
 
 ### How do automated upgrades work?
 
-Cloud projects are automatically upgraded to the latest patch and minor version of Umbraco CMS, Forms, and Deploy. Each new patch version is first tested with a test suite, then on 10 test sites. If successful, the upgrade is rolled out in batches of 100 customer accounts.
+Cloud projects are automatically upgraded to the latest patch and minor version of Umbraco CMS, Forms, and Deploy. Each new version is first tested with a test suite, then on internal test sites. If successful, the release is made available for automatic upgrades. Each project is then upgraded in one of its upgrade windows.
 
-[Read more about upgrades](https://docs.umbraco.com/umbraco-cloud/product-upgrades/product-upgrades)
+For more details, see the [Product Upgrades](../../optimize-and-maintain-your-site/manage-product-upgrades/product-upgrades/README.md) article.
+
+### Will my site be down for the whole upgrade window?
+
+No. An upgrade window only controls when an upgrade is allowed to start. The time an upgrade takes does not depend on the window.
+
+Your environments are upgraded one at a time. If the upgrade starts late in the window, Staging and Live can be upgraded shortly after the window has closed. See the [What Happens in an Upgrade Window](../../optimize-and-maintain-your-site/manage-product-upgrades/product-upgrades/minor-upgrades.md#what-happens-in-an-upgrade-window) section.
+
+Each environment restarts after the new versions are applied, so it is briefly unavailable. For minor versions, migrations can run after the restart and extend this period.
+
+### Will I get several upgrades if I select several upgrade windows?
+
+No. Each release is applied once. Selecting more windows gives Umbraco Cloud more opportunities to start the upgrade.
+
+### Can I choose an upgrade window in my own time zone?
+
+Upgrade windows are fixed in UTC. Select the UTC windows that cover the local hours you want.
 
 ### Why didn’t my project receive the auto-upgrade?
 
@@ -999,6 +1015,10 @@ Auto-upgrades are rolled out after verifying that all environments respond witho
 
 Other reasons for missing the upgrade:
 
+* No upgrade window has passed since the release was made available, or no windows are selected for the project.
+* The platform was at capacity, and the upgrade could not start before the window closed. The Project History page shows the upgrade as **Cancelled**. The upgrade is attempted again in your next window, if the window starts within 7 days after the release was made available.
+* Another upgrade was running on the project when the window started.
+* A previous automatic upgrade to the same release failed.
 * A failed test after applying the auto-upgrade, which compares environment states before and after the upgrade. If discrepancies are found, the environment is rolled back.
 * Active deployments during the upgrade attempt.
 * Environments running different minor versions, such as one environment on 15.0.x and another on 15.1.x.
@@ -1011,7 +1031,7 @@ Pending commits do not stop the auto-upgrade.
 
 ### Is it OK to do manual upgrades?
 
-Yes, manual upgrades are fine, such as upgrading from 15.1.1 to 15.1.2 locally. If you need to upgrade before the scheduled service upgrade or if an automatic upgrade failed, you can perform a manual update. However, you will need to run the upgrade installer manually on each environment, including live.
+Yes, manual upgrades are fine, such as upgrading from 15.1.1 to 15.1.2 locally. If you need to upgrade before your next upgrade window or if an automatic upgrade failed, you can perform a manual update. You then need to deploy the upgrade to all your environments.
 
 ### Will customized files be overwritten during upgrades?
 
@@ -1019,7 +1039,7 @@ Any default Umbraco files may be overwritten during upgrades. This usually affec
 
 ### Can I opt out of automated upgrades?
 
-Yes. Both Minor and Patch upgrades can be toggled on or off in the Cloud Portal under **Configuration** -> **Automatic Upgrades**. See the [Product Upgrades](../../optimize-and-maintain-your-site/manage-product-upgrades/product-upgrades/README.md#can-i-opt-out-of-automated-upgrades) article for full details.
+Yes. Both Minor and Patch upgrades can be toggled on or off in the Cloud Portal under **Configuration** -> **Automatic Upgrades**. The same page lets you choose the upgrade windows where automatic upgrades are allowed to start. See the [Product Upgrades](../../optimize-and-maintain-your-site/manage-product-upgrades/product-upgrades/README.md#can-i-opt-out-of-automated-upgrades) article for full details.
 
 ## Testing
 
@@ -1065,7 +1085,7 @@ By default, Umbraco Cloud supports HTTP/2.
 
 ### Why is there an ARRAffinity cookie on my site that isn't sent over HTTPS? Is this a security risk?
 
-No, this is not a security risk. The ARRAffinity cookie is set by the load balancer (LB) to track which server the site is on. It is a built-in feature of Azure App Service and is only useful when scaling to multiple servers. Since Umbraco Cloud does not scale sites across multiple servers, this cookie remains unused.
+No, this is not a security risk. Azure App Service sets the ARRAffinity cookie to route a visitor to the same instance for the duration of their session. The cookie is used by the [Sticky Sessions](../../build-and-customize-your-solution/set-up-your-project/project-settings/platform-configuration.md#sticky-sessions) setting. Sticky Sessions are always enabled on environments that use [Load Balancing](../../optimize-and-maintain-your-site/optimize-performance/load-balancing.md).
 
 Learn more in our [Security](../../build-and-customize-your-solution/set-up-your-project/security/README.md#cookies-and-security) article.
 
@@ -1095,7 +1115,7 @@ No, a shared database should not be used. Umbraco Cloud is designed so each team
 
 Using a shared database can cause two major issues:
 
-1. [Umbraco's flexible load balancing](https://docs.umbraco.com/umbraco-cms/fundamentals/setup/server-setup/load-balancing) automatically activates when multiple developers share a database. Without proper load balancing setup, changes made by one developer may not be visible to others, leading to potential data overwrites.
+1. [Umbraco's flexible load balancing](https://docs.umbraco.com/umbraco-cms/run-in-production/infrastructure-and-ops/server-setup/load-balancing) automatically activates when multiple developers share a database. Without proper load balancing setup, changes made by one developer may not be visible to others, leading to potential data overwrites.
 2. The deployment engine (Umbraco Deploy) is not designed for shared databases. Local sites may quickly fall out of sync, causing errors and mismatches when changes are pushed to the Cloud instance.
 
 ### Can custom .NET code be used?
@@ -1236,3 +1256,35 @@ Umbraco Cloud keeps 30 days of filesystem snapshots for disaster recovery purpos
 #### Blob Storage containers
 
 Umbraco Cloud keeps 35 days of Blob Storage container snapshots for disaster recovery purposes.
+
+## Redundancy and Disaster Recovery
+
+### Is Umbraco Cloud zone-redundant?
+
+No. Umbraco Cloud doesn't use Azure availability zone redundancy. Your environments run in a single Azure region and aren't spread across availability zones.
+
+### Does Umbraco Cloud provide cross-region failover?
+
+No. Each project runs in the region you select when you create the project. Umbraco Cloud doesn't fail over to another region automatically.
+
+To move a project to another region, see the [Migrate between regions](../../optimize-and-maintain-your-site/optimize-performance/migrate-between-regions.md) article. A migration is a planned move to a new project, not a failover.
+
+### How is file and media storage replicated?
+
+File and media storage uses Azure Locally Redundant Storage (LRS). LRS keeps three copies of your data within a single data center. The copies protect against disk and server failures.
+
+LRS doesn't replicate your data to other availability zones or regions. For more information, see the [Azure Storage redundancy](https://learn.microsoft.com/azure/storage/common/storage-redundancy) article in the Microsoft documentation.
+
+For backup retention, see the [Backups and Data Retention](#backups-and-data-retention) section.
+
+### How can I protect my site against a failing instance?
+
+On eligible plans, use [Load Balancing](../../optimize-and-maintain-your-site/optimize-performance/load-balancing.md) to run an environment on two or more instances. If one instance fails, the remaining instances continue to serve traffic.
+
+Load Balancing protects against instance failures within a region, not against zone or region outages.
+
+### What are the recovery targets for Umbraco Cloud?
+
+The [Umbraco Trust Center](https://umbraco.com/trust-center/) lists the Recovery Point Objective (RPO) and Recovery Time Objective (RTO) for each plan. The values are targets, not guarantees.
+
+During a regional Azure outage, recovery can take longer than the targets.

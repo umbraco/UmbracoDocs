@@ -20,11 +20,11 @@ Add the marketplace, then install the plugins.
 Add the marketplace:
 
 ```bash
-/plugin marketplace add https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills.git#main
+/plugin marketplace add https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills.git#v18/main
 ```
 
 {% hint style="info" %}
-The `#main` suffix pins the marketplace to the branch for this Umbraco version. You can also use the shorthand `/plugin marketplace add umbraco/Umbraco-CMS-Backoffice-Skills`, which tracks the repository's default branch (`main`). `/plugin marketplace update` follows the pinned branch, or the default branch when you use the shorthand.
+The `#v18/main` suffix pins the marketplace to the branch for this Umbraco version. `/plugin marketplace update` follows that branch.
 {% endhint %}
 
 Install the plugins:
@@ -43,19 +43,19 @@ Use the [Vercel Skills CLI](https://github.com/vercel-labs/skills) with the `-a`
 
 ```bash
 # For Cursor
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v18/main --skill '*' -a cursor
 
 # For GitHub Copilot
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a github-copilot
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v18/main --skill '*' -a github-copilot
 
 # For Windsurf
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill '*' -a windsurf
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v18/main --skill '*' -a windsurf
 ```
 
 You can also install specific skills instead of all of them:
 
 ```bash
-npx skills add umbraco/Umbraco-CMS-Backoffice-Skills --skill umbraco-dashboard --skill umbraco-tree -a cursor
+npx skills add umbraco/Umbraco-CMS-Backoffice-Skills#v18/main --skill umbraco-dashboard --skill umbraco-tree -a cursor
 ```
 
 {% hint style="warning" %}

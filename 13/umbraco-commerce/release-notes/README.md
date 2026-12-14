@@ -16,6 +16,17 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 This section contains the release notes for Umbraco Commerce 13 including all changes for this version.
 
+#### 13.3.5
+
+* Improved how the Storefront API handles order properties during checkout
+* Stopped the Storefront API from deleting finalized orders
+* Updated System.Linq.Dynamic.Core to 1.6.0 or later. Payment URL templates can no longer call methods on Commerce's own types; methods on text, numbers and dates still work
+* Fixed a rare error when the entity cache was cleared while it was in use
+
+#### 13.3.4
+
+* Tightened permission checks in the backoffice so users only see the stores and data their sections and store access allow
+
 #### 13.3.3
 
 * Removed the upper version limit on some Microsoft.Extensions packages that was blocking builds needing a newer Azure.Identity
