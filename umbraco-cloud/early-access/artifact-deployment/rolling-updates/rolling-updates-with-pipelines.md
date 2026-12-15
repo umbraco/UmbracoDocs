@@ -26,6 +26,8 @@ If you have not deployed with GitHub Actions before, start with the [How to Depl
 
 The pipeline deploys the new version to the deployment slot, checks it, and swaps it live only when the check passes. Every other outcome rejects the deployment.
 
+<figure><img src="../../../.gitbook/assets/rolling-updates-pipeline-flow.png" alt="Flowchart of the rolling update pipeline: build and upload, deploy to the slot, then swap into Live if the slot check passes, or reject the deployment if it fails."><figcaption></figcaption></figure>
+
 The pipeline passes the deployment ID to `swap` and `reject`. Only the deployment that the pipeline checked can go live.
 
 ## Set Up the Workflow in GitHub

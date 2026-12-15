@@ -9,6 +9,8 @@ Creating a new Artifact Deployment project is part of the normal project creatio
 3. Follow the wizard until you can select the deployment type.
 4. Choose **Artifact Deployment**.
 
+<figure><img src="../../.gitbook/assets/create-project-deployment-type.png" alt="The Choose your deployment type step in the Create Project wizard, with Artifact Deployment selected."><figcaption></figcaption></figure>
+
 ## New empty environments
 
 When you create a new environment, the environment is empty and shows an empty screen.

@@ -15,6 +15,8 @@ A Rolling Update has four steps:
 3. You preview the new version on the slot URL.
 4. You swap the slot with the Live environment. Traffic moves to the new version once the health check passes.
 
+<figure><img src="../../../.gitbook/assets/rolling-updates-overview.gif" alt="Animation of a Rolling Update: the new version starts on the deployment slot next to the Live environment, both share the Live database, and traffic moves to the new version after the swap."><figcaption></figcaption></figure>
+
 ## When to use Rolling Updates
 
 Use Rolling Updates when downtime during a deployment is not acceptable, and your changes are compatible with the version that is already running.
@@ -52,6 +54,8 @@ To use Rolling Updates, you need:
 2. Go to **Deployments**.
 3. Select **Rolling Updates**.
 4. Select **Enable Rolling Updates**.
+
+<figure><img src="../../../.gitbook/assets/rolling-updates-settings.png" alt="The Rolling Updates page under Deployments in the Cloud Portal, showing the readiness check, the health check path, and the expected status codes."><figcaption></figcaption></figure>
 
 ### Configure the health check
 

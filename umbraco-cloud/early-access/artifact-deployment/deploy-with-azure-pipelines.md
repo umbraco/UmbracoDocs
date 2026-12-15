@@ -75,6 +75,8 @@ The first run asks you to permit access to the `umbraco-cloud` variable group an
 
 A deployment pipeline for Umbraco Cloud has two stages. The Build stage publishes the website, and the Deploy stage uploads the output to Umbraco Cloud and deploys it.
 
+<figure><img src="../../.gitbook/assets/azure-pipelines-deployment-pipeline.png" alt="Diagram of the Azure Pipelines pipeline: the Build stage publishes the website and stores it as a pipeline artifact, and the Deploy stage installs the Umbraco CLI, uploads the artifact, and starts the deployment."><figcaption></figcaption></figure>
+
 The Deploy stage uploads the build once and deploys it by its ID. Every environment you deploy to gets exactly the same build.
 
 ### Trigger and variables

@@ -73,6 +73,8 @@ GitHub registers the workflow when the file reaches the default branch. The work
 
 A deployment workflow for Umbraco Cloud has two jobs. The `build` job publishes the website, and the `deploy` job uploads the output to Umbraco Cloud and deploys it.
 
+<figure><img src="../../.gitbook/assets/github-actions-deployment-workflow.png" alt="Diagram of the GitHub Actions workflow: the build job publishes the website and stores it as an artifact, and the deploy job installs the Umbraco CLI, uploads the artifact, and starts the deployment."><figcaption></figcaption></figure>
+
 The `deploy` job uploads the build once and deploys it by its ID. Every environment you deploy to gets exactly the same build.
 
 ### Triggers and settings
