@@ -32,7 +32,7 @@ This is done to ensure that unsupported software does not affect the shared host
 * Projects can continue operating on dedicated resources for **12 months**.
 * **Moving to dedicated resources does not extend the End-of-Service date.** This also applies to projects that already run on dedicated resources.
 
-Before moving, check your project configuration. Pay particular attention to external services that use IP allowlisting, as the outgoing IP address may change.
+Before moving, check your project configuration. Pay particular attention to external services that use IP allowlisting, as the outgoing IP address can change.
 
 ## 3. End-of-Service
 
