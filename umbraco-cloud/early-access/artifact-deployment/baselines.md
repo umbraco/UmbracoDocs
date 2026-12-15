@@ -157,7 +157,7 @@ The move involves the following steps:
 
 1. Gather the owners of all child projects and agree to move to a single repository.
 2. Clone each child project and add it to the single repository as its own branch. The child projects do not share Git history, so each branch needs a common starting point with the baseline branch.
-3. Move each project to Artifact Deployments. For the steps, see the Migrating Existing Website to Artifact Deployments (#REF) article.
+3. Move each project to Artifact Deployments.
 4. Establish processes for the Artifact Deployments flow, such as branch policies, reviews, and rollouts.
 
 The complexity grows with the number of child projects and stakeholders.

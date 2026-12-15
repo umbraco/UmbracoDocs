@@ -25,7 +25,7 @@ The CI/CD API key can deploy to every environment of the project. Treat the key 
 
 ## Where project configuration lives
 
-An Umbraco Cloud project keeps its configuration in several places. Shared settings live in your project files. Secrets come from Umbraco Cloud and stay out of your source code.
+An Umbraco Cloud project keeps its configuration in different places. Shared settings live in your project files. Secrets come from Umbraco Cloud and stay out of your source code.
 
 | File or source | Holds | Part of your source code |
 | --- | --- | --- |

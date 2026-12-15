@@ -35,7 +35,7 @@ Use a standard deployment instead for:
 
 ## Rolling Updates and load balancing
 
-Load balancing and Rolling Updates solve different problems. Load balancing runs several instances of the same version of your website to share traffic. Rolling Updates run a new version on a deployment slot next to the Live environment, and then swap it live.
+Load balancing and Rolling Updates solve different problems. Load balancing runs more instances of the same version of your website to share traffic. Rolling Updates run a new version on a deployment slot next to the Live environment, and then swap it live.
 
 ## Prerequisites
 

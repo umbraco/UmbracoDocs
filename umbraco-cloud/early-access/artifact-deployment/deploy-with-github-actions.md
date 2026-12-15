@@ -60,7 +60,7 @@ You can also add the secret and the variable at repository level under **Setting
 
 ### Add the workflow file
 
-1. Create the file `.github/workflows/deploy.yml` in your repository. Start from the [simple GitHub Actions sample](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/02-github-actions-simple).
+1. Create the file `.github/workflows/deploy.yml` in your repository. Start from the [GitHub Actions sample](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/02-github-actions-simple).
 2. Set `PROJECT_PATH` to the path of your website's `.csproj` file.
 3. Set `ENVIRONMENT_ALIAS` to the Umbraco Cloud environment you deploy to, for example `live`.
 4. Commit and push the file to `main`.
@@ -181,7 +181,7 @@ The environment restarts while the new version starts. Use Rolling Updates for d
 ## Related Resources
 
 * [Umbraco Cloud Samples](https://github.com/umbraco/Umbraco.Cloud.Samples): Complete workflows for GitHub Actions and Azure Pipelines.
-* [Simple deployment with GitHub Actions](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/02-github-actions-simple)
+* [Deployment with GitHub Actions](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/02-github-actions-simple)
 * [Rolling updates](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/03-rolling-updates)
 * [Umbraco CLI](https://github.com/umbraco/Umbraco.Cli): Source code, installation, and command reference for the Umbraco CLI.
 * [Artifact Deployment Overview](README.md)

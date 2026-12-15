@@ -54,7 +54,7 @@ Azure Pipelines does not pass secret variables to scripts automatically. Map the
 
 ### Add the pipeline file to your repository
 
-1. Add an `azure-pipelines.yml` file to the root of your repository. Start from the [simple Azure Pipelines sample](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/01-azure-pipelines-simple).
+1. Add an `azure-pipelines.yml` file to the root of your repository. Start from the [Azure Pipelines sample](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/01-azure-pipelines-simple).
 2. Set the `projectPath` variable to the path of your website's `.csproj` file.
 3. Set the `environmentAlias` variable to the Umbraco Cloud environment you deploy to, for example `live`.
 4. Commit and push the file.
@@ -165,7 +165,7 @@ The environment restarts while the new version starts. Use Rolling Updates for d
 ## Related Resources
 
 * [Umbraco Cloud Samples](https://github.com/umbraco/Umbraco.Cloud.Samples): Complete pipelines for Azure Pipelines and GitHub Actions.
-* [Simple deployment with Azure Pipelines](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/01-azure-pipelines-simple)
+* [Deployment with Azure Pipelines](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/01-azure-pipelines-simple)
 * [Rolling updates](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/03-rolling-updates)
 * [Umbraco CLI](https://github.com/umbraco/Umbraco.Cli): Source code, installation, and command reference for the Umbraco CLI.
 * [Artifact Deployment Overview](README.md)
