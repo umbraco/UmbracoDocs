@@ -3,10 +3,10 @@
 ## Key Takeaways
 
 * **CI/CD Flow changes in Project History** - See who turned CI/CD Flow on or off, and who rotated a CI/CD API key.
+* **Sign in to Kudu with Umbraco ID** - Kudu now uses your Umbraco ID when you open it in a browser. Git, CLI tools, and CI/CD pipelines are not affected.
 * **Web Application Firewall** - Decide which requests reach each of your sites. Allow, challenge, or block requests for each domain from the Cloud Portal.
 * **Hostname monitor alerts** - Get an email or webhook notification when one of your hostname monitors reports your site as down.
 * **More Hostname Monitoring locations on Starter and Standard** - Starter now checks up to 2 locations every 10 minutes. Standard checks up to 3 locations.
-* **Sign in to Kudu with Umbraco ID** - Opening Kudu in a browser now signs you in with Umbraco ID instead of a separate username and password. Git, CLI tools, and CI/CD pipelines are not affected.
 
 ## CI/CD Flow changes in Project History
 
@@ -21,6 +21,22 @@ A new entry is added when a user does one of the following:
 Each entry shows who made the change and when. Use the entries to find out who changed the CI/CD Flow setup, for example when an API key has been leaked. An entry for a rotated key shows which key was rotated. The key value is never shown.
 
 For more details, see the [Project History](../../optimize-and-maintain-your-site/monitor-and-troubleshoot/project-history.md) documentation.
+
+## Sign in to Kudu with Umbraco ID
+
+Opening Kudu (Power Tools) in a browser now signs you in with Umbraco ID. Umbraco ID is the same login you use for the Umbraco Cloud Portal.
+
+Previously, the browser showed a username and password prompt when you opened Kudu. Some company browser policies block this type of prompt, which made Kudu unreachable for affected users.
+
+The change works as follows:
+
+* **No separate Kudu login** - If you are already signed in to the Umbraco Cloud Portal, Kudu signs you in automatically. Otherwise, Kudu redirects you to the Umbraco ID sign-in page.
+* **Access checked per environment** - Kudu checks your access to the environment on every request.
+* **Tools are not affected** - Git, the Azure CLI, Visual Studio, and CI/CD pipelines keep using a username and password as before.
+
+If your browser still shows a username and password prompt, add `/uc-auth/login` to the end of the Kudu URL. This can happen behind some company proxies.
+
+For more information, see the [Power Tools (Kudu)](../../optimize-and-maintain-your-site/monitor-and-troubleshoot/power-tools/README.md#signing-in-to-kudu) article.
 
 ## Web Application Firewall
 
@@ -70,19 +86,3 @@ The new limits apply to existing projects. More locations make alerts more relia
 The 60, 360, 720, and 1440 minute frequencies have been removed, because alerts aren't reliable at those intervals. Monitors now check every 5, 10, 15, or 30 minutes. Frequencies of 60 minutes and longer were migrated to 30 minutes.
 
 For more details, see the [Hostname Monitoring](../../optimize-and-maintain-your-site/monitor-and-troubleshoot/hostname-monitoring.md#plan-limitations) documentation.
-
-## Sign in to Kudu with Umbraco ID
-
-Opening Kudu (Power Tools) in a browser now signs you in with Umbraco ID. Umbraco ID is the same login you use for the Umbraco Cloud Portal.
-
-Previously, the browser showed a username and password prompt when you opened Kudu. Some company browser policies block this type of prompt, which made Kudu unreachable for affected users.
-
-The change works as follows:
-
-* **No separate Kudu login** - If you are already signed in to the Umbraco Cloud Portal, Kudu signs you in automatically. Otherwise, Kudu redirects you to the Umbraco ID sign-in page.
-* **Access checked per environment** - Kudu checks your access to the environment on every request.
-* **Tools are not affected** - Git, the Azure CLI, Visual Studio, and CI/CD pipelines keep using a username and password as before.
-
-If your browser still shows a username and password prompt, add `/uc-auth/login` to the end of the Kudu URL. This can happen behind some company proxies.
-
-For more information, see the [Power Tools (Kudu)](../../optimize-and-maintain-your-site/monitor-and-troubleshoot/power-tools/README.md#signing-in-to-kudu) article.

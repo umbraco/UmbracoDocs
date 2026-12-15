@@ -26,7 +26,9 @@ To resolve the conflict you need to go to the **child site** open up the Source 
 
 ![environment](../../../../.gitbook/assets/getcloneurl.jpg)
 
-Sign in to the SCM/Kudu site with Umbraco ID when prompted. If you are already signed in to the Umbraco Cloud Portal, Kudu signs you in automatically. For more information, see [Signing in to Kudu](../../power-tools/README.md#signing-in-to-kudu). Now click “Debug console” from the top menu and select “CMD”. This will take you to a command line interface from where you need to navigate to the repository folder: site / repository
+Sign in to the SCM/Kudu site with Umbraco ID when prompted. If you are already signed in to the Umbraco Cloud Portal, Kudu signs you in automatically. For more information, see [Signing in to Kudu](../../power-tools/README.md#signing-in-to-kudu).
+
+Select “Debug console” from the top menu and select “CMD”. This will take you to a command-line interface from where you need to navigate to the repository folder: site/repository
 
 ![environment](../../../../.gitbook/assets/image03.png)
 
