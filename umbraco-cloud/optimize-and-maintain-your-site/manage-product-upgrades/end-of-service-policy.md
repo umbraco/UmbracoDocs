@@ -99,10 +99,11 @@ By defining a clear process and timeline, every customer and partner can plan up
 
 | Version        | Release date          | Release Type | End-of-Life            | Dedicated Resources from | End-of-Service (Umbraco Cloud) |
 |----------------|-----------------------|--------------|------------------------|--------------------------|--------------------------------|
-| **Umbraco 13** | **December 14, 2023** | **LTS**      | **December 14, 2026**  | **December 14, 2028**    | **December 14, 2029**          |
+
 | Umbraco 16     | June 12, 2025         | STS          | June 12, 2026          | December 14, 2028        | December 14, 2029              |
 | Umbraco 15     | November 14, 2024     | STS          | November 14, 2025      | December 14, 2028        | December 14, 2029              |
 | Umbraco 14     | May 30, 2024          | STS          | May 30, 2025           | December 14, 2028        | December 14, 2029              |
+| **Umbraco 13** | **December 14, 2023** | **LTS**      | **December 14, 2026**  | **December 14, 2028**    | **December 14, 2029**          |
 | Umbraco 12     | June 29, 2023         | STS          | June 29, 2024          | June 16, 2027            | June 16, 2028                  |
 | Umbraco 11     | December 1, 2022      | STS          | December 1, 2023       | June 16, 2027            | June 16, 2028                  |
 | **Umbraco 10** | **June 16, 2022**     | **LTS**      | **June 16, 2025**      | **June 16, 2027**        | **June 16, 2028**              |
