@@ -27,7 +27,7 @@ Two years after the End-of-Life date, projects on that version can no longer run
 This is done to ensure that unsupported software does not affect the shared hosting environment.
 
 * **You start the move yourself.** Umbraco does not move projects automatically, because moving restarts the site. Start the move from the project page in the Umbraco Cloud Portal at a time that suits you.
-* **Dedicated Resources charges start on this date**, whether or not the project has moved.
+* **Dedicated Resources charges start two years after End-of-Life**, whether or not the project has moved.
 * Each project is charged at the lowest Dedicated Resources tier available for its Umbraco Cloud plan. You can choose a higher tier if the project needs more capacity.
 * Projects can continue operating on dedicated resources for **12 months**.
 * **Moving to dedicated resources does not extend the End-of-Service date.** This also applies to projects that already run on dedicated resources.
