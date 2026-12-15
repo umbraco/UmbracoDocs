@@ -6,6 +6,10 @@ description: "Information on the Examine settings section"
 
 Since the majority of Examine configuration takes place in code, this section is small and contains only one setting to change: `LuceneDirectoryFactory`. This setting allows you to change the behavior of the `ExamineIndexes` directory.
 
+{% hint style="warning" %}
+On Umbraco Cloud, the `LuceneDirectoryFactory` setting and the index location are managed for you. Don't change them on a Cloud project. It can cause unexpected behavior.
+{% endhint %}
+
 This section has a default value, and does not need to be configured, configuring Examine might look something like this:
 
 ```json
@@ -29,10 +33,6 @@ For the recommended setting on each server in a load-balanced setup, see [Load B
 The temporary folder is the one returned by .NET's `Path.GetTempPath()`. Umbraco stores the indexes in an `ExamineIndexes/{hash}` subfolder, where the hash is based on the site name and application ID.
 
 ## Change the index location
-
-{% hint style="warning" %}
-On Umbraco Cloud, the Examine index settings are managed for you. Don't change the index location on a Cloud project. It can cause unexpected behavior.
-{% endhint %}
 
 The `LuceneDirectoryFactory` setting doesn't change the folder path, and no other setting does. To change the main storage folder, register a custom implementation of Examine's `IApplicationRoot` service.
 

@@ -6,6 +6,10 @@ description: "Information on the Examine settings section"
 
 Since the majority of Examine configuration takes place in code, this section is small and contains two settings: `LuceneDirectoryFactory` and `ZeroDowntimeIndexing`.
 
+{% hint style="warning" %}
+On Umbraco Cloud, the `LuceneDirectoryFactory` setting and the index location are managed for you. Don't change them on a Cloud project. It can cause unexpected behavior.
+{% endhint %}
+
 This section has a default value, and does not need to be configured, configuring Examine might look something like this:
 
 ```json
@@ -46,10 +50,6 @@ When the rebuild completes, Umbraco checks the new index. If it is healthy, Umbr
 Umbraco reads this setting at startup. Restart the site after changing it.
 
 ## Change the index location
-
-{% hint style="warning" %}
-On Umbraco Cloud, the Examine index settings are managed for you. Don't change the index location on a Cloud project. It can cause unexpected behavior.
-{% endhint %}
 
 The `LuceneDirectoryFactory` setting doesn't change the folder path, and no other setting does. To change the main storage folder, register a custom implementation of Examine's `IApplicationRoot` service.
 
