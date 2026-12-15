@@ -17,6 +17,7 @@
 
 * [Upgrading Umbraco UI Builder](upgrading/upgrade.md)
 * [Version Specific Upgrade Notes](upgrading/version-specific.md)
+* [Migrate from NPoco to Entity Framework Core](upgrading/migrating-from-npoco-to-efcore.md)
 * [Migrate from Konstrukt to Umbraco UI Builder](upgrading/migrating-from-konstrukt-to-umbraco-ui-builder.md)
 
 ## How-to Guides
