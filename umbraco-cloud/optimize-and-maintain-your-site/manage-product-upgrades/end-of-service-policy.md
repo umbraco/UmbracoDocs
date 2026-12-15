@@ -12,7 +12,7 @@ When an LTS version reaches its End-of-Life date:
 
 * **Hosting continues on Umbraco Cloud for 3 more years.**
 * For the first 2 years, projects continue on their current hosting.
-* For the final 12 months, projects must run on dedicated resources (see section 2).
+* For the final 12 months, projects must run on Dedicated Resources (see section 2).
 
 In total, an LTS version can be hosted on Umbraco Cloud for **6 years** from its release date.
 
@@ -22,7 +22,7 @@ Extended Long-Term Support (XLTS) is available for End-of-Life versions of Umbra
 
 ## 2. Final Year on Dedicated Resources
 
-Two years after the End-of-Life date, projects on that version are **required to run on dedicated resources**. This is the Dedicated Resources date, shown for each version in the End-of-Service Overview below. The requirement keeps unsupported software from affecting the shared hosting environment.
+Two years after the End-of-Life date, projects on that version are **required to run on Dedicated Resources**. This is the Dedicated Resources date, shown for each version in the End-of-Service Overview below. The requirement keeps unsupported software from affecting the shared hosting environment.
 
 Projects can run on Dedicated Resources for the final **12 months**, until End-of-Service.
 
@@ -50,14 +50,14 @@ To avoid downtime and Dedicated Resources charges, upgrade or migrate to a suppo
 |---------------------|----------------------------------------------------|--------------------------|
 | LTS                 | Full support and updates                           | 3 years from release     |
 | After EOL           | Hosting continues, no standard updates             | 2 years                  |
-| Dedicated resources | Projects must run on dedicated resources (charged) | 12 months                |
+| Dedicated Resources | Projects must run on Dedicated Resources (charged) | 12 months                |
 | End-of-Service      | Hosting discontinued, 30 days to retrieve data     | -                        |
 
 **Example dates (Umbraco 13):**
 
 * Released: December 14, 2023
 * EOL: December 14, 2026
-* Dedicated Resources charges start: December 14, 2028
+* Dedicated Resources date: December 14, 2028
 * Hosting ends: December 14, 2029
 
 Subsequent Standard-term Support (STS) versions are subject to the same End-of-Service date as the preceding LTS version. This means that Umbraco 14, 15, and 16 will be End-of-Service on December 14, 2029.
@@ -72,8 +72,8 @@ By defining a clear process and timeline, every customer and partner can plan up
 
 * An LTS version is supported for 3 years from release and can be hosted on Umbraco Cloud for 6 years in total.
 * Hosting continues for 3 years after EOL. Standard updates are no longer provided, but XLTS is available.
-* The final 12 months must be on dedicated resources, and Dedicated Resources charges apply. You start the move yourself.
-* Hosting ends after those 12 months unless the project is upgraded. Moving to dedicated resources does not extend this date.
+* The final 12 months must be on Dedicated Resources. Start the move yourself before the Dedicated Resources date.
+* Hosting ends after those 12 months unless the project is upgraded. Moving to Dedicated Resources does not extend this date.
 * Clear notifications are sent before every stage of the lifecycle.
 
 ## End-of-Service Overview
@@ -111,4 +111,3 @@ By defining a clear process and timeline, every customer and partner can plan up
 | **Umbraco 7**  | **November 21, 2013** | **N/A**      | **September 30, 2023** | **January 1, 2027**      | **January 1, 2028**            |
 
 Umbraco 7 and 8 predate the LTS/STS lifecycle and follow the dates shown in the table.
-
