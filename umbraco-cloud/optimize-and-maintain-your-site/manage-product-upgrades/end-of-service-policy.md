@@ -22,21 +22,21 @@ Extended Long-Term Support (XLTS) is available for End-of-Life versions of Umbra
 
 ## 2. Final Year on Dedicated Resources
 
-Two years after the End-of-Life date, projects on that version can no longer run on shared hosting. They **must move to dedicated resources**.
+Two years after the End-of-Life date, projects on that version are **required to run on dedicated resources**. This is the Dedicated Resources date, shown for each version in the End-of-Service Overview below. The requirement keeps unsupported software from affecting the shared hosting environment.
 
-This is done to ensure that unsupported software does not affect the shared hosting environment.
+Projects can run on Dedicated Resources for the final **12 months**, until End-of-Service.
 
-* **You start the move yourself.** Umbraco does not move projects automatically, because moving restarts the site. Start the move from the project page in the Umbraco Cloud Portal at a time that suits you.
-* **Dedicated Resources charges start on this date**, whether or not the project has moved.
-* Each project is charged at the lowest Dedicated Resources tier available for its Umbraco Cloud plan. You can choose a higher tier if the project needs more capacity.
-* Projects can continue operating on dedicated resources for **12 months**.
-* **Moving to dedicated resources does not extend the End-of-Service date.** This also applies to projects that already run on dedicated resources.
+* **Start the move yourself before the Dedicated Resources date.** Moving restarts the site, so start it at a time that suits you from **Management** > **Dedicated Resources** in the Umbraco Cloud Portal. From the Dedicated Resources date, you can also start the move from the project page.
+* **If the move has not been initiated** after the Dedicated Resources date, Umbraco can move the project, and the site restarts when it is moved.
+* **Dedicated Resources charges apply** from when the project is moved to Dedicated Resources.
+* Charges are based on the **lowest Dedicated Resources tier available** for the project's Umbraco Cloud plan. You can choose a higher tier if the project needs more capacity.
+* **Moving does not extend the End-of-Service date.** This includes projects that were already on Dedicated Resources before the Dedicated Resources date.
 
-Before moving, check your project configuration. Pay particular attention to external services that use IP allowlisting, as the outgoing IP address may change.
+Before moving, check your project configuration. Pay particular attention to external services that use IP allowlisting, as the outgoing IP address can change.
 
 ## 3. End-of-Service
 
-After 12 months on dedicated resources:
+After 12 months on Dedicated Resources:
 
 * Hosting for that Umbraco version **is discontinued**.
 * Projects that have not been upgraded or migrated to a supported version are **taken offline**.
@@ -99,7 +99,6 @@ By defining a clear process and timeline, every customer and partner can plan up
 
 | Version        | Release date          | Release Type | End-of-Life            | Dedicated Resources from | End-of-Service (Umbraco Cloud) |
 |----------------|-----------------------|--------------|------------------------|--------------------------|--------------------------------|
-
 | Umbraco 16     | June 12, 2025         | STS          | June 12, 2026          | December 14, 2028        | December 14, 2029              |
 | Umbraco 15     | November 14, 2024     | STS          | November 14, 2025      | December 14, 2028        | December 14, 2029              |
 | Umbraco 14     | May 30, 2024          | STS          | May 30, 2025           | December 14, 2028        | December 14, 2029              |
