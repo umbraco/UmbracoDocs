@@ -2,9 +2,24 @@
 
 ## Key Takeaways
 
+* **CI/CD Flow changes in Project History** - See who turned CI/CD Flow on or off, and who rotated a CI/CD API key.
 * **Web Application Firewall** - Decide which requests reach each of your sites. Allow, challenge, or block requests for each domain from the Cloud Portal.
 * **Hostname monitor alerts** - Get an email or webhook notification when one of your hostname monitors reports your site as down.
 * **More Hostname Monitoring locations on Starter and Standard** - Starter now checks up to 2 locations every 10 minutes. Standard checks up to 3 locations.
+
+## CI/CD Flow changes in Project History
+
+The Project History page now shows changes to the CI/CD Flow setup of your project. Find the page under **Insights** -> **Project History** on your project in the Cloud Portal.
+
+A new entry is added when a user does one of the following:
+
+* Turns CI/CD Flow on for the project.
+* Turns CI/CD Flow off for the project.
+* Rotates the primary CI/CD API key, the secondary key, or both keys.
+
+Each entry shows who made the change and when. Use the entries to find out who changed the CI/CD Flow setup, for example when an API key has been leaked. An entry for a rotated key shows which key was rotated. The key value is never shown.
+
+For more details, see the [Project History](../../optimize-and-maintain-your-site/monitor-and-troubleshoot/project-history.md) documentation.
 
 ## Web Application Firewall
 
