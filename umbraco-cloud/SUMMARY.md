@@ -167,6 +167,23 @@
       * [Handling configuration files](optimize-and-maintain-your-site/monitor-and-troubleshoot/resolve-issues-quickly-and-efficiently/baseline-merge-conflicts/configuration-files.md)
       * [Pushing Upgrades to a Child Project](optimize-and-maintain-your-site/monitor-and-troubleshoot/resolve-issues-quickly-and-efficiently/baseline-merge-conflicts/upgrading-child-projects.md)
 
+## Early Access
+
+* [Artifact Deployment Overview](early-access/artifact-deployment/README.md)
+  * [Artifact Deployments Quick Start](early-access/artifact-deployment/quick-start.md)
+  * [Managing a New Artifact Deployment Project](early-access/artifact-deployment/create-an-artifact-deployment-project.md)
+  * [Managing Project Configuration and Local Development](early-access/artifact-deployment/local-development.md)
+  * [How to Deploy to Cloud When Working Locally](early-access/artifact-deployment/deploy-from-local.md)
+  * [How to Deploy Using GitHub Actions](early-access/artifact-deployment/deploy-with-github-actions.md)
+  * [How to Deploy Using Azure Pipelines](early-access/artifact-deployment/deploy-with-azure-pipelines.md)
+  * [Managing Baselines Projects Using Artifact Deployments](early-access/artifact-deployment/baselines.md)
+  * [How to Manage Auto-Upgrades with Artifact Deployments](early-access/artifact-deployment/auto-upgrades.md)
+  * [Rolling Updates](early-access/artifact-deployment/rolling-updates/README.md)
+    * [Deploy and Swap](early-access/artifact-deployment/rolling-updates/deploy-and-swap.md)
+    * [Managing Database Migrations](early-access/artifact-deployment/rolling-updates/database-migrations.md)
+    * [How to Deploy Using Rolling Updates with Pipelines](early-access/artifact-deployment/rolling-updates/rolling-updates-with-pipelines.md)
+* [Umbraco CLI](early-access/umbraco-cli/README.md)
+
 ## Release Notes
 
 * [Overview 2026](release-notes/overview-2026/README.md)
