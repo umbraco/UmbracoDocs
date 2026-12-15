@@ -24,9 +24,15 @@ This is how Examine is configured by default. There are three types of Lucene di
 * `SyncedTempFileSystemDirectoryFactory` - Works on a copy of the indexes in the temporary folder of the process. Changes are replicated back to main storage in `umbraco/Data/TEMP/ExamineIndexes`. Use this when main storage is on a remote or shared file system, for example on the backoffice server in a load-balanced setup.
 * `TempFileSystemDirectoryFactory` - Stores the indexes only in the temporary folder of the process. Use this when the indexes must not be stored with the site files, for example on scalable front-end servers.
 
+For the recommended setting on each server in a load-balanced setup, see [Load Balancing Azure Web Apps](../../fundamentals/setup/server-setup/load-balancing/azure-web-apps.md) and [Examine directory factory options](../../fundamentals/setup/server-setup/load-balancing/file-system-replication.md#examine-directory-factory-options).
+
 The temporary folder is the one returned by .NET's `Path.GetTempPath()`. Umbraco stores the indexes in an `ExamineIndexes/{hash}` subfolder, where the hash is based on the site name and application ID.
 
 ## Change the index location
+
+{% hint style="warning" %}
+On Umbraco Cloud, the Examine index settings are managed for you. Don't change the index location on a Cloud project. It can cause unexpected behavior.
+{% endhint %}
 
 The `LuceneDirectoryFactory` setting doesn't change the folder path, and no other setting does. To change the main storage folder, register a custom implementation of Examine's `IApplicationRoot` service.
 
@@ -65,6 +71,12 @@ public class ExamineIndexLocationComposer : IComposer
 }
 ```
 {% endcode %}
+
+{% hint style="warning" %}
+Each site and each server needs its own index folder. Don't use the same folder for two sites, or for two instances in a load-balanced setup.
+{% endhint %}
+
+Existing indexes aren't moved to the new folder. Move the index files yourself, or rebuild the indexes from the backoffice after the change.
 
 Umbraco creates the folder if it doesn't exist. Each index is stored in a subfolder named after the index, for example `ExternalIndex`.
 
