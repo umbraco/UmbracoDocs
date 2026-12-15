@@ -33,7 +33,7 @@ Use a standard deployment instead for:
 
 * Major upgrades of Umbraco CMS, Umbraco Forms, Umbraco Deploy, or Umbraco Commerce. See [Umbraco upgrades and package migrations](database-migrations.md#umbraco-upgrades-and-package-migrations).
 * Custom database migrations that you cannot split into two phases. See [Run custom migrations in two phases](database-migrations.md#run-custom-migrations-in-two-phases).
-* Websites with background jobs that are not distributed yet.
+* Websites with background jobs that are not distributed yet. [See Background jobs and scheduled tasks](https://docs.umbraco.com/umbraco-cms/extend-your-project/server-side-extensions/scheduling).  
 
 ## Rolling Updates and load balancing
 
