@@ -83,7 +83,7 @@ The Telemetry Data dashboard is a consent screen that is used for collecting sys
 * Anonymized site ID and environment ID, Umbraco version, and packages installed.
 * Number of: Root nodes, Content nodes, Media, Document Types, Templates, Languages, Domains, User Groups, Users, Members, backoffice external login providers, and Property Editors in use.
 * System information: Webserver, server OS, server framework, server OS language, and database provider.
-* Configuration settings: Models Builder mode, if a custom Umbraco path exists, ASP.NET Core environment, whether the Delivery API is enabled and allows public access, and if you are in debug mode.
+* Configuration settings: Models Builder mode, custom Umbraco path, ASP.NET Core environment, Delivery API status and public access, and debug mode.
 
 **Basic** contains:
 
