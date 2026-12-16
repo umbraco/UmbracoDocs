@@ -41,6 +41,46 @@ Resources can be injected based on different conditions:
 | `Always`   | Resource is always included (default)               |
 | `OnDemand` | Resource is included only when explicitly requested |
 
+Each resource type declares its default mode. Media resources default to `OnDemand`. All other built-in types default to `Always`.
+
+### Media Resources
+
+The `media` resource type sends the details of a media item. When the file holds text, it adds a `## File content` section.
+
+The AI reads `.txt`, `.md`, `.csv`, `.docx`, `.xlsx`, `.pptx` and `.pdf` files. Umbraco.AI stores the text in the database and refreshes it when the file changes. Deleting the media item removes the stored text. PDF text starts every page after the first with a `--- Page N ---` line.
+
+A PDF with no text layer, such as a scan, gives no text. Files over 50 MB are not read.
+
+### Limits on Resource Size
+
+An `Always` resource over `AIContextOptions.InjectedResourceMaxCharacters` is cut at the last line break before the limit. The default is 20,000 characters. A note names the `get_context_resource` tool and the offset to read on from. A value of `0` or less turns the limit off.
+
+`OnDemand` resources, and `Always` resources that were cut, are read with the `get_context_resource` tool. The tool takes an optional `offset` and `maxCharacters`. The result includes `totalCharacters`, `offset` and `nextOffset`. The `nextOffset` value is `null` on the last page.
+
+Set the limits in `appsettings.json`:
+
+{% code title="appsettings.json" %}
+
+```json
+{
+    "Umbraco": {
+        "AI": {
+            "MediaText": {
+                "MaxFileSizeBytes": 52428800,
+                "MaxStoredCharacters": 2000000
+            },
+            "Contexts": {
+                "InjectedResourceMaxCharacters": 20000,
+                "FetchPageCharacters": 20000,
+                "FetchPageMaxCharacters": 50000
+            }
+        }
+    }
+}
+```
+
+{% endcode %}
+
 ## Using Contexts in Code
 
 ### Getting a Context
