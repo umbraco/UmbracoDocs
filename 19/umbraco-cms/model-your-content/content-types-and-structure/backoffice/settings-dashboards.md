@@ -80,20 +80,34 @@ The Telemetry Data dashboard is a consent screen that is used for collecting sys
 
 **Detailed** is the default option where the data sent contains:
 
-* Anonymized site ID, Umbraco version, and packages installed.
-* Number of: Root nodes, Content nodes, Media, Document Types, Templates, Languages, Domains, User Group, Users, Members, and Property Editors in use.
+* Anonymized site ID and environment ID, Umbraco version, and packages installed.
+* Number of: Root nodes, Content nodes, Media, Document Types, Templates, Languages, Domains, User Groups, Users, Members, backoffice external login providers, and Property Editors in use.
 * System information: Webserver, server OS, server framework, server OS language, and database provider.
-* Configuration settings: Modelsbuilder mode, if custom Umbraco path exists, ASP environment, and if you are in debug mode.
+* Configuration settings: Models Builder mode, if a custom Umbraco path exists, ASP.NET Core environment, whether the Delivery API is enabled and allows public access, and if you are in debug mode.
 
 **Basic** contains:
 
-* Anonymized site ID, Umbraco version, and packages installed.
+* Anonymized site ID and environment ID, Umbraco version, and packages installed.
 
 **Minimal** contains:
 
-* Anonymized site ID only
+* Anonymized site ID and environment ID only.
 
 You can see the specific data being sent on each of the levels directly in the **Telemetry Data** Dashboard.
+
+**Site ID and environment ID**
+
+{% hint style="info" %}
+The environment ID is sent from Umbraco 19.1. In earlier versions, only the site ID is sent.
+{% endhint %}
+
+The site ID identifies your project. It comes from the [`Umbraco:CMS:Global:Id`](../../../develop-with-umbraco/configuration/globalsettings.md#id) setting, which is set once and stored with the project. All environments of a project, such as local, staging, and live, share the same site ID.
+
+The environment ID identifies a single environment. It is a random GUID stored in the database, in the `umbracoKeyValue` table under the `UmbracoEnvironmentId` key. The ID is created when you install Umbraco, or when you upgrade an existing site. It isn't derived from the machine, host name, domain, or database, and holds no personal data.
+
+Because the environment ID is stored in the database, all servers in a load-balanced environment share it. A copy of another environment's database reports that environment's ID. For example, a live database restored to a local machine reports the live environment ID. To give the copy its own ID, delete the `UmbracoEnvironmentId` row. A new ID is created the next time telemetry is sent from a server with the `Single` or `SchedulingPublisher` role.
+
+Telemetry is sent once a day. Only servers with the `Single`, `SchedulingPublisher`, or `Unknown` role send the report. A load-balanced environment with one scheduling publisher therefore sends one report, rather than one per server. For more information about server roles, see the [Umbraco in Load Balanced Environments](../../../run-in-production/infrastructure-and-ops/server-setup/load-balancing/README.md) article.
 
 Additionally, Telemetry Data also sends anonymized, analytical data on package usage in Umbraco. Having solid data on package usage is important for both package developers and the Umbraco ecosystem.
 
