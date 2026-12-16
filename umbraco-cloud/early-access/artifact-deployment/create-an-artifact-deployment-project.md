@@ -61,7 +61,7 @@ Zipped to 89.9 MB.
 Uploading artifact (awaiting response) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 89.9 MiB  00:00:00
 Umbraco Cloud is checking the uploaded artifact.
 Artifact 41f03df9-2e0a-41d8-b7d8-981300a849c8 uploaded.
-Deployment 13f3b793-1c94-4d84-a6fe-efe8300cc009 to development started.
+Deployment 13f3b793-1c94-4d84-a6fe-efe8300cc009 to live started.
 12:08:14 DownloadUri set
 12:08:14 Deployment pending
 12:08:14 Project information set
@@ -79,5 +79,5 @@ Deployment 13f3b793-1c94-4d84-a6fe-efe8300cc009 to development started.
 12:10:59 KUDU deployment log id: 86ab678c997f412ca152b32696843054
 12:10:59 Delete updating marker
 12:11:21 Deployment completed
-Deployment 13f3b793-1c94-4d84-a6fe-efe8300cc009 of artifact 41f03df9-2e0a-41d8-b7d8-981300a849c8 to development: Completed in 3m 7s. It changed the environment.
+Deployment 13f3b793-1c94-4d84-a6fe-efe8300cc009 of artifact 41f03df9-2e0a-41d8-b7d8-981300a849c8 to live: Completed in 3m 7s. It changed the environment.
 ```
