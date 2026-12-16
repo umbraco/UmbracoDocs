@@ -23,12 +23,16 @@ Collections without a custom repository now use the Entity Framework Core (EF Co
 
 To keep using the NPoco repository, set `Umbraco:UIBuilder:FeatureManagement:UseEFCore` to `false`. Keep the following in mind:
 
-* The NPoco repository is obsolete and is scheduled for removal in Umbraco UI Builder 21.
-* The NPoco query notifications, `DatabaseCreatedNotification`, and `IDatabaseFactory` are also scheduled for removal in Umbraco UI Builder 21.
+* The NPoco repository is obsolete and is scheduled for removal in Umbraco UI Builder 21, together with:
+  * The `UseEFCore` setting.
+  * Support for NPoco attributes on entity models. Use .NET data annotations instead.
+  * `SqlQueryBuildingNotification`, `SqlQueryBuiltNotification`, and `DatabaseCreatedNotification`.
+  * `IDatabaseFactory` and `IUIBuilderDbContextAccessor`.
+  * The obsolete `EFCoreRepository` constructor that takes a `UIBuilderDbContext`.
 * A site that uses the NPoco repository logs a warning at startup.
 * The setting is read once, when the site starts. In earlier versions, the repository switched while the site ran. Restart the site after you change the value.
 
-For more information, see the [Entity Framework Core](../advanced/efcore-repositories.md) article.
+For more information, see the [Entity Framework Core](../advanced/efcore-repositories.md) article. For a step-by-step checklist, see the [Migrate from NPoco to Entity Framework Core](migrating-from-npoco-to-efcore.md) article.
 
 ### Entity models and NPoco attributes
 

@@ -16,6 +16,38 @@ Check the [Version Specific Upgrade Notes](upgrading/version-specific.md) articl
 
 This section contains the release notes for Umbraco Workflow 18, including all changes for this version.
 
+### [18.3.4](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.4) (December 16 2026)
+
+{% hint style="warning" %}
+This version includes a migration that deletes duplicate content review records. Back up the database before upgrading.
+{% endhint %}
+
+#### Content review fixes
+
+* Fixes pages being listed more than once in **Workflow** > **Content reviews** and in the content review export. The Content reviews settings screen added a copy of each new review every time **Save** was clicked. Reviews on invariant documents were also stored under the default language, where the document editor did not find them again [#196](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/196).
+* Adds a migration that removes the duplicate content review records already stored. For each page and language, the most recent configuration is kept. Where a page has more than one due date and has never been reviewed, the earliest due date is kept.
+* Content review groups are now inherited in the same way as content approval groups. A document uses the group set for its own language. When none is set, it uses the group set for the default language. This applies to the content type and to each ancestor in turn.
+* Fixes invariant documents not inheriting a review group from an ancestor that varies by culture. These documents showed no inherited group in the **Content reviews** box and were missing from the reviewer's **Stale content** list.
+* Fixes the **Stale content** list missing a reviewer's documents when more than 100 reviews assigned to other groups were due earlier.
+
+{% hint style="info" %}
+
+A document in a non-default language, with no review group set for that language, now inherits the review group set for the default language. These documents can start to appear in the **Stale content** list and in reminder emails for that group.
+
+{% endhint %}
+
+#### Performance improvements
+
+* Improves Backoffice performance on sites with many active workflows or many content reviews. The pending approval and pending review flags no longer query the database for every document tree, item, and search response.
+* The content review lists read only the requested page of results. Previously, every review that was due was read in full to show one page.
+* Adds a database index to the content review table. The index is added by a migration when upgrading.
+* A pending review flag can take up to one minute to appear after a review becomes due.
+* The `IInstancesRepository`, `IContentReviewNodeRepository`, and `IContentReviewConfigRepository` interfaces have new methods. Each has a default implementation, so custom implementations do not need to change.
+
+#### Other bug fixes
+
+* Fixes notification emails sent to an approval group's email address showing raw keys, such as `[summary]`, in the summary. This happened when the group had no group language set. The email now uses the default language [#206](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/206).
+
 ### [18.3.3](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F18.3.3) (December 10 2026)
 
 * Fixes the external approval page showing a "Page Not Found" message in the content preview on headless sites. The new `ExternalApprovalPreviewUrlProviderAlias` setting selects a URL provider, and the approval page shows the external preview URL from that provider. Refer to the [External Approval](getting-started/external-approval.md#content-preview) article for details [#204](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/204).

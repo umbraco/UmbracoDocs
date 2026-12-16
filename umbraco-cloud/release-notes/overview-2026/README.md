@@ -8,6 +8,8 @@ Each item is prefixed with the date (DD/MM) it was added to the release notes. U
 
 ## [December 2026](2026-12-releasenotes.md)
 
+* [15/12] - **CI/CD Flow changes in Project History** - See who turned CI/CD Flow on or off, and who rotated a CI/CD API key, on the Project History page.
+* [14/12] - **Sign in to Kudu with Umbraco ID** - Kudu now uses your Umbraco ID when you open it in a browser. Git, CLI tools, and CI/CD pipelines are not affected.
 * [03/12] - **Web Application Firewall** - Decide which requests reach each of your sites. Allow, challenge, or block requests for each domain from the Cloud Portal.
 * [01/12] - **Hostname monitor alerts** - Get an email or webhook notification when one of your hostname monitors reports your site as down.
 * [01/12] - **More Hostname Monitoring locations on Starter and Standard** - Starter now checks up to 2 locations every 10 minutes. Standard checks up to 3 locations.
