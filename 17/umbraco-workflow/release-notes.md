@@ -31,7 +31,9 @@ This version includes a migration that deletes duplicate content review records.
 * Fixes the **Stale content** list missing a reviewer's documents when more than 100 reviews assigned to other groups were due earlier.
 
 {% hint style="info" %}
+
 A document in a non-default language, with no review group set for that language, now inherits the review group set for the default language. These documents can start to appear in the **Stale content** list and in reminder emails for that group.
+
 {% endhint %}
 
 #### Performance improvements
