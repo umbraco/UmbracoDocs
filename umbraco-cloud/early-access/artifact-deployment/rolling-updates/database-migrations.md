@@ -64,7 +64,8 @@ Renaming a column in one deployment breaks the version that is still live. Split
 | Phase | Deployment | Database change | Code |
 | --- | --- | --- | --- |
 | Expand | 1 | Add the new column and copy the data from the old column. | Reads from the new column and writes to both. |
-| Contract | 2 | Drop the old column. | Reads and writes the new column only. |
+| Contract | 2 | None. | Reads and writes the new column only. |
+| Contract | 3 | Drop the old column. | No change. |
 
 ## Umbraco upgrades and package migrations
 
