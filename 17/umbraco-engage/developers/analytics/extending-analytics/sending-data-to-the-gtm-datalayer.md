@@ -49,7 +49,7 @@ The partial view ships inside the Umbraco Engage package, so the file is not in 
 Use the source below as a starting point:
 
 {% hint style="info" %}
-The partial view last changed in Umbraco Engage 17.3. When you upgrade Umbraco Engage, compare your copy with the source below.
+When you upgrade Umbraco Engage, compare your copy with the source below.
 {% endhint %}
 
 {% code title="GTMDataLayerPush.cshtml" %}
