@@ -1,6 +1,10 @@
 ---
 description: >-
-  Deploy a new version of your website to a deployment slot and swap it live without downtime using Rolling Updates.
+  Deploy a new version of your website to a deployment slot and swap it live
+  without downtime using Rolling Updates.
+tags:
+  - early-access
+  - invite-only
 ---
 
 # Rolling Updates
@@ -49,7 +53,7 @@ Load balancing and Rolling Updates solve different problems. Load balancing runs
 To use Rolling Updates, you need:
 
 * The environment hosted on a Dedicated plan. Rolling Updates are set for each environment. For more information, see the [Dedicated Resources](../../../build-and-customize-your-solution/set-up-your-project/project-settings/dedicated-resources.md) article.
-* Artifact Deployments. For more information, see the [Artifact Deployment Overview](../README.md) article.
+* Artifact Deployments. For more information, see the [Artifact Deployment Overview](../) article.
 * The **Admin** role on the project.
 
 ## Enable Rolling Updates
@@ -60,7 +64,7 @@ To use Rolling Updates, you need:
 4. Check that **Rolling Updates readiness** shows that all requirements pass. **Edit** is not available until they do.
 5. Select **Edit**.
 6. Turn on **Rolling Updates**.
-7. Optional: Change the **Health check path** and the **Expected status codes**. For more information, see [Configure the health check](#configure-the-health-check).
+7. Optional: Change the **Health check path** and the **Expected status codes**. For more information, see [Configure the health check](./#configure-the-health-check).
 8. Select **Save**.
 
 <figure><img src="../../../.gitbook/assets/rolling-updates-settings.png" alt="The Rolling Updates page under Deployments in the Cloud Portal, showing the readiness check, the health check path, and the expected status codes."><figcaption></figcaption></figure>
@@ -71,10 +75,10 @@ Before Umbraco Cloud swaps traffic to the new version, Umbraco Cloud sends reque
 
 By default, the health check requests `/umbraco/api/health/ready` and expects `200 OK`. You can change the path to any path on your site.
 
-| Setting | Description | Default |
-| --- | --- | --- |
-| **Health check path** | The path Umbraco Cloud requests on the deployment slot. | `/umbraco/api/health/ready` |
-| **Expected status codes** | The HTTP status codes that count as healthy, separated by commas. For example: `200, 301`. | `200` |
+| Setting                   | Description                                                                                | Default                     |
+| ------------------------- | ------------------------------------------------------------------------------------------ | --------------------------- |
+| **Health check path**     | The path Umbraco Cloud requests on the deployment slot.                                    | `/umbraco/api/health/ready` |
+| **Expected status codes** | The HTTP status codes that count as healthy, separated by commas. For example: `200, 301`. | `200`                       |
 
 To configure the health check:
 
@@ -86,7 +90,5 @@ To configure the health check:
 6. Select **Save**.
 
 {% hint style="info" %}
-
 Use a path that returns a successful response only when the website is ready. For example, a path that depends on the database connection gives a more reliable result than a static file.
-
 {% endhint %}

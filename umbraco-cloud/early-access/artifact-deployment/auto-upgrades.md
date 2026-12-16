@@ -1,6 +1,10 @@
 ---
 description: >-
-  Set up a scheduled pipeline that keeps Umbraco minor and patch versions up to date on projects that use Artifact Deployments.
+  Set up a scheduled pipeline that keeps Umbraco minor and patch versions up to
+  date on projects that use Artifact Deployments.
+tags:
+  - early-access
+  - invite-only
 ---
 
 # How to Manage Auto-Upgrades with Artifact Deployments
@@ -17,9 +21,7 @@ This article describes two ways to add automatic upgrades. Both are available fo
 Neither scenario is the right choice for every project. Your development team and your governance requirements decide which one fits.
 
 {% hint style="info" %}
-
 Sample 05 is a reference implementation to take inspiration from. Adapt it to your own pipelines and governance, and maintain it as part of your codebase.
-
 {% endhint %}
 
 ## Prerequisites
@@ -31,9 +33,7 @@ Sample 05 is a reference implementation to take inspiration from. Adapt it to yo
 * For the upgrade and deploy scenario: the project ID and the CI/CD API key from the Cloud Portal.
 
 {% hint style="warning" %}
-
 The job file format of the Dependabot CLI is not formally documented and can change. Pin the Dependabot CLI version you have tested.
-
 {% endhint %}
 
 ## What Gets Upgraded
@@ -47,9 +47,7 @@ Both scenarios run the same Dependabot job, defined in `umbraco-updates.yml`. Th
 * **One change for all packages.** A dependency group puts every Umbraco update in one pull request or commit. Products released together, such as Umbraco CMS and Umbraco Forms, move together.
 
 {% hint style="info" %}
-
 Major upgrades still require a manual upgrade. Major versions can contain breaking changes that need code changes and testing. For more information, see the [Major Upgrades](../../optimize-and-maintain-your-site/manage-product-upgrades/product-upgrades/major-upgrades.md) article.
-
 {% endhint %}
 
 To upgrade patch versions only, add `version-update:semver-minor` to `update-types` in `ignore-conditions`.
@@ -76,9 +74,7 @@ Each run rebuilds the branch, so the pull request always proposes the latest ver
 For one way to put these together, see `auto-upgrade-pr.yml` in sample 05.
 
 {% hint style="info" %}
-
 On GitHub, pull requests created with `GITHUB_TOKEN` do not start other workflows. Your regular pull request checks do not run on the upgrade pull request. To run them, create the pull request with a GitHub App token.
-
 {% endhint %}
 
 ## Scenario 2: Scheduled Upgrade and Deployment
@@ -107,23 +103,21 @@ If the deployment fails, nothing is committed, and the next scheduled run tries 
 For one way to put these together, see `auto-upgrade-deploy.yml` in sample 05.
 
 {% hint style="warning" %}
-
 A standard deployment restarts Live, and database migrations of the new version run on startup. Schedule the pipeline at a quiet time. Both CI systems use UTC for schedules.
-
 {% endhint %}
 
 ## Choose a Scenario
 
 The pull request scenario trades speed for control. The upgrade and deploy scenario trades control for speed. Use one of the two pipelines, not both, because they upgrade the same packages.
 
-|  | Scenario 1: Pull request | Scenario 2: Upgrade and deploy |
-| --- | --- | --- |
-| Review before Live | Yes, a person merges the pull request | No |
-| Time until Live | Depends on when your team merges | The scheduled run |
-| Runs your test suite and checks | Yes, through your regular pipeline (GitHub requires an App token) | Only what you add to the pipeline |
-| Deploys through | Your regular deploy pipeline | The upgrade pipeline |
-| Write access the pipeline needs | Create branches and pull requests | Push to the default branch |
-| Fits | Teams with review or change-approval requirements | Sites where a short outage after a bad release is acceptable and a fix forward is quick. You can compensate with [Rolling Updates](rolling-updates/README.md). |
+|                                 | Scenario 1: Pull request                                          | Scenario 2: Upgrade and deploy                                                                                                                        |
+| ------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Review before Live              | Yes, a person merges the pull request                             | No                                                                                                                                                    |
+| Time until Live                 | Depends on when your team merges                                  | The scheduled run                                                                                                                                     |
+| Runs your test suite and checks | Yes, through your regular pipeline (GitHub requires an App token) | Only what you add to the pipeline                                                                                                                     |
+| Deploys through                 | Your regular deploy pipeline                                      | The upgrade pipeline                                                                                                                                  |
+| Write access the pipeline needs | Create branches and pull requests                                 | Push to the default branch                                                                                                                            |
+| Fits                            | Teams with review or change-approval requirements                 | Sites where a short outage after a bad release is acceptable and a fix forward is quick. You can compensate with [Rolling Updates](rolling-updates/). |
 
 A minor or patch release can still change behavior, for example when your code uses internal Umbraco APIs. To lower the risk of the upgrade and deploy scenario:
 
@@ -138,9 +132,7 @@ On projects that deploy with Git, Umbraco Cloud can roll out a critical security
 A security patch reaches your website with the next scheduled run of your upgrade pipeline. In the pull request scenario, the patch reaches Live once your team merges the pull request.
 
 {% hint style="warning" %}
-
 You are responsible for keeping your project patched. When Umbraco announces a security release, run the upgrade pipeline manually instead of waiting for the schedule. Follow security announcements on [status.umbraco.io](https://status.umbraco.io/) and the [Umbraco CMS security advisories](https://github.com/umbraco/Umbraco-CMS/security/advisories).
-
 {% endhint %}
 
 Both pipelines can be run manually: `workflow_dispatch` on GitHub Actions, or **Run pipeline** on Azure Pipelines.

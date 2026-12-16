@@ -1,6 +1,10 @@
 ---
 description: >-
-  Build and manage your own Baseline setup for Umbraco Cloud projects that use Artifact Deployments.
+  Build and manage your own Baseline setup for Umbraco Cloud projects that use
+  Artifact Deployments.
+tags:
+  - early-access
+  - invite-only
 ---
 
 # Managing Baselines Projects Using Artifact Deployments
@@ -19,17 +23,17 @@ The [Baseline projects sample](https://github.com/umbraco/Umbraco.Cloud.Samples/
 
 The table compares the managed Baseline feature with a Baseline setup that you manage yourself.
 
-|  | Git Deployments | Artifact Deployments |
-| --- | --- | --- |
-| Create a child project | Select a Baseline project in the **Create Project** wizard | Create a normal Artifact Deployments project |
-| Link between baseline and child | Managed by Umbraco Cloud | Managed in your own repository as branches |
-| Overview of child projects | **Manage child projects** page in the Cloud Portal | Not shown in the Cloud Portal |
-| Push changes to children | **Update selected** in the Cloud Portal | Merge the baseline branch and run your pipeline |
-| Resolve merge conflicts | In the Git repository of the child environment | In your own repository, per child branch |
-| Schema changes | Pushed from the Baseline to the children | Part of the code, merged through branches |
-| Upgrades | Pushed from the Baseline to the children | Package versions updated on the baseline branch |
-| Starter content | **Restore from Baseline** in the backoffice | Startup code you write, deployed with the artifact |
-| Disconnect a child | Disconnect from the Cloud Portal | An administrative task in your own setup |
+|                                 | Git Deployments                                            | Artifact Deployments                               |
+| ------------------------------- | ---------------------------------------------------------- | -------------------------------------------------- |
+| Create a child project          | Select a Baseline project in the **Create Project** wizard | Create a normal Artifact Deployments project       |
+| Link between baseline and child | Managed by Umbraco Cloud                                   | Managed in your own repository as branches         |
+| Overview of child projects      | **Manage child projects** page in the Cloud Portal         | Not shown in the Cloud Portal                      |
+| Push changes to children        | **Update selected** in the Cloud Portal                    | Merge the baseline branch and run your pipeline    |
+| Resolve merge conflicts         | In the Git repository of the child environment             | In your own repository, per child branch           |
+| Schema changes                  | Pushed from the Baseline to the children                   | Part of the code, merged through branches          |
+| Upgrades                        | Pushed from the Baseline to the children                   | Package versions updated on the baseline branch    |
+| Starter content                 | **Restore from Baseline** in the backoffice                | Startup code you write, deployed with the artifact |
+| Disconnect a child              | Disconnect from the Cloud Portal                           | An administrative task in your own setup           |
 
 ## What you need to manage
 
@@ -89,9 +93,7 @@ Set up permissions and branch policies to control who can change what.
 * Store each child's API key in your pipeline's secret store. Never commit API keys to the repository.
 
 {% hint style="warning" %}
-
 Branch policies control who can change a branch, not who can read it. Everyone with read access to the repository can see the code of every child project. If child projects belong to different customers and their code must stay separate, consider a repository per child project instead.
-
 {% endhint %}
 
 ## Merging the baseline branch into child branches
@@ -149,9 +151,7 @@ Consider the following:
 To reduce maintenance, keep a shared pipeline template on the baseline branch. The template then reaches every child through the normal merges.
 
 {% hint style="info" %}
-
-Roll out changes to a pilot child project first, then to the rest. For Live deployments without downtime, see the [Rolling Updates article](rolling-updates/README.md).
-
+Roll out changes to a pilot child project first, then to the rest. For Live deployments without downtime, see the [Rolling Updates article](rolling-updates/).
 {% endhint %}
 
 ## Moving an existing Baseline setup to Artifact Deployments
@@ -169,12 +169,12 @@ The complexity grows with the number of child projects and stakeholders.
 
 ## Related articles
 
-* [Artifact Deployment Overview](README.md)
+* [Artifact Deployment Overview](./)
 * [Baselines](../../begin-your-cloud-journey/creating-a-cloud-project/baselines.md)
 * [Manage Baseline Children](../../build-and-customize-your-solution/handle-deployments-and-environments/manage-baseline-children.md)
 * [How to Deploy using GitHub Actions](deploy-with-github-actions.md)
 * [How to Deploy using Azure Pipelines](deploy-with-azure-pipelines.md)
-* [Umbraco CLI](../umbraco-cli/README.md)
-* [Rolling Updates](rolling-updates/README.md)
+* [Umbraco CLI](../umbraco-cli/)
+* [Rolling Updates](rolling-updates/)
 * [Baseline projects sample](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/04-baselines): Workflows and pipelines for a Baseline setup with GitHub Actions and Azure Pipelines.
 * [Umbraco Cloud Samples](https://github.com/umbraco/Umbraco.Cloud.Samples): All deployment samples for Umbraco Cloud.

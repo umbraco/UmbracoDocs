@@ -1,6 +1,10 @@
 ---
 description: >-
-  Plan database changes and Umbraco upgrades so the old and new versions of your website can share the database during a Rolling Update.
+  Plan database changes and Umbraco upgrades so the old and new versions of your
+  website can share the database during a Rolling Update.
+tags:
+  - early-access
+  - invite-only
 ---
 
 # Managing Database Migrations
@@ -10,25 +14,23 @@ The deployment slot connects to the Live database, including while you preview t
 Any migration that runs when the new version starts changes the database for the version that is still live. Visitors on the Live site use the migrated database before you swap.
 
 {% hint style="warning" %}
-
 Previewing a deployment slot is not isolated from Live. Database and content migrations run against the Live database as soon as the new version starts on the slot.
-
 {% endhint %}
 
 ## Which changes are safe
 
 Most day-to-day development work is safe to deploy with Rolling Updates. Code changes and additions to Document Types do not change the database in a way that breaks the running version.
 
-| Change | Safe with Rolling Updates | Notes |
-| --- | --- | --- |
-| Code changes (controllers, views, services, front-end assets) | Yes | |
-| Add a Document Type, property, or Data Type | Yes | Additions do not affect the running version. |
-| Umbraco CMS patch or minor upgrade | Yes | |
-| Add a custom table or nullable column | Yes | |
-| Rename or remove a custom column or table | No | Use a two-phase migration. |
-| Change a custom column type | No | Use a two-phase migration. |
-| Umbraco CMS major upgrade | No | Disable Rolling Updates first. See [Umbraco upgrades and package migrations](#umbraco-upgrades-and-package-migrations). |
-| Umbraco Forms, Deploy, or Commerce major upgrade | No | Disable Rolling Updates first. See [Umbraco packages](#umbraco-packages). |
+| Change                                                        | Safe with Rolling Updates | Notes                                                                                                                                         |
+| ------------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Code changes (controllers, views, services, front-end assets) | Yes                       |                                                                                                                                               |
+| Add a Document Type, property, or Data Type                   | Yes                       | Additions do not affect the running version.                                                                                                  |
+| Umbraco CMS patch or minor upgrade                            | Yes                       |                                                                                                                                               |
+| Add a custom table or nullable column                         | Yes                       |                                                                                                                                               |
+| Rename or remove a custom column or table                     | No                        | Use a two-phase migration.                                                                                                                    |
+| Change a custom column type                                   | No                        | Use a two-phase migration.                                                                                                                    |
+| Umbraco CMS major upgrade                                     | No                        | Disable Rolling Updates first. See [Umbraco upgrades and package migrations](database-migrations.md#umbraco-upgrades-and-package-migrations). |
+| Umbraco Forms, Deploy, or Commerce major upgrade              | No                        | Disable Rolling Updates first. See [Umbraco packages](database-migrations.md#umbraco-packages).                                               |
 
 ## Roll forward
 
@@ -61,11 +63,11 @@ Remove the old structure once no running version depends on it.
 
 Renaming a column in one deployment breaks the version that is still live. Split the rename into two phases instead:
 
-| Phase | Deployment | Database change | Code |
-| --- | --- | --- | --- |
-| Expand | 1 | Add the new column and copy the data from the old column. | Reads from the new column and writes to both. |
-| Contract | 2 | None. | Reads and writes the new column only. |
-| Contract | 3 | Drop the old column. | No change. |
+| Phase    | Deployment | Database change                                           | Code                                          |
+| -------- | ---------- | --------------------------------------------------------- | --------------------------------------------- |
+| Expand   | 1          | Add the new column and copy the data from the old column. | Reads from the new column and writes to both. |
+| Contract | 2          | None.                                                     | Reads and writes the new column only.         |
+| Contract | 3          | Drop the old column.                                      | No change.                                    |
 
 ## Umbraco upgrades and package migrations
 
@@ -80,15 +82,13 @@ The upgraded version runs these migrations against the Live database when the ne
 
 The recommended approach for major upgrades is to disable Rolling Updates before you deploy. Only a single instance then runs against the shared database while the upgrade migrations run.
 
-1. Disable Rolling Updates for the environment. See [Enable Rolling Updates](README.md#enable-rolling-updates).
+1. Disable Rolling Updates for the environment. See [Enable Rolling Updates](./#enable-rolling-updates).
 2. Deploy the major upgrade with a standard deployment.
 3. Confirm the upgrade completed and the website runs as expected.
 4. Enable Rolling Updates again.
 
 {% hint style="warning" %}
-
 A standard deployment restarts the website. Plan major upgrades during a low-traffic window.
-
 {% endhint %}
 
 ### Umbraco packages

@@ -1,6 +1,10 @@
 ---
 description: >-
-  Deploy an artifact to a deployment slot with the Umbraco CLI, preview the new version, and swap it live or reject it.
+  Deploy an artifact to a deployment slot with the Umbraco CLI, preview the new
+  version, and swap it live or reject it.
+tags:
+  - early-access
+  - invite-only
 ---
 
 # Deploy and Swap
@@ -9,7 +13,7 @@ You deploy to the deployment slot with the Umbraco CLI. The CLI uses the Umbraco
 
 ## Before you begin
 
-This article assumes that the .NET SDK and the Umbraco CLI are installed. For more information, see the [Umbraco CLI article](../../umbraco-cli/README.md).
+This article assumes that the .NET SDK and the Umbraco CLI are installed. For more information, see the [Umbraco CLI article](../../umbraco-cli/).
 
 * Get the project ID and the CI/CD API key from the Cloud Portal under **Deployments** > **Pipelines**.
 * Connect your local repository to the Umbraco Cloud project. The command asks for the project ID and the CI/CD API key.
@@ -62,9 +66,7 @@ Open the slot URL from the command output and check the website. You can also fi
 The deployment slot uses the same basic authentication and IP allow-list as the Live environment. In a pipeline, the agent that checks the slot needs the same credentials or an allow-listed IP address.
 
 {% hint style="warning" %}
-
 The deployment slot connects to the Live database. Changes you make on the slot, such as content edits, affect the Live website.
-
 {% endhint %}
 
 ## Swap the deployment slot with the environment
@@ -75,7 +77,7 @@ Swap the deployment slot into the Live environment. Pass the deployment ID from 
 umbraco cloud deployments swap --environment <environment-alias> --deployment-id <deployment-id>
 ```
 
-Before the swap, Umbraco Cloud runs the health check against the deployment slot. Traffic moves to the new version only when the health check passes. For more information, see [Configure the health check](README.md#configure-the-health-check).
+Before the swap, Umbraco Cloud runs the health check against the deployment slot. Traffic moves to the new version only when the health check passes. For more information, see [Configure the health check](./#configure-the-health-check).
 
 If the new version is not ready to go live, reject the deployment instead. The Live environment keeps running the current version.
 
@@ -88,7 +90,6 @@ umbraco cloud deployments reject --environment live --deployment-id <deployment-
 In a CI/CD pipeline, read the deployment ID and slot URL from the JSON output. Pass the deployment ID to swap or reject, so only the deployment you checked goes live. The `--output` (`-o`) option accepts `text` or `json`.
 
 {% code title="deploy.sh" %}
-
 ```bash
 # Example: check the deployment slot, then swap or reject the deployment.
 
@@ -103,7 +104,6 @@ else
   umbraco cloud deployments reject --environment live --deployment-id "$deploymentId"
 fi
 ```
-
 {% endcode %}
 
 `check-site.sh` is a placeholder for your own checks against the slot URL.

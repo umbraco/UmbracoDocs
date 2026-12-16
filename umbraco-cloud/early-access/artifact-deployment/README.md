@@ -1,8 +1,10 @@
 ---
 description: >-
-  Information about the early access Artifact Deployment feature on Umbraco Cloud.
+  Information about the early access Artifact Deployment feature on Umbraco
+  Cloud.
 tags:
   - early-access
+  - invite-only
 ---
 
 # Artifact Deployment Overview

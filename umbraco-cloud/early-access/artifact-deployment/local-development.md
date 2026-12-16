@@ -1,6 +1,10 @@
 ---
 description: >-
-  Pull the configuration and secrets of your Umbraco Cloud project to your machine with the Umbraco CLI and use them in your local site.
+  Pull the configuration and secrets of your Umbraco Cloud project to your
+  machine with the Umbraco CLI and use them in your local site.
+tags:
+  - early-access
+  - invite-only
 ---
 
 # Managing Project Configuration and Local Development
@@ -19,33 +23,29 @@ In this article, you learn how to:
 
 * An existing Umbraco Cloud project that uses Artifact Deployments.
 * The [.NET SDK 10](https://dotnet.microsoft.com/download) or later.
-* The Umbraco CLI, installed. For more information, see the [Umbraco CLI article](../umbraco-cli/README.md).
+* The Umbraco CLI, installed. For more information, see the [Umbraco CLI article](../umbraco-cli/).
 * The project ID and CI/CD API key. Find both in the Cloud Portal under **Deployments** > **Pipelines**.
 
 {% hint style="warning" %}
-
 The CI/CD API key can deploy to every environment of the project. Treat the key as a secret and never store it in your source code.
-
 {% endhint %}
 
 ## Where project configuration lives
 
 An Umbraco Cloud project keeps its configuration in different places. Shared settings live in your project files. Secrets come from Umbraco Cloud and stay out of your source code.
 
-| File or source | Holds | Part of your source code |
-| --- | --- | --- |
-| `appsettings.json` | Shared Umbraco CMS settings | Yes |
-| User secrets of your web project | The configuration and secrets pulled from a Cloud environment, such as the Umbraco Deploy settings and Umbraco ID values. They are stored in your user profile, outside your repository. | No |
-| Umbraco CLI credentials file | The CI/CD API key you entered with `umbraco cloud configuration connect`. The file is in your user profile, outside your repository. | No |
-| Environment variables on Umbraco Cloud | Secrets for each environment, such as Umbraco Deploy keys and Umbraco ID values | No |
-| Project Secrets and App Settings | Secrets and settings you manage yourself, such as third-party API keys. Each is tied to one environment and is not part of the pulled configuration. | No |
+| File or source                         | Holds                                                                                                                                                                                    | Part of your source code |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `appsettings.json`                     | Shared Umbraco CMS settings                                                                                                                                                              | Yes                      |
+| User secrets of your web project       | The configuration and secrets pulled from a Cloud environment, such as the Umbraco Deploy settings and Umbraco ID values. They are stored in your user profile, outside your repository. | No                       |
+| Umbraco CLI credentials file           | The CI/CD API key you entered with `umbraco cloud configuration connect`. The file is in your user profile, outside your repository.                                                     | No                       |
+| Environment variables on Umbraco Cloud | Secrets for each environment, such as Umbraco Deploy keys and Umbraco ID values                                                                                                          | No                       |
+| Project Secrets and App Settings       | Secrets and settings you manage yourself, such as third-party API keys. Each is tied to one environment and is not part of the pulled configuration.                                     | No                       |
 
 Umbraco Cloud returns the values as environment variable names. The CLI writes them to user secrets as configuration keys. For example, `Umbraco__Cloud__Deploy__Settings__ApiKey` becomes `Umbraco:Cloud:Deploy:Settings:ApiKey`.
 
 {% hint style="info" %}
-
 Umbraco Cloud deployments never include `.env` or `.env.*` files. User secrets are stored outside your project folder, so they are never part of an artifact.
-
 {% endhint %}
 
 ## Pull the configuration from Umbraco Cloud
@@ -72,9 +72,7 @@ When running the command above, the following happens:
 The output lists only the names of the values, never the values themselves.
 
 {% hint style="info" %}
-
 Commit the change to your `.csproj` file. The CLI uses the `UserSecretsId` to find the project, and everyone on your team gets the same user secrets ID.
-
 {% endhint %}
 
 Run the command again to enter a regenerated API key, or to switch to another project. When you switch, the CLI copies your own user secrets to the new project. The values pulled for the previous project are not copied.
@@ -101,8 +99,8 @@ To run your project locally and deploy your changes to Umbraco Cloud, see the [H
 
 ## Related articles
 
-* [Artifact Deployment Overview](README.md)
-* [Umbraco CLI](../umbraco-cli/README.md)
+* [Artifact Deployment Overview](./)
+* [Umbraco CLI](../umbraco-cli/)
 * [How to Deploy to Cloud When working locally](deploy-from-local.md)
-* [Umbraco CI/CD Flow](../../build-and-customize-your-solution/handle-deployments-and-environments/umbraco-cicd/README.md)
+* [Umbraco CI/CD Flow](../../build-and-customize-your-solution/handle-deployments-and-environments/umbraco-cicd/)
 * [Working with a Cloud database locally](../../build-and-customize-your-solution/set-up-your-project/databases/cloud-database/local-database.md)

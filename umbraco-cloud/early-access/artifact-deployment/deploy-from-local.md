@@ -1,6 +1,10 @@
 ---
 description: >-
-  Run your Umbraco project locally and deploy your changes to an Umbraco Cloud environment with the Umbraco CLI.
+  Run your Umbraco project locally and deploy your changes to an Umbraco Cloud
+  environment with the Umbraco CLI.
+tags:
+  - early-access
+  - invite-only
 ---
 
 # How to Deploy to Cloud When Working Locally
@@ -13,7 +17,7 @@ Before you start, connect your local project to your Cloud project and pull the 
 
 * A local Umbraco project connected to an Umbraco Cloud project that uses Artifact Deployments. The configuration must be pulled using `umbraco cloud configuration connect`.
 * The [.NET SDK 10](https://dotnet.microsoft.com/download) or later.
-* The Umbraco CLI, installed. For more information, see the [Umbraco CLI article](../umbraco-cli/README.md).
+* The Umbraco CLI, installed. For more information, see the [Umbraco CLI article](../umbraco-cli/).
 
 ## Umbraco Deploy settings
 
@@ -58,6 +62,6 @@ umbraco cloud deployments reject --environment <environment-alias> --deployment-
 ## Related articles
 
 * [Managing Project Configuration and Local Development](local-development.md)
-* [Umbraco CLI](../umbraco-cli/README.md)
-* [Artifact Deployment Overview](README.md)
-* [Umbraco CI/CD Flow](../../build-and-customize-your-solution/handle-deployments-and-environments/umbraco-cicd/README.md)
+* [Umbraco CLI](../umbraco-cli/)
+* [Artifact Deployment Overview](./)
+* [Umbraco CI/CD Flow](../../build-and-customize-your-solution/handle-deployments-and-environments/umbraco-cicd/)

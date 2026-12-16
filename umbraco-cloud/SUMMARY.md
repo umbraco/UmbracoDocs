@@ -2,7 +2,7 @@
 
 * [Welcome to Umbraco Cloud Documentation](README.md)
 
-## Explore Umbraco Cloud
+## <i class="fa-rocket-vertical">:rocket-vertical:</i> Explore Umbraco Cloud
 
 * [What is Umbraco Cloud?](explore-umbraco-cloud/what-is-umbraco-cloud/README.md)
   * [Frequently asked questions](explore-umbraco-cloud/what-is-umbraco-cloud/frequently-asked-questions.md)
@@ -12,7 +12,7 @@
 * [Technology](explore-umbraco-cloud/technology-overview/README.md)
   * [Repositories in a Cloud Project](explore-umbraco-cloud/technology-overview/repositories-in-a-cloud-project.md)
 
-## Begin your Cloud Journey
+## <i class="fa-handshake">:handshake:</i> Begin your Cloud Journey
 
 * [Create a Cloud Project](begin-your-cloud-journey/creating-a-cloud-project/README.md)
   * [Migrate to Umbraco Cloud](begin-your-cloud-journey/creating-a-cloud-project/migrate-to-umbraco-cloud.md)
@@ -31,7 +31,7 @@
     * [Technical Contact](begin-your-cloud-journey/project-features/team-members/technical-contact.md)
   * [Secrets Management](begin-your-cloud-journey/project-features/secrets-management.md)
 
-## Build and Customize Your Solution
+## <i class="fa-gear">:gear:</i> Build and Customize Your Solution
 
 * [Set Up Your Project](build-and-customize-your-solution/set-up-your-project/README.md)
   * [Project Settings](build-and-customize-your-solution/set-up-your-project/project-settings/README.md)
@@ -87,7 +87,7 @@
   * [Manage Baseline Children](build-and-customize-your-solution/handle-deployments-and-environments/manage-baseline-children.md)
 * [Sustainability Best Practices](https://docs.umbraco.com/sustainability-best-practices/)
 
-## Expand Your Project’s Capabilities
+## <i class="fa-grid-2-plus">:grid-2-plus:</i> Expand Your Project’s Capabilities
 
 * [Boost your Project](expand-your-projects-capabilities/boost-your-project.md)
 * [Cloud Extensions](expand-your-projects-capabilities/cloud-extensions/README.md)
@@ -98,7 +98,7 @@
   * [Application Insights](expand-your-projects-capabilities/external-services/application-insights.md)
   * [Umbraco Cloud Service IP Addresses](expand-your-projects-capabilities/external-services/cloud-service-ip-addresses.md)
 
-## Go Live
+## <i class="fa-display-chart-up">:display-chart-up:</i> Go Live
 
 * [Launch Your Site](go-live/launching-your-site.md)
 * [Manage Hostnames](go-live/manage-hostnames/README.md)
@@ -107,7 +107,7 @@
   * [Custom Certificates](go-live/manage-hostnames/security-certificates.md)
   * [Hostname Pre-Validation](go-live/manage-hostnames/hostname-pre-validation.md)
 
-## Optimize and Maintain Your Site
+## <i class="fa-wrench">:wrench:</i> Optimize and Maintain Your Site
 
 * [Manage Product Upgrades](optimize-and-maintain-your-site/manage-product-upgrades/README.md)
   * [Product Upgrades](optimize-and-maintain-your-site/manage-product-upgrades/product-upgrades/README.md)
@@ -184,7 +184,7 @@
     * [How to Deploy Using Rolling Updates with Pipelines](early-access/artifact-deployment/rolling-updates/rolling-updates-with-pipelines.md)
 * [Umbraco CLI](early-access/umbraco-cli/README.md)
 
-## Release Notes
+## <i class="fa-memo-circle-check">:memo-circle-check:</i> Release Notes
 
 * [Overview 2026](release-notes/overview-2026/README.md)
   * [December 2026](release-notes/overview-2026/2026-12-releasenotes.md)
