@@ -99,7 +99,7 @@ The `[ComposeAfter]` attribute makes sure your registration replaces the one Umb
 Each site and each server needs its own index folder. Don't use the same folder for two sites, or for two instances in a load-balanced setup.
 {% endhint %}
 
-Existing indexes aren't moved to the new folder. Move the index files yourself, or rebuild the indexes from the backoffice after the change.
+Existing indexes aren't moved to the new folder. Move the index files yourself, or [rebuild the indexes](../search/backoffice.md#rebuilding-an-index) after the change.
 
 Umbraco creates the folder if it doesn't exist. Each index is stored in a subfolder named after the index, for example `Umb_PublishedContent`. When `ZeroDowntimeIndexing` is enabled, each index uses two subfolders, for example `Umb_PublishedContent_a` and `Umb_PublishedContent_b`.
 

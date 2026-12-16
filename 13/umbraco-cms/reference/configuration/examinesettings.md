@@ -76,7 +76,7 @@ public class ExamineIndexLocationComposer : IComposer
 Each site and each server needs its own index folder. Don't use the same folder for two sites, or for two instances in a load-balanced setup.
 {% endhint %}
 
-Existing indexes aren't moved to the new folder. Move the index files yourself, or rebuild the indexes from the backoffice after the change.
+Existing indexes aren't moved to the new folder. Move the index files yourself, or [rebuild the indexes](../searching/examine/examine-management.md#index-info) after the change.
 
 Umbraco creates the folder if it doesn't exist. Each index is stored in a subfolder named after the index, for example `ExternalIndex`.
 
