@@ -536,7 +536,7 @@ Start-Item: posts
 ## Working with block-based editors
 
 {% hint style="info" %}
-If you are not familiar with block-based editors, refer to the [Block Editor article](https://docs.umbraco.com/umbraco-cms/fundamentals/backoffice/property-editors/built-in-umbraco-property-editors/block-editor).
+If you are not familiar with block-based editors, refer to the [Block Editors](../../../model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/README.md) article.
 {% endhint %}
 
 In the API output, a block has little value without its contained properties. Therefore, the content and settings properties of blocks are always included in the output. However, these properties are not expanded. As such, we can apply expansion and limiting to the contained properties.
@@ -1133,7 +1133,7 @@ The `markup` contains a `umb-rte-block` (or `umb-rte-block-inline`) tag for each
 - `data-content-id`: The ID of the block content element.
 - `data-block-id`: The ID of the block placement. The matching item in `blocks` has the same value in its `id` property.
 
-Use `data-block-id` to find the block that belongs to each tag. The same library block can be placed several times in one rich text. Each placement then shares the content ID but has its own block ID and settings.
+Use `data-block-id` to find the block that belongs to each tag. The same library block can be placed more than once in one rich text. Each placement then shares the content ID but has its own block ID and settings.
 
 When rich text is output as JSON (`RichTextOutputAsJson`), the same values are available in the `content-id` and `block-id` attributes of each block element.
 
