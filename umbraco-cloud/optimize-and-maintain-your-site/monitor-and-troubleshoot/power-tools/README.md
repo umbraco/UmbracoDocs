@@ -4,11 +4,30 @@ Kudu is an open-source engine behind Git deployments to Azure. It gives us basic
 
 To access Kudu, you will have to be an admin on the project.
 
-Kudu is available for each environment on your Umbraco Cloud project. You can find the link by clicking the environment name in the Umbraco Cloud portal. When you are prompted to log in, use your Umbraco Cloud credentials.
+Kudu is available for each environment on your Umbraco Cloud project. You can find the link by clicking the environment name in the Umbraco Cloud portal.
 
 {% embed url="https://www.youtube.com/embed/vy6fRXMA9mE?rel=0" %}
 Using Kudu on Umbraco Cloud
 {% endembed %}
+
+## Signing in to Kudu
+
+When you open Kudu in a browser, you sign in with Umbraco ID. Umbraco ID is the same login you use for the Umbraco Cloud Portal, so Kudu needs no separate username and password.
+
+* If you are already signed in to the Umbraco Cloud Portal, Kudu signs you in automatically.
+* If you are not signed in, Kudu redirects you to the Umbraco ID sign-in page. After you sign in, you return to Kudu.
+
+Kudu checks your access to the environment on every request. If you do not have access to the environment, Kudu shows an access denied error.
+
+### Tools and scripts
+
+Git, the Azure CLI, Visual Studio, and other tools that connect to Kudu directly still use a username and password. Nothing changes for these tools or for your CI/CD pipelines.
+
+### If you see a username and password prompt
+
+Some company networks use proxies that remove the browser information Kudu uses to detect a sign-in. In that case, the browser shows a username and password prompt instead of the Umbraco ID sign-in page.
+
+To sign in with Umbraco ID, add `/uc-auth/login` to the end of the Kudu URL. For example: `https://dev-mysite.scm.euwest01.umbraco.io/uc-auth/login`.
 
 ## What can you do from Kudu?
 
