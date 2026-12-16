@@ -102,7 +102,7 @@ Decision is experimental. This setting is only shown when the `Umbraco:AI:Experi
 
 When set, this profile is used by:
 
-- `IAIDecisionService.AskAsync()` without a profile
+- `IAIDecisionService.GetDecisionAsync()` and `CreateDecisionClientAsync()` when the builder names no profile
 - The Decision Management API and `UaiDecisionController` without a `profileIdOrAlias`
 - The Ask Yes/No, Ask Pick-One, Ask Score, and Ask Questions Umbraco Automate actions without a profile
 - Agent routing in "Auto" mode, which tries Decision before the classifier chat profile. See [Decision-Based Routing](../add-ons/agent-copilot/copilot.md#decision-based-routing)
