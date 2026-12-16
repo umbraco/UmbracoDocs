@@ -46,6 +46,8 @@ This partial will render the following output:
 
 The partial view ships inside the Umbraco Engage package, so the file is not in your project. To change what the view pushes, add your own `GTMDataLayerPush.cshtml` at `Views/Partials/Umbraco.Engage/` in your project. Your file then takes precedence over the file in the package.
 
+Use the source below as a starting point:
+
 {% hint style="info" %}
 The partial view last changed in Umbraco Engage 17.3. When you upgrade Umbraco Engage, compare your copy with the source below.
 {% endhint %}
