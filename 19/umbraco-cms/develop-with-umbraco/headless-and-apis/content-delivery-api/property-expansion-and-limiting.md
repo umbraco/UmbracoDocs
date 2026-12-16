@@ -1128,6 +1128,19 @@ Start-Item: articles
 
 ### Rich Text Editor (with blocks)
 
+The `markup` contains a `umb-rte-block` (or `umb-rte-block-inline`) tag for each block placed in the rich text. The tag carries two attributes:
+
+- `data-content-id`: The ID of the block content element.
+- `data-block-id`: The ID of the block placement. The matching item in `blocks` has the same value in its `id` property.
+
+Use `data-block-id` to find the block that belongs to each tag. The same library block can be placed several times in one rich text. Each placement then shares the content ID but has its own block ID and settings.
+
+When rich text is output as JSON (`RichTextOutputAsJson`), the same values are available in the `content-id` and `block-id` attributes of each block element.
+
+{% hint style="info" %}
+The `data-block-id` attribute and the block `id` property are available from Umbraco 19.1. Blocks saved without a block ID, for example by an older Umbraco version, use the content ID as the block ID.
+{% endhint %}
+
 **Request**
 
 ```http
@@ -1154,9 +1167,10 @@ Start-Item: articles
     "id": "785a7731-4312-4ed6-b11c-2f82db85c930",
     "properties": {
         "richText": {
-            "markup": "<p>Proin mattis enim arcu, ac maximus magna auctor a. Proin sed porttitor nibh, eget venenatis felis. Pellentesque mattis feugiat ultrices. Duis libero velit, sagittis eu nunc euismod, lacinia aliquam elit.</p>\n<umb-rte-block data-content-id=\"a42d825e-383c-4699-ae7f-eb851c0a5b13\"></umb-rte-block>\n<p>Nulla quis fringilla sem. Integer id lacus sit amet ante gravida ullamcorper ac in neque. Etiam at ipsum a augue laoreet commodo. Vestibulum bibendum viverra diam, vel dignissim nunc suscipit id.&nbsp;</p>\n<umb-rte-block data-content-id=\"724ecae7-3118-46a8-8dc2-a9bf9e10efdb\"></umb-rte-block>\n<p>&nbsp;</p>",
+            "markup": "<p>Proin mattis enim arcu, ac maximus magna auctor a. Proin sed porttitor nibh, eget venenatis felis. Pellentesque mattis feugiat ultrices. Duis libero velit, sagittis eu nunc euismod, lacinia aliquam elit.</p>\n<umb-rte-block data-content-id=\"a42d825e-383c-4699-ae7f-eb851c0a5b13\" data-block-id=\"3f1c7d52-8e4b-4b9a-a6d1-0c2e5f7b9a41\"></umb-rte-block>\n<p>Nulla quis fringilla sem. Integer id lacus sit amet ante gravida ullamcorper ac in neque. Etiam at ipsum a augue laoreet commodo. Vestibulum bibendum viverra diam, vel dignissim nunc suscipit id.&nbsp;</p>\n<umb-rte-block data-content-id=\"724ecae7-3118-46a8-8dc2-a9bf9e10efdb\" data-block-id=\"c86e0b19-5d27-4f3e-9b8a-71d4e2a6f053\"></umb-rte-block>\n<p>&nbsp;</p>",
             "blocks": [
                 {
+                    "id": "3f1c7d52-8e4b-4b9a-a6d1-0c2e5f7b9a41",
                     "content": {
                         "contentType": "featuredPost",
                         "id": "a42d825e-383c-4699-ae7f-eb851c0a5b13",
@@ -1189,6 +1203,7 @@ Start-Item: articles
                     }
                 },
                 {
+                    "id": "c86e0b19-5d27-4f3e-9b8a-71d4e2a6f053",
                     "content": {
                         "contentType": "featuredPost",
                         "id": "724ecae7-3118-46a8-8dc2-a9bf9e10efdb",
@@ -1258,9 +1273,10 @@ Start-Item: articles
     "id": "785a7731-4312-4ed6-b11c-2f82db85c930",
     "properties": {
         "richText": {
-            "markup": "<p>Proin mattis enim arcu, ac maximus magna auctor a. Proin sed porttitor nibh, eget venenatis felis. Pellentesque mattis feugiat ultrices. Duis libero velit, sagittis eu nunc euismod, lacinia aliquam elit.</p>\n<umb-rte-block data-content-id=\"a42d825e-383c-4699-ae7f-eb851c0a5b13\"></umb-rte-block>\n<p>Nulla quis fringilla sem. Integer id lacus sit amet ante gravida ullamcorper ac in neque. Etiam at ipsum a augue laoreet commodo. Vestibulum bibendum viverra diam, vel dignissim nunc suscipit id.&nbsp;</p>\n<umb-rte-block data-content-id=\"724ecae7-3118-46a8-8dc2-a9bf9e10efdb\"></umb-rte-block>\n<p>&nbsp;</p>",
+            "markup": "<p>Proin mattis enim arcu, ac maximus magna auctor a. Proin sed porttitor nibh, eget venenatis felis. Pellentesque mattis feugiat ultrices. Duis libero velit, sagittis eu nunc euismod, lacinia aliquam elit.</p>\n<umb-rte-block data-content-id=\"a42d825e-383c-4699-ae7f-eb851c0a5b13\" data-block-id=\"3f1c7d52-8e4b-4b9a-a6d1-0c2e5f7b9a41\"></umb-rte-block>\n<p>Nulla quis fringilla sem. Integer id lacus sit amet ante gravida ullamcorper ac in neque. Etiam at ipsum a augue laoreet commodo. Vestibulum bibendum viverra diam, vel dignissim nunc suscipit id.&nbsp;</p>\n<umb-rte-block data-content-id=\"724ecae7-3118-46a8-8dc2-a9bf9e10efdb\" data-block-id=\"c86e0b19-5d27-4f3e-9b8a-71d4e2a6f053\"></umb-rte-block>\n<p>&nbsp;</p>",
             "blocks": [
                 {
+                    "id": "3f1c7d52-8e4b-4b9a-a6d1-0c2e5f7b9a41",
                     "content": {
                         "contentType": "featuredPost",
                         "id": "a42d825e-383c-4699-ae7f-eb851c0a5b13",
@@ -1311,6 +1327,7 @@ Start-Item: articles
                     }
                 },
                 {
+                    "id": "c86e0b19-5d27-4f3e-9b8a-71d4e2a6f053",
                     "content": {
                         "contentType": "featuredPost",
                         "id": "724ecae7-3118-46a8-8dc2-a9bf9e10efdb",
