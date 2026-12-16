@@ -1,6 +1,12 @@
+---
+description: >-
+  Create an Umbraco project with the Umbraco CLI, run it locally, and deploy it to the live environment of an Artifact Deployment project.
+---
+
 # Artifact Deployments Quick Start
 
 In this article, you go from an empty folder to a running Umbraco site on the live environment of your Umbraco Cloud project. You create the project with the Umbraco CLI and run it locally. Then you publish it, upload it as an artifact, and deploy the artifact.
+
 The article covers five steps:
 
 1. Create a new Umbraco Cloud project locally.
@@ -47,11 +53,11 @@ The `--project-id` option marks the project for Umbraco Cloud. The deployment ty
 When running the command above, the following happens:
 
 * A project is created in `src/MySite`, with a solution file and `.gitignore` files.
-* The requires Umbraco Cloud packages including Umbraco Deploy, and Umbraco Forms are added.
+* The required Umbraco Cloud packages, including Umbraco Deploy and Umbraco Forms, are added.
 * The `UserSecretsId` in the project file is set to `umbraco-cloud-<project-id>`.
 * The API key is saved in the credentials file of the CLI, outside your project folder.
 * The configuration of your Cloud project is pulled into the user secrets of the project.
-* The project is built and restored.
+* The project is restored and built.
 
 {% hint style="info" %}
 
@@ -156,4 +162,3 @@ To deploy automatically on every change, move these steps into a CI/CD pipeline:
 * [Managing Project Configuration and Local Development](local-development.md)
 * [How to Deploy to Cloud When working locally](deploy-from-local.md)
 * [Umbraco CLI](../umbraco-cli/README.md)
-* [Deployment Artifact Best Practices](../../build-and-customize-your-solution/handle-deployments-and-environments/umbraco-cicd/samplecicdpipeline/artifact-best-practice.md)

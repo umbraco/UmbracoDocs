@@ -1,3 +1,8 @@
+---
+description: >-
+  Deploy an artifact to a deployment slot with the Umbraco CLI, preview the new version, and swap it live or reject it.
+---
+
 # Deploy and Swap
 
 You deploy to the deployment slot with the Umbraco CLI. The CLI uses the Umbraco Cloud CI/CD API.
@@ -6,13 +11,13 @@ You deploy to the deployment slot with the Umbraco CLI. The CLI uses the Umbraco
 
 This article assumes that the .NET SDK and the Umbraco CLI are installed. For more information, see the [Umbraco CLI article](../../umbraco-cli/README.md).
 
+* Get the project ID and the CI/CD API key from the Cloud Portal under **Deployments** > **Pipelines**.
 * Connect your local repository to the Umbraco Cloud project. The command asks for the project ID and the CI/CD API key.
 
 ```bash
 umbraco cloud configuration connect
 ```
 
-* Get the project ID and the CI/CD API key from the Cloud Portal under **Deployments** > **Pipelines**.
 * In a pipeline, set the `UMBRACO_CLOUD_PROJECT_ID` and `UMBRACO_CLOUD_API_KEY` environment variables instead. Store the API key in the pipeline's secret store.
 
 ## Deploy an artifact to the deployment slot
@@ -31,7 +36,7 @@ umbraco cloud artifacts create --path publish
 
 The output shows the artifact ID. To deploy an earlier artifact instead, find its ID with `umbraco cloud artifacts list`.
 
-3. Deploy the artifact to the deployment slot of the Live environment with the `--slot` option:
+3. Deploy the artifact to the deployment slot of the environment with the `--slot` option:
 
 ```bash
 umbraco cloud deployments create --artifact-id <artifact-id> --environment <environment-alias> --slot
@@ -52,7 +57,7 @@ To check the deployment later, run `umbraco cloud deployments list`. To show one
 
 ## Preview the new version
 
-Open the slot URL from the command output and check the website.
+Open the slot URL from the command output and check the website. You can also find the slot URL in the Cloud Portal under **Deployments** > **Rolling Updates**.
 
 The deployment slot uses the same basic authentication and IP allow-list as the Live environment. In a pipeline, the agent that checks the slot needs the same credentials or an allow-listed IP address.
 

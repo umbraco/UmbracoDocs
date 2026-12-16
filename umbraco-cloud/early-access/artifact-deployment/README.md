@@ -1,8 +1,15 @@
+---
+description: >-
+  Information about the early access Artifact Deployment feature on Umbraco Cloud.
+tags:
+  - early-access
+---
+
 # Artifact Deployment Overview
 
 Artifact Deployments let you deploy your Umbraco application to Umbraco Cloud the same way you deploy any other .NET application. You build and publish the application in your own CI/CD pipeline. Umbraco Cloud then deploys the ready-to-run artifact to your environment.
 
-Learn what Artifact Deployments are, how they differ from Git Deployments, and how to choose the right deployment model for your project.
+Learn what Artifact Deployments are and how the deployment flow works.
 
 <figure><img src="../../.gitbook/assets/artifact-deployment-overview.gif" alt="Animation of the Artifact Deployment flow: code and schema in your repository, built and published in your CI/CD pipeline, received by Umbraco Cloud, and run on your environment."><figcaption></figcaption></figure>
 

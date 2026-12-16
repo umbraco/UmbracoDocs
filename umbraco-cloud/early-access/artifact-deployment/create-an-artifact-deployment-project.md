@@ -1,3 +1,8 @@
+---
+description: >-
+  Create a new Umbraco Cloud project that uses Artifact Deployments and deploy an existing artifact to a new environment.
+---
+
 # Managing a New Artifact Deployment Project
 
 ## Create a new Artifact Deployment project
@@ -23,7 +28,7 @@ To deploy to your new environment, you have the following options:
 
 ### Upload an existing artifact using the Umbraco CLI
 
-1. Prepare the API keys of your project. Go to **CI/CD Workflow** on the project and copy the project ID and API key.
+1. Prepare the API keys of your project. Go to **Deployments** > **Pipelines** on the project and copy the project ID and API key.
 
 2. List the artifacts already uploaded to your project:
 

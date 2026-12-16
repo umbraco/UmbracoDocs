@@ -1,3 +1,8 @@
+---
+description: >-
+  Install, update, and run the Umbraco CLI to manage your Umbraco Cloud projects from the command line.
+---
+
 # Umbraco CLI
 
 The Umbraco CLI lets you manage your projects from the command line. The Umbraco CLI is open source, and you can find the repository on [GitHub](https://github.com/umbraco/Umbraco.Cli).

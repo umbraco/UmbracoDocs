@@ -1,3 +1,8 @@
+---
+description: >-
+  Deploy a new version of your website to a deployment slot and swap it live without downtime using Rolling Updates.
+---
+
 # Rolling Updates
 
 Rolling Updates let you deploy a new version of your website without taking the running site offline. Umbraco Cloud deploys your artifact to a separate deployment slot and warms it up. You can preview the new version and then swap it live.
@@ -33,7 +38,7 @@ Use a standard deployment instead for:
 
 * Major upgrades of Umbraco CMS, Umbraco Forms, Umbraco Deploy, or Umbraco Commerce. See [Umbraco upgrades and package migrations](database-migrations.md#umbraco-upgrades-and-package-migrations).
 * Custom database migrations that you cannot split into two phases. See [Run custom migrations in two phases](database-migrations.md#run-custom-migrations-in-two-phases).
-* Websites with background jobs that are not distributed yet. [See Background jobs and scheduled tasks](https://docs.umbraco.com/umbraco-cms/extend-your-project/server-side-extensions/scheduling).  
+* Websites with background jobs that are not distributed yet. See [Background jobs and scheduled tasks](https://docs.umbraco.com/umbraco-cms/extend-your-project/server-side-extensions/scheduling).
 
 ## Rolling Updates and load balancing
 
@@ -43,17 +48,20 @@ Load balancing and Rolling Updates solve different problems. Load balancing runs
 
 To use Rolling Updates, you need:
 
-* The environment hosted on a Dedicated plan. For more information, see the [Dedicated Resources](../../../build-and-customize-your-solution/set-up-your-project/project-settings/dedicated-resources.md) article.
-* The Live environment. Rolling Updates are only available on the Live environment.
-* Artifact-based deployments through the Umbraco CI/CD Flow. For more information, see the [Umbraco CI/CD Flow](../../../build-and-customize-your-solution/handle-deployments-and-environments/umbraco-cicd/README.md) article.
+* The environment hosted on a Dedicated plan. Rolling Updates are set for each environment. For more information, see the [Dedicated Resources](../../../build-and-customize-your-solution/set-up-your-project/project-settings/dedicated-resources.md) article.
+* Artifact Deployments. For more information, see the [Artifact Deployment Overview](../README.md) article.
 * The **Admin** role on the project.
 
 ## Enable Rolling Updates
 
 1. Go to the project in the Umbraco Cloud Portal.
-2. Go to **Deployments**.
-3. Select **Rolling Updates**.
-4. Select **Enable Rolling Updates**.
+2. Go to **Deployments** > **Rolling Updates**.
+3. Select the environment tab, for example **Live**.
+4. Check that **Rolling Updates readiness** shows that all requirements pass. **Edit** is not available until they do.
+5. Select **Edit**.
+6. Turn on **Rolling Updates**.
+7. Optional: Change the **Health check path** and the **Expected status codes**. For more information, see [Configure the health check](#configure-the-health-check).
+8. Select **Save**.
 
 <figure><img src="../../../.gitbook/assets/rolling-updates-settings.png" alt="The Rolling Updates page under Deployments in the Cloud Portal, showing the readiness check, the health check path, and the expected status codes."><figcaption></figcaption></figure>
 
@@ -65,17 +73,17 @@ By default, the health check requests `/umbraco/api/health/ready` and expects `2
 
 | Setting | Description | Default |
 | --- | --- | --- |
-| **URL Path** | The path Umbraco Cloud requests on the deployment slot. | `/umbraco/api/health/ready` |
-| **Expected Status Codes** | The HTTP status codes that count as healthy, as a comma-separated list. For example: `200, 301`. | `200` |
+| **Health check path** | The path Umbraco Cloud requests on the deployment slot. | `/umbraco/api/health/ready` |
+| **Expected status codes** | The HTTP status codes that count as healthy, separated by commas. For example: `200, 301`. | `200` |
 
 To configure the health check:
 
 1. Go to the project in the Umbraco Cloud Portal.
-2. Go to **Configuration**.
+2. Go to **Deployments**.
 3. Select **Rolling Updates**.
-4. Enter the **URL Path**.
-5. Enter the **Expected Status Codes**.
-6. Save the settings.
+4. Enter the **Health check path**.
+5. Enter the **Expected status codes**.
+6. Select **Save**.
 
 {% hint style="info" %}
 

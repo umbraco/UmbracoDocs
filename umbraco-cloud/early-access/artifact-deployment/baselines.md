@@ -1,3 +1,8 @@
+---
+description: >-
+  Build and manage your own Baseline setup for Umbraco Cloud projects that use Artifact Deployments.
+---
+
 # Managing Baselines Projects Using Artifact Deployments
 
 On Git Deployments, a Baseline is a managed parent and child setup. Umbraco Cloud links a Baseline project to its Child projects and pushes changes from the Baseline to the children. For more information, see the [Baselines](../../begin-your-cloud-journey/creating-a-cloud-project/baselines.md) article.

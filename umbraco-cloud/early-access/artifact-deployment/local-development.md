@@ -1,3 +1,8 @@
+---
+description: >-
+  Pull the configuration and secrets of your Umbraco Cloud project to your machine with the Umbraco CLI and use them in your local site.
+---
+
 # Managing Project Configuration and Local Development
 
 With Artifact Deployments, you build and change your Umbraco project locally, then deploy it through your pipeline. Your local site needs the same configuration values and secrets as your Cloud environments, such as the Umbraco Deploy keys.

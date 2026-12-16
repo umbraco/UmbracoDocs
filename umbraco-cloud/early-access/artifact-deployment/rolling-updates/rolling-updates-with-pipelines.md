@@ -1,3 +1,8 @@
+---
+description: >-
+  Set up a GitHub Actions workflow that deploys to a deployment slot, checks the slot, and swaps it live with Rolling Updates.
+---
+
 # How to Deploy Using Rolling Updates with Pipelines
 
 With Rolling Updates, your pipeline deploys the new version to a deployment slot while Live keeps serving visitors. In this article, you set up a GitHub Actions workflow that checks the slot and swaps it live. If the check fails, the workflow rejects the deployment, and Live keeps running the current version.
@@ -16,7 +21,7 @@ The Umbraco CLI commands in this article are not released yet. Command names, op
 
 * An Umbraco Cloud project that uses Artifact Deployments.
 * The Live environment on a Dedicated plan, with Rolling Updates enabled.
-* A health check path configured in the Cloud Portal, if your front page doesn't return `200 OK`. Umbraco Cloud runs the health check against the slot before it moves traffic.
+* Rolling Updates health check settings reviewed in the Cloud Portal. Umbraco Cloud runs the health check against the slot before it moves traffic.
 * The **Cloud Project ID** and the **CI/CD API Key**, from **Deployments** > **Pipelines** in the Cloud Portal.
 * A GitHub repository with your Umbraco website, and admin access to create environments, secrets, and variables.
 

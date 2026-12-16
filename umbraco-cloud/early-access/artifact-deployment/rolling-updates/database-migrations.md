@@ -1,3 +1,8 @@
+---
+description: >-
+  Plan database changes and Umbraco upgrades so the old and new versions of your website can share the database during a Rolling Update.
+---
+
 # Managing Database Migrations
 
 The deployment slot connects to the Live database, including while you preview the new version. During a Rolling Update, the old and new versions of your website share the same database.

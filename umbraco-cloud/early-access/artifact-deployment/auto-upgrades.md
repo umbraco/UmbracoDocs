@@ -149,5 +149,4 @@ Both pipelines can be run manually: `workflow_dispatch` on GitHub Actions, or **
 
 * [Minor and Patch Upgrades](../../optimize-and-maintain-your-site/manage-product-upgrades/product-upgrades/minor-upgrades.md)
 * [Major Upgrades](../../optimize-and-maintain-your-site/manage-product-upgrades/product-upgrades/major-upgrades.md)
-* [Deployment Artifact Best Practices](../../build-and-customize-your-solution/handle-deployments-and-environments/umbraco-cicd/samplecicdpipeline/artifact-best-practice.md)
 * [Umbraco.Cloud.Samples on GitHub](https://github.com/umbraco/Umbraco.Cloud.Samples)

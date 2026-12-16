@@ -1,3 +1,8 @@
+---
+description: >-
+  Run your Umbraco project locally and deploy your changes to an Umbraco Cloud environment with the Umbraco CLI.
+---
+
 # How to Deploy to Cloud When Working Locally
 
 With Artifact Deployments, you can run your Umbraco project on your machine and deploy it to Umbraco Cloud with the Umbraco CLI. In this article, you learn how to run your project locally and deploy your changes to an environment.
@@ -31,7 +36,7 @@ To deploy from your machine, publish the project, create an artifact on Umbraco 
 ```bash
 dotnet publish src/MySite --configuration Release --output publish
 umbraco cloud artifacts create --path publish
-umbraco cloud deployments create --artifact-id <artifact-id> -e <environment-alias>
+umbraco cloud deployments create --artifact-id <artifact-id> --environment <environment-alias>
 ```
 
 The CLI reads the project ID from the `UserSecretsId` of your project, and the API key from its credentials file. To find the ID of an existing artifact, run `umbraco cloud artifacts list`. To follow your deployments, run `umbraco cloud deployments list`.
