@@ -61,7 +61,7 @@ To use Rolling Updates, you need:
 
 Before Umbraco Cloud swaps traffic to the new version, Umbraco Cloud sends requests to a health check path on the deployment slot. The swap only continues when the path returns an expected status code. The health check prevents a swap to an instance that is not working.
 
-By default, the health check requests the front page (`/`) and expects `200 OK`. If your front page does not return `200 OK`, configure a different health check path. For example, the front page can redirect to a language-specific URL or require authentication.
+By default, the health check requests `/umbraco/api/health/ready` and expects `200 OK`. You can change the path to any path on your site.
 
 | Setting | Description | Default |
 | --- | --- | --- |
