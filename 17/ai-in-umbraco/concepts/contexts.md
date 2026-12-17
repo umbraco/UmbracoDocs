@@ -57,6 +57,8 @@ An `Always` resource over `AIContextOptions.InjectedResourceMaxCharacters` is cu
 
 `OnDemand` resources, and `Always` resources that were cut, are read with the `get_context_resource` tool. The tool takes an optional `offset` and `maxCharacters`. The result includes `totalCharacters`, `offset` and `nextOffset`. The `nextOffset` value is `null` on the last page.
 
+The first read of a resource longer than one page also returns `sections`: a contents list built from the Markdown headings in the text. Each entry has a title, a level and the offset where it starts, so the agent can jump to the part it needs. Word headings that use heading styles and PDF bookmarks become headings, so they are listed too. `AIContextOptions.MaxSectionEntries` caps the list at 100 entries by default, dropping the deepest heading levels first.
+
 Set the limits in `appsettings.json`:
 
 {% code title="appsettings.json" %}
