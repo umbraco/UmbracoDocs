@@ -54,12 +54,46 @@ The following example shows the payload for a failed deployment:
 | `scope` | Whether a project rule or an organization rule sent the notification: `Project` or `Organization`. |
 | `projectAlias` | The project's alias. |
 | `projectUrl` | The full URL of the project in the Umbraco Cloud Portal. |
-| `environmentName` | The environment the event happened on. |
+| `environmentName` | The environment the event happened on. Empty for hostname monitor alerts. |
 | `timeFired` | When the alert fired, in UTC (ISO 8601 format). |
-| `alertName` | The event type: `DDoS`, `Autoheal`, `Deployment`, or `Autoupgrade`. The outcome, such as failed or completed, is in `details`. |
+| `alertName` | The event type: `DDoS`, `Autoheal`, `Deployment`, `Autoupgrade`, or `CustomHostnameMonitorFailed`. The outcome, such as failed or completed, is in `details`. |
 | `details` | A human-readable description of what happened. Can be empty. |
 | `customerMetadata` | The rule's priority as `severity`: `critical`, `high`, `medium`, or `low`. |
 | `isTest` | `true` when the notification was sent with [Send test](README.md#test-an-alert-rule). |
+
+### Hostname Monitor Alerts
+
+[Hostname monitor](README.md#hostname-monitor) alerts have no environment. Their payload has three extra fields, and `environmentName` is empty:
+
+{% code title="Webhook payload for a hostname monitor alert" %}
+```json
+{
+  "alertId": "8d1e4a27-5b3c-4f60-a9e2-71c0d4b8f356",
+  "scope": "Project",
+  "projectAlias": "my-project",
+  "projectUrl": "https://www.s1.umbraco.io/project/my-project",
+  "environmentName": "",
+  "timeFired": "2026-09-25T08:14:03Z",
+  "alertName": "CustomHostnameMonitorFailed",
+  "details": "shop.example.com: The hostname failed its check from 2 locations: Frankfurt, DE (HTTP 503) and London, GB (no response).",
+  "customerMetadata": {
+    "severity": "high"
+  },
+  "isTest": false,
+  "hostname": "shop.example.com",
+  "monitorId": "5c9a7e12-3f4b-4d8a-b6e0-2a1f9c8d7e64",
+  "monitorUrl": "https://www.s1.umbraco.io/project/my-project/hostname-monitoring"
+}
+```
+{% endcode %}
+
+| Field | Description |
+| --- | --- |
+| `hostname` | The hostname the monitor checks, without `https://`. Includes the path if the monitor checks one. |
+| `monitorId` | ID of the hostname monitor. |
+| `monitorUrl` | The URL of the project's Hostname Monitoring page in the Umbraco Cloud Portal. |
+
+These fields are only included in hostname monitor alerts.
 
 The payload is not versioned, and new fields can be added.
 

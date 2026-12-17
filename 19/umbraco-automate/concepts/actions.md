@@ -222,7 +222,7 @@ You can save a draft before you pick an automation. Publishing checks that an au
 
 ## Create and Move Items
 
-**Create Content** saves a new draft. Add a **Publish Content** step after it to publish the item. Leave **Parent** empty to create the item at the content root. The content type must allow being created at the root. Under a parent, the parent's content type must allow the content type as a child. Otherwise the step fails with a validation error, as the backoffice would refuse the item.
+**Create Content** saves a new draft. Add a **Publish Content** step after it to publish the item. Leave **Parent** empty to create the item at the content root. The content type must allow being created at the root. Under a parent, the parent's content type must allow the content type as a child. Otherwise the step fails with a validation error, as the backoffice would refuse the item. The content type can't be an element type. To create an element, use **Create Element**.
 
 Set **Culture** when the content type varies by culture, for example `en-US`. Culture-variant properties in **Property Values** are set for that culture.
 

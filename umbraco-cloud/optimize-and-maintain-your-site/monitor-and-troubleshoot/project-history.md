@@ -15,6 +15,7 @@ The Project History page shows details about the following changes to your proje
 * Transitions between shared and dedicated resources.
 * Database restores.
 * Product upgrades (manual and automatic).
+* Turning CI/CD Flow on or off, and rotating CI/CD API keys.
 
 This is to provide you with better oversight and control over your project.
 

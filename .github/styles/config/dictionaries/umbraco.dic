@@ -109,7 +109,7 @@ comparisonOperator
 compilable
 composable
 config/S
-configurator
+configurator/S
 connectionstring
 contactForm
 contentblock
@@ -150,6 +150,7 @@ decimalPlaces
 decrypt_error
 Deduplicate
 deletable
+dependabot
 deploymentId
 deploymentState
 Deploy's
@@ -185,6 +186,7 @@ endcode
 endembed
 endfile
 endhint
+endopenapi
 endswagger
 endstep
 endstepper
@@ -203,6 +205,7 @@ environmentVariables
 EPPlus
 erroring
 ESModules
+Examine's
 eval/S
 existingAmount
 existingPrice
@@ -410,6 +413,7 @@ olderThan
 onboarding
 onwards
 Opayo
+openapi
 operationStatus
 Optimizely
 orderCalculator

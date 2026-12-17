@@ -102,6 +102,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-document-configuration` — Get document configuration
 - `copy-document` — Copy a document
 - `create-document` — Create a new document
+- `create-and-publish-document` — Create a document and publish it in one operation
 - `post-document-public-access` — Set document public access
 - `delete-document` — Delete a document
 - `delete-document-public-access` — Remove public access from a document
@@ -114,11 +115,19 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-document-notifications` — Get document notifications
 - `publish-document` — Publish a document
 - `publish-document-with-descendants` — Publish a document and its descendants
+- `get-document-publish-with-descendants-result` — Get the result of a publish-with-descendants operation that is still running
 - `sort-document` — Sort document order
+- `sort-document-children` — Sort the children of a document by name, create date, or update date
+- `sort-document-root-children` — Sort the root-level documents by name, create date, or update date
 - `unpublish-document` — Unpublish a document
 - `update-document` — Update a document
+- `update-and-publish-document` — Update a document and publish it in one operation
+- `update-document-name` — Rename a document or one of its culture variants
 - `update-document-properties` — Update or add property values on a document without requiring the full document JSON payload
 - `update-block-property` — Update or add property values within BlockList, BlockGrid, or RichText block content
+- `create-document-block` — Add a block to a BlockList, BlockGrid, or RichText property on a document
+- `delete-document-block` — Remove a block from a BlockList, BlockGrid, or RichText property on a document
+- `move-document-block` — Reorder a block within a BlockList, BlockGrid, or RichText property on a document
 - `put-document-domains` — Update document domains
 - `put-document-notifications` — Update document notifications
 - `put-document-public-access` — Update document public access
@@ -129,6 +138,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-recycle-bin-document-children` — Get child items in recycle bin
 - `search-document` — Search for documents
 - `validate-document` — Validate a document
+- `validate-document-update` — Validate changes to an existing document without saving them
 - `get-collection-document-by-id` — Get document collection by ID
 - `get-document-are-referenced` — Check if documents are referenced
 - `get-document-by-id-referenced-by` — Get documents referencing this document
@@ -210,6 +220,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 
 - `copy-element` — Copy an element to a new location
 - `create-element` — Create a new element
+- `create-and-publish-element` — Create an element and publish it in one operation
 - `create-element-folder` — Create a folder for organizing elements
 - `delete-element` — Delete an element
 - `delete-element-folder` — Delete an element folder
@@ -220,6 +231,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-element-are-referenced` — Check if elements are referenced
 - `get-element-audit-log` — Get the audit log for an element
 - `get-element-by-id` — Get a specific element by ID
+- `get-element-published` — Get the published version of an element
 - `get-element-by-id-referenced-by` — Get items that reference a specific element
 - `get-element-children` — Get child elements
 - `get-element-configuration` — Get element configuration
@@ -250,8 +262,11 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `set-element-version-prevent-cleanup` — Prevent cleanup for a specific element version
 - `unpublish-element` — Unpublish an element
 - `update-element` — Update an existing element
+- `update-and-publish-element` — Update an element and publish it in one operation
 - `update-element-folder` — Update an element folder
 - `update-element-properties` — Update property values on an element
+- `update-element-block-property` — Update or add property values within block content on an element
+- `move-element-block` — Reorder a block within a BlockList, BlockGrid, or RichText property on an element
 - `validate-element` — Validate an element before creating it
 - `validate-element-update` — Validate an element before updating it
 
@@ -315,6 +330,8 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-media-urls` — Get media URLs
 - `validate-media` — Validate media
 - `sort-media` — Sort media items
+- `sort-media-children` — Sort the children of a media item by name, create date, or update date
+- `sort-media-root-children` — Sort the root-level media items by name, create date, or update date
 - `get-media-by-id-array` — Get media by IDs
 - `move-media` — Move media
 - `get-media-audit-log` — Get media audit log
@@ -445,7 +462,6 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-redirect-by-id` — Get redirect by ID
 - `delete-redirect` — Delete a redirect
 - `get-redirect-status` — Get redirect status
-- `update-redirect-status` — Update redirect status
 
 ## Relation (`relation`)
 
@@ -542,6 +558,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-user-by-id` — Get user by ID
 - `find-user` — Find users by search criteria
 - `get-item-user` — Get user item information
+- `get-user-batch` — Get multiple users by IDs
 - `get-user-current` — Get current authenticated user
 - `get-user-configuration` — Get user configuration
 - `get-user-current-configuration` — Get current user configuration

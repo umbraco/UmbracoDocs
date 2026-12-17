@@ -6,8 +6,8 @@ description: >-
 
 # Management API Security
 
-{% hint style="info" %}
-This is a beta feature. Enabling this feature might have other side effects for your Umbraco Cloud project.
+{% hint style="warning" %}
+On 3 December 2026, the IP filter on this page moved to the Web Application Firewall page under **Security**. It is now the Allow list and Block on the deployment address of each environment. You can no longer change it on this page. On 4 January 2027, this page is removed. Learn more in the [Web Application Firewall](../../build-and-customize-your-solution/set-up-your-project/security/web-application-firewall.md) article.
 {% endhint %}
 
 Management API Security lets you secure access to the back-end services of your Umbraco Cloud project.

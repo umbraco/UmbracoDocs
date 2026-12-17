@@ -26,7 +26,7 @@ The profile used for chat operations when no profile is explicitly specified.
 
 When set, this profile is used by:
 
-- `IAIChatService.GetChatResponseAsync()` without a profile ID
+- `IAIChatService` calls whose builder doesn't call `.WithProfile(...)`
 - Prompts without an associated profile
 - Agents without an associated profile
 
@@ -56,7 +56,7 @@ The profile used for embedding operations when no profile is explicitly specifie
 
 When set, this profile is used by:
 
-- `IAIEmbeddingService.GenerateEmbeddingsAsync()` without a profile ID
+- `IAIEmbeddingService` calls whose builder doesn't call `.WithProfile(...)`
 
 ### Default Speech-to-Text Profile
 
@@ -68,7 +68,7 @@ The profile used for speech-to-text operations when no profile is explicitly spe
 
 When set, this profile is used by:
 
-- `IAISpeechToTextService.TranscribeAsync()` without a profile ID
+- `IAISpeechToTextService` calls whose builder doesn't call `.WithProfile(...)`
 - The voice input button in Contextual Copilot and Copilot Workspace
 
 ### Default Image Generation Profile

@@ -110,6 +110,12 @@ The body reaches `${ trigger.body }` as sent, including form-encoded bodies and 
 
 The credential a caller sends is never stored with the run or passed to steps. **Plain Secret** removes the `X-Webhook-Secret` header and the `secret` query parameter from `${ trigger.headers }` and `${ trigger.query }`. **HMAC** removes the `X-Webhook-Signature` header.
 
+{% hint style="info" %}
+Credential and session headers are left out of webhook trigger output from Umbraco Automate 18.6.1.
+{% endhint %}
+
+The `Cookie`, `Authorization`, and `Proxy-Authorization` headers are never in `${ trigger.headers }`, whatever the authentication method. They belong to the caller, not to the automation. Send a value that a step needs in a header with another name, or in the body.
+
 ## Trigger Output
 
 Every trigger produces output data that subsequent steps can bind to. For example, the **Content** **Published** trigger outputs the content name, key, content type alias, and cultures. The **Scheduled Trigger** outputs the time it fired and the CRON expression that fired it:

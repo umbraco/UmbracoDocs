@@ -62,6 +62,12 @@ When the Agent add-on is installed, the `semantic_search` tool is available in c
 
 The document mode retrieves stored embeddings directly, so there is no extra embedding call.
 
+{% hint style="info" %}
+
+`semantic_search` only finds published content. Pages are added to the index when they're published, so drafts and unpublished changes aren't found.
+
+{% endhint %}
+
 ## Access Control
 
 ### CMS Search API

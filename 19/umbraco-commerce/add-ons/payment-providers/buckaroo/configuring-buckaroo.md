@@ -21,7 +21,7 @@ When logged in to the [Buckaroo Dashboard](https://plaza.buckaroo.nl/) it is imp
 * **Test mode** allows you to perform test transactions to ensure your solution is set up correctly.
 * **Live mode** is where real-life transactions will take place.
 
-In order to enable test mode, you can check the [Buckaroo documentation](https://docs.buckaroo.io/docs/test-transactions#how-to-make-a-test-transaction).
+In order to enable test mode, you can check the [Buckaroo documentation](https://docs.buckaroo.io/docs/test-transactions#enabling-test-transactions).
 
 <figure><img src="../../../.gitbook/assets/enable-test-mode.png" alt=""><figcaption><p>Enable test mode</p></figcaption></figure>
 
@@ -52,7 +52,7 @@ For Buckaroo to notify Umbraco Commerce of a transaction, Buckaroo makes use of 
 When generating a payment request form, Umbraco Commerce sets the callback URL to the value below automatically:
 
 ```bash
-https://{store_domain}/umbraco/commerce/payment/callback/buckaroo-checkout/{payment_method_id}/
+https://{store_domain}/umbraco/commerce/payment/api/v1/callback/buckaroo-onetime-payment/{order_id}/{order_number}/{hash}
 ```
 
 1. Go to [Buckaroo Dashboard](https://plaza.buckaroo.nl/).

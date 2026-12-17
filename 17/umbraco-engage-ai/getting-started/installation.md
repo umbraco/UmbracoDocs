@@ -6,25 +6,30 @@ description: Install Umbraco Engage AI and set up an agent for the Copilot to us
 
 ## Prerequisites
 
-* Umbraco CMS with Umbraco Engage, installed and licensed. The table below shows the Umbraco Engage version each Umbraco Engage AI version requires.
-* Umbraco.AI installed, with an API key from your AI provider of choice (for example Anthropic, DeepSeek, or OpenAI).
-
-| Umbraco Engage AI | Umbraco CMS | Umbraco Engage |
-| --- | --- | --- |
-| 17.x | 17 | 17.4.0 or newer |
-| 18.x | 18 | 18.1.0 or newer |
+* Umbraco CMS with Umbraco Engage 17.4.0 or newer, installed and licensed.
+* Umbraco.AI 17.8.1 or later on 17.x installed, with an API key from your AI provider of choice (for example Anthropic, DeepSeek, or OpenAI).
 
 ## Step 1: Install the packages
 
+Give every package a version from your Umbraco major. Without a version, `dotnet add package` can pick a version for another Umbraco major, and the restore fails.
+
 {% code title="Terminal" %}
 ```bash
-dotnet add package Umbraco.AI.Agent.Startup
-dotnet add package Umbraco.AI.Agent.Copilot
-dotnet add package Umbraco.Engage.AI
+dotnet add package Umbraco.AI.Agent.Startup --version 17.4.4
+dotnet add package Umbraco.AI.Agent.Copilot --version 17.2.2
+dotnet add package Umbraco.Engage.AI --version 17.0.0
 ```
 {% endcode %}
 
-Add `Umbraco.AI.Agent.Copilot.Workspace` too if you also want agents available from Copilot Workspace (see Step 6).
+Any later version on the same major works too.
+
+Add `Umbraco.AI.Agent.Copilot.Workspace` too if you also want agents available from Copilot Workspace (see Step 6):
+
+{% code title="Terminal" %}
+```bash
+dotnet add package Umbraco.AI.Agent.Copilot.Workspace --version 17.3.3
+```
+{% endcode %}
 
 Restart your application to run the database migrations.
 
@@ -77,6 +82,7 @@ An agent has no tools until you grant it a tool permission. Without this step, t
 
 1. Open the agent, go to the **Governance** tab.
 2. Under **Allowed Tool Scopes**, find the **Engage** group and enable **Engage Read** (read-only access to Engage analytics and configuration data).
+   To let the agent create Engage items, enable **Engage Write** too. See [Write Tools](write-tools.md).
 3. Save.
 
 ![The Governance tab's Tool Permissions section, with Engage Read enabled](../.gitbook/assets/ai-agent-governance-tool-permissions.png)

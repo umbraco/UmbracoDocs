@@ -4,17 +4,36 @@ description: Get an overview of the changes in each version of Umbraco Engage AI
 
 # Release Notes
 
-This article summarizes the changes introduced in each version of Umbraco Engage AI.
-
-The major version of Umbraco Engage AI follows the major version of Umbraco CMS. Check the [Installation](getting-started/installation.md) article for the Umbraco Engage version each release requires.
+This article summarizes the changes in each version of Umbraco Engage AI. Version requirement changes are noted with the release that introduces them.
 
 ## Release History
 
-#### [18.0.0](https://www.nuget.org/packages/Umbraco.Engage.AI/18.0.0) (September 21st 2026)
+### [17.1.0](https://www.nuget.org/packages/Umbraco.Engage.AI/17.1.0) (December 10th 2026)
 
-* Added support for Umbraco CMS 18. This version requires Umbraco Engage 18.1.0 or newer.
-* The tools are the same as in 17.0.0.
+**Write tools**
 
-#### [17.0.0](https://www.nuget.org/packages/Umbraco.Engage.AI/17.0.0) (September 17th 2026)
+* Seven write tools let a Copilot agent create campaign groups, customer journeys, goals, persona groups, personalizations, segments, and traffic filters. Each item starts switched off or unused. See [Write Tools](getting-started/write-tools.md).
+* The write tools are grouped under the new **Engage Write** permission on the agent.
+* A write tool checks the signed-in user's Engage section access, the site's Engage license, and the user's Engage permission before it saves.
+* Runs without a signed-in backoffice user, such as Umbraco Automate, are refused.
+* Every write tool call is logged to the Umbraco log, including refused, cancelled, and failed calls.
 
-* First release of Umbraco Engage AI for Umbraco CMS 17. This version requires Umbraco Engage 17.4.0 or newer.
+**Read tools**
+
+* A read tool checks that the site's Engage license includes the feature its data comes from: Analytics, Personalization, or A/B testing. If the feature is missing, the tool returns no data and says which read tools still work on that license.
+* The A/B tests tool needs only A/B testing. Without Analytics, it leaves out each test's goal name.
+* The summary tool needs only Analytics. Without Personalization, it leaves out the top campaign.
+
+**Copilot**
+
+* An Engage knowledge set gives the Copilot background on Engage concepts: goals, segments, and UTM campaigns. It needs no setup. See [Knowledge Set](getting-started/knowledge-set.md).
+
+**Version requirements**
+
+* `Umbraco.AI.Agent.Startup` 17.2.0 or later.
+* Umbraco Engage 17.6.1 or later.
+* Umbraco CMS 17.5.0 or later.
+
+### [17.0.0](https://www.nuget.org/packages/Umbraco.Engage.AI/17.0.0)
+
+* First release of Umbraco Engage AI for Umbraco 17, with the read-only Engage tools. See [Tools](getting-started/tools.md).

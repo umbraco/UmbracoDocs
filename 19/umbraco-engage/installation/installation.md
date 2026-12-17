@@ -125,7 +125,7 @@ Are you using a load-balanced setup or separate CM and CD environments? [Check o
 
 ### The first run
 
-When you visit your site locally for the first time, Umbraco Engage will begin tracking page views, visitors, etc. If you go to **Engage** -> **Analytics,** you won't see any data until the first reporting run. By default, reporting data will be generated at 04:00 AM automatically.
+When you visit your site locally for the first time, Umbraco Engage will begin tracking page views, visitors, and so on. If you go to **Engage** -> **Analytics,** you won't see any data until the first reporting run. By default, Engage generates reporting data once a day, at a time between 01:00 and 05:00 that it picks on first startup. For details, see [Reporting](../developers/settings/configuration.md#reporting).
 
 <figure><img src="../.gitbook/assets/image (12).png" alt=""><figcaption></figcaption></figure>
 
@@ -137,5 +137,5 @@ To generate reporting data manually on your local installation, follow these ste
 4. Click the red **Regenerate** button.
 
 {% hint style="warning" %}
-Use the **Regenerate** button only in non-production environments because it can cause temporary performance degradation.
+Regenerating can slow the site down while it runs. On a production site, use the **Regenerate** button at a quiet time.
 {% endhint %}

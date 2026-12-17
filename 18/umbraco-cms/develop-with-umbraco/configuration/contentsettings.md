@@ -24,7 +24,8 @@ The following snippet will give an overview of the keys and values in the conten
       "DisableUnpublishWhenReferenced": false,
       "DisallowedUploadedFileExtensions": ["ashx", "aspx", "ascx", "config", "cshtml", "vbhtml", "asmx", "air", "axd", "xamlx"],
       "Error404Collection": [],
-      "BackOfficeLogo": "../media/qyci4xti/logo.png",
+      "BackOfficeLogo": "assets/logo.svg",
+      "BackOfficeLogoAlternative": "assets/logo_blue.svg",
       "Imaging": {
         "ImageFileTypes": ["jpeg", "jpg", "gif", "bmp", "png", "tiff", "tif", "webp"],
         "AutoFillImageProperties": [
@@ -37,14 +38,14 @@ The following snippet will give an overview of the keys and values in the conten
           }
         ]
       },
-      "LoginBackgroundImage": "login/login.jpg",
-      "LoginLogoImage": "login/logo_light.svg",
-      "LoginLogoImageAlternative": "login/logo_dark.svg",
+      "LoginBackgroundImage": "assets/login.jpg",
+      "LoginLogoImage": "assets/logo_light.svg",
+      "LoginLogoImageAlternative": "assets/logo_dark.svg",
       "Notifications": {
         "DisableHtmlEmail": false,
         "Email": null
       },
-      "PreviewBadge": "<![CDATA[<b>My HTML here</b>]]>",
+      "PreviewBadge": "<b>My HTML here</b>",
       "ResolveUrlsFromTextString": false,
       "SortChildrenByFieldFiresNotifications": false,
       "ShowDeprecatedPropertyEditors": false,
@@ -130,29 +131,59 @@ If you have more than two sites and forget to add a 404 page and a culture, the 
 
 ### Backoffice logo
 
-This setting can be used to set a custom image path to replace the Umbraco logo in the backoffice.
+This setting can be used to set a custom image path to replace the Umbraco logo in the backoffice header. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/logo.svg`.
+
+This logo is also shown on the page displayed when a site has no published content.
+
+### Backoffice logo (alternative)
+
+This setting can be used to set a custom image path for the alternative backoffice logo. The alternative logo is shown on light-themed screens, such as the installer and the backoffice error screen. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/logo_blue.svg`.
 
 ### Login background image
 
-You can specify your own background image for the login screen here. The image will automatically get an overlay to match backoffice colors. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/login/login.jpg`.
+You can specify your own background image for the login screen here. Decorative curves are shown on top of the image. To recolor or hide them, see the [Custom CSS](../../model-your-content/content-types-and-structure/backoffice/login.md#custom-css) section of the Login screen article.
+
+On screens narrower than 900px, the image is hidden and the `LoginLogoImageAlternative` logo is shown on a plain background instead.
+
+This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/login.jpg`.
 
 ### Login logo image
 
-You can specify your own image for the small logo in the top left corner of the login screen. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/login/logo_light.svg`.
+You can specify your own image for the small logo in the top left corner of the login screen. This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/logo_light.svg`.
 
 ### Login logo image (alternative)
 
-You can specify your own alternative image for the small logo in the top left corner of the login screen. The alternative image is shown on light backgrounds (for example for mobile resolutions). This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/login/logo_dark.svg`.
+You can specify your own alternative image for the small logo in the top left corner of the login screen. The alternative image is shown on light backgrounds (for example for mobile resolutions). This path is relative to the `wwwroot/umbraco` path. The default location is: `wwwroot/umbraco/assets/logo_dark.svg`.
 
 ### Preview badge
 
-This allows you to customize the preview badge being shown when you're previewing a node.
+{% hint style="info" %}
+The `{3}` placeholder is available from Umbraco 18.2.
+{% endhint %}
 
-```json
-"PreviewBadge": "<![CDATA[<a id=\"umbracoPreviewBadge\" style=\"position: absolute; top: 0; right: 0; border: 0; width: 149px; height: 149px; background: url('{1}/preview/previewModeBadge.png') no-repeat;\" href=\"{0}/endPreview.aspx?redir={2}\"><span style=\"display:none;\">In Preview Mode - click to end</span></a>]]>"
+This setting customizes the markup that renders the preview badge when previewing content. The value is a format string with the following placeholders:
+
+* `{0}`: the backoffice path.
+* `{1}`: the URL of the previewed page.
+* `{2}`: the key of the previewed content item.
+* `{3}`: a `nonce` attribute for the current request, or an empty string when no nonce is available.
+
+The `{3}` placeholder renders as `nonce="…"`, including the leading space. Place it directly after the tag name, without a space, for example `<script{3}`.
+
+The default markup is:
+
+```html
+<script{3} src="{0}/website/preview.js"></script>
+<umb-website-preview path="{0}" url="{1}" unique="{2}"></umb-website-preview>
 ```
 
-### Resolve urls from text string
+To turn off the preview badge, set the value to an empty string. If a custom value does not include `{3}`, Umbraco logs a warning at startup.
+
+{% hint style="info" %}
+If your site uses a nonce-based Content Security Policy, keep `{3}` on any `<script>` tag in custom markup. Otherwise, the policy blocks the badge. For more information, see the [Content Security Policy (CSP) nonces](../../run-in-production/infrastructure-and-ops/health-check/guides/contentsecuritypolicy.md#csp-nonces) section.
+{% endhint %}
+
+### Resolve URLs from text string
 
 This setting is used when you're running Umbraco in virtual directories. Setting this to true can increase render time for pages with a large number of links. However, this is required if Umbraco is running in a virtual directory.
 

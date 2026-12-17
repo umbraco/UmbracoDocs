@@ -18,7 +18,7 @@ You can upgrade to a new major version of Umbraco CMS directly by using NuGet.
 
 You must upgrade to the closest [Long-term Support (LTS) major](https://umbraco.com/products/knowledge-center/long-term-support-and-end-of-life/) version before upgrading to the latest version. For Umbraco 13, the closest long-term support version is Umbraco 17. Once the project is on Umbraco 17, you can move on to Umbraco 19.
 
-From version 18 Umbraco can't upgrade from versions older than 16.4, so a project on Umbraco 13 must upgrade to Umbraco 17 first.
+From version 18, Umbraco can't upgrade from versions older than 16.4, so a project on Umbraco 13 must upgrade to Umbraco 17 first.
 
 {% hint style="warning" %}
 Switching to a new major version of Umbraco CMS also means switching to a new .NET version. Ensure that any packages used on your site are compatible with this version before upgrading.
@@ -32,15 +32,10 @@ Use the table below to determine which .NET version to upgrade to when going thr
 
 | CMS version | .NET version |
 | ----------- | ------------ |
+| 19          | 11.0         |
 | 18          | 10.0         |
 | 17          | 10.0         |
 | 16          | 9.0          |
-| 15          | 9.0          |
-| 14          | 8.0          |
-| 13          | 8.0          |
-| 12          | 7.0          |
-| 11          | 7.0          |
-| 10          | 6.0.5        |
 
 ### Upgrade your project using Visual Studio
 
@@ -56,7 +51,7 @@ It's recommended that you upgrade the site offline and test the upgrade fully be
 4. Select the **.NET** version from the **Target Framework** drop-down.
 5. Go to **Tools** > **NuGet Package Manager** > **Manage NuGet Packages for Solution...**
 6. Go to the **Installed** tab in the NuGet Package Manager.
-7.  Upgrade **Umbraco.Cms**.
+7. Upgrade **Umbraco.Cms**.
 
     a. Select the correct version from the **Version** drop-down.
 
@@ -93,7 +88,7 @@ To fix the issue, try increasing the [`startupTimeLimit`](https://learn.microsof
 {% endhint %}
 
 {% hint style="info" %}
-It is necessary to run the upgrade installer on each environment of your Umbraco site. This wil occur on first boot of an upgraded project as it is deployed into a new environment.
+It is necessary to run the upgrade installer on each environment of your Umbraco site. This will occur on first boot of an upgraded project as it is deployed into a new environment.
 {% endhint %}
 
 ### Potential issues and gotchas
@@ -136,17 +131,3 @@ When the command completes, open the `.csproj` file to make sure the package ref
 </ItemGroup>
 ```
 {% endcode %}
-
-## Legacy Umbraco
-
-The steps outlined in this article apply to Umbraco version 10 and later versions.
-
-Are you upgrading to a minor version for Umbraco 6, 7, or 8? You can find the appropriate guide below:
-
-{% content-ref url="find-your-upgrade-path/minor-upgrades-for-umbraco-8.md" %}
-[minor-upgrades-for-umbraco-8.md](find-your-upgrade-path/minor-upgrades-for-umbraco-8.md)
-{% endcontent-ref %}
-
-{% content-ref url="find-your-upgrade-path/minor-upgrades-for-umbraco-7.md" %}
-[minor-upgrades-for-umbraco-7.md](find-your-upgrade-path/minor-upgrades-for-umbraco-7.md)
-{% endcontent-ref %}

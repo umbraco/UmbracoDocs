@@ -94,7 +94,7 @@ dotnet add package Umbraco.Commerce
 5. Install Umbraco Commerce packages including any payment providers previously removed.
 6. Reapply any backed-up config files in their new `App_Plugins` location.
 7. Move any backed-up templates into the `~/Views/UmbracoCommerce/Templates/` folder.
-8. Rename any config files with a `.json` file extension rather than [the previous `.js`](#user-content-fn-1)[^1].
+8. Rename any config files with a `.json` file extension rather than the previous `.js`[^1].
 9. Compile your project against .NET 7.0.
 
 ## Step 2: Update namespaces and entity names
@@ -281,7 +281,7 @@ WHERE eventType LIKE 'vendr/%';
 5. Update any payment gateways that use a global webhook:
 
 ```none
-https://{site_url}/umbraco/commerce/payment/callback/{payment_provider_alias}/{payment_method_id}/
+https://{site_url}/umbraco/commerce/payment/api/v1/callback/{payment_provider_alias}/{payment_method_id}
 ```
 
 6. Run the project.

@@ -27,7 +27,14 @@ After you upgrade, check that your user groups have the access you expect. Each 
 
 The Engage Cockpit now requires access to the Engage section, and the Read permission for each feature the Cockpit shows.
 
-`Engage:Reporting:DataGenerationTime` now defaults to empty instead of `04:00`. When it is empty, Engage picks a random time between 01:00 and 05:00 in the reporting time zone. An explicit time is now scheduled in the reporting time zone instead of the server time zone. If your server and reporting time zones differ, check that the time is still what you want.
+### 17.6.0 (Reporting data generation time)
+
+Engage 17.6.0 changes how Engage schedules reporting data generation:
+
+* Engage reads an explicit `DataGenerationTime` in the reporting time zone. Engage versions before 17.6.0 used the time zone of the web server. If you set both `Timezone` and `DataGenerationTime`, generation can run at a different time after you upgrade.
+* An empty or invalid `DataGenerationTime` no longer turns generation off. It now means Engage chooses the time. To turn generation off, set `DataGenerationEnabled` to `false`.
+
+For details, see [Reporting](../developers/settings/configuration.md#reporting).
 
 ### 17.6.0 — Consent and the original referrer
 

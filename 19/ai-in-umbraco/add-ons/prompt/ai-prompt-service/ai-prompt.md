@@ -25,6 +25,7 @@ public sealed class AIPrompt : IAIVersionableEntity
     public required string Instructions { get; set; }
     public Guid? ProfileId { get; set; }
     public IReadOnlyList<Guid> ContextIds { get; set; } = [];
+    public IReadOnlyList<string> KnowledgeSetIds { get; set; } = [];
     public IReadOnlyList<Guid> GuardrailIds { get; set; } = [];
     public IReadOnlyList<string> Tags { get; set; } = [];
     public bool IsActive { get; set; } = true;
@@ -56,6 +57,7 @@ public sealed class AIPrompt : IAIVersionableEntity
 | `Instructions`         | `string`                | Prompt template text (required)                                                    |
 | `ProfileId`            | `Guid?`                 | Associated AI profile                                                              |
 | `ContextIds`           | `IReadOnlyList<Guid>`   | AI Contexts to inject                                                              |
+| `KnowledgeSetIds`      | `IReadOnlyList<string>` | IDs of the knowledge sets the prompt can look up. Empty means no knowledge sets.  |
 | `GuardrailIds`         | `IReadOnlyList<Guid>`   | Guardrails to evaluate during prompt execution                                     |
 | `Tags`                 | `IReadOnlyList<string>` | Organization tags                                                                  |
 | `IsActive`             | `bool`                  | Whether prompt is available                                                        |

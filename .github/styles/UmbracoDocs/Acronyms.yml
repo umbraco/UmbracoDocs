@@ -110,6 +110,7 @@ exceptions:
   - SaaS     # Software as a Service
   - SDK      # Software Development Kit
   - SEO      # Search Engine Optimization
+  - SHA      # Secure Hash Algorithm (Git commit ID)
   - SHIFT    # Keyboard key
   - SPA      # Single-Page Application
   - SPACE    # Keyboard key

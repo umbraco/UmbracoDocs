@@ -1,3 +1,8 @@
 - tag: ai-generated
   label: AI-generated content
   icon: brain
+- tag: early-access
+  label: Early Access
+- tag: invite-only
+  label: Invite Only
+  emoji: ✉️
