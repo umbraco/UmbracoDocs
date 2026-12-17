@@ -395,9 +395,17 @@ To read the registered entity types, inject `IOptionsMonitor<DeployEntityTypesOp
 
 To deploy the entity as schema, via disk-based representations held in `.uda` files, add the entity type as a disk entity type. This is done in a composer.
 
-Additionally, when an entity is saved, the disk artifact and signature cache should be updated. This is handled by implementing a notification handler that inherits from `EntitySavedDeployRefresherNotificationAsyncHandlerBase`.
+Additionally, when an entity is saved, the disk artifact and the stored signature must be updated. This is handled by a notification handler known as a Deploy refresher.
+
+{% hint style="warning" %}
+A Deploy refresher must implement `IDeployRefresherNotificationHandler`. The Deploy refresher base classes, such as `DeployRefresherNotificationAsyncHandlerBase`, already implement it.
+
+During restores, imports, exports and other Deploy operations, Deploy only publishes notifications to cache refreshers and Deploy refreshers. A plain `INotificationAsyncHandler` is skipped during these operations, so its `.uda` files and signatures become outdated.
+{% endhint %}
 
 First, create a custom notification for your entity that inherits from `SavedNotification<T>`:
+
+{% code title="ExampleSavedNotification.cs" %}
 
 ```csharp
 using Umbraco.Cms.Core.Events;
@@ -415,17 +423,77 @@ public class ExampleSavedNotification : SavedNotification<Example>
 }
 ```
 
-Then create a composer that adds the disk entity type and registers the notification handler:
+{% endcode %}
+
+Then create the Deploy refresher. Deploy also provides `EntitySavedDeployRefresherNotificationAsyncHandlerBase`, but it only works for Umbraco entities that implement `IEntity`. For a custom entity, inherit from `DeployRefresherNotificationAsyncHandlerBase<TEntity, TNotification>` and implement two methods:
+
+* `GetEntities` - returns the entities from the notifications.
+* `HandleAsync` - writes the artifacts of the entities to disk and updates their signatures.
+
+Notifications published in a scope are handled when the scope completes, so the handler can receive several notifications at once. The same entity can be saved more than once in that batch. The signature store keeps the first artifact for each UDI, so keep only the last saved version of each entity.
+
+{% code title="ExampleSavedDeployRefresherNotificationAsyncHandler.cs" %}
+
+```csharp
+using Umbraco.Cms.Core.Deploy;
+using Umbraco.Deploy.Core;
+using Umbraco.Deploy.Core.Connectors.ServiceConnectors;
+using Umbraco.Deploy.Core.NotificationHandlers;
+using Umbraco.Deploy.Infrastructure.Disk;
+using Umbraco.Extensions;
+
+public class ExampleSavedDeployRefresherNotificationAsyncHandler
+    : DeployRefresherNotificationAsyncHandlerBase<Example, ExampleSavedNotification>
+{
+    private readonly IServiceConnectorFactory _serviceConnectorFactory;
+    private readonly IDiskEntityService _diskEntityService;
+    private readonly ISignatureService _signatureService;
+
+    public ExampleSavedDeployRefresherNotificationAsyncHandler(
+        IServiceConnectorFactory serviceConnectorFactory,
+        IDiskEntityService diskEntityService,
+        ISignatureService signatureService)
+    {
+        _serviceConnectorFactory = serviceConnectorFactory;
+        _diskEntityService = diskEntityService;
+        _signatureService = signatureService;
+    }
+
+    protected override IEnumerable<Example> GetEntities(IEnumerable<ExampleSavedNotification> notifications)
+        // Keep only the last saved version of each entity
+        => notifications.SelectMany(x => x.SavedEntities).Reverse().DistinctBy(x => x.Id);
+
+    protected override async Task HandleAsync(IEnumerable<Example> entities, CancellationToken cancellationToken)
+    {
+        // Get the artifacts from the service connector of the entity type
+        List<IArtifact> artifacts = await _serviceConnectorFactory
+            .GetArtifactsAsync("mypackage-example", entities, new DictionaryCache(), cancellationToken)
+            .ToListAsync(cancellationToken);
+
+        // Write the .uda files
+        await _diskEntityService.WriteArtifactsAsync(artifacts, cancellationToken);
+
+        // Update the stored signatures
+        _signatureService.SetSignatures(artifacts);
+    }
+}
+```
+
+{% endcode %}
+
+Deploy only writes `.uda` files for disk entity types, so the same handler also works for a transfer entity type.
+
+When an entity is deleted, remove its `.uda` file and signature in the same way. Create a Deploy refresher for your deleted notification. In `HandleAsync`, pass the UDIs of the deleted entities to `IDiskEntityService.DeleteArtifacts` and `ISignatureService.ClearSignatures`.
+
+Then create a composer that adds the disk entity type and registers the Deploy refresher:
+
+{% code title="ExampleDataDeployComposer.cs" %}
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
-using Umbraco.Deploy.Core;
-using Umbraco.Deploy.Core.Connectors.ServiceConnectors;
 using Umbraco.Deploy.Infrastructure;
-using Umbraco.Deploy.Infrastructure.Disk;
-using Umbraco.Deploy.Infrastructure.NotificationHandlers;
 
 public class ExampleDataDeployComposer : IComposer
 {
@@ -434,29 +502,17 @@ public class ExampleDataDeployComposer : IComposer
         // Deploy the entity type as schema, using .uda files
         builder.Services.Configure<DeployEntityTypesOptions>(options => options.AddDiskEntityType("mypackage-example"));
 
-        // Register the saved notification handler (handles disk artifacts and signatures)
+        // Register the Deploy refresher (handles disk artifacts and signatures)
         builder.AddNotificationAsyncHandler<ExampleSavedNotification, ExampleSavedDeployRefresherNotificationAsyncHandler>();
-    }
-
-    private sealed class ExampleSavedDeployRefresherNotificationAsyncHandler
-        : EntitySavedDeployRefresherNotificationAsyncHandlerBase<Example, ExampleSavedNotification>
-    {
-        public ExampleSavedDeployRefresherNotificationAsyncHandler(
-            IServiceConnectorFactory serviceConnectorFactory,
-            IDiskEntityService diskEntityService,
-            ISignatureService signatureService)
-            : base(serviceConnectorFactory, diskEntityService, signatureService)
-        {
-            HandleDiskArtifacts = true;
-            HandleSignatures = true;
-        }
     }
 }
 ```
 
-The `HandleDiskArtifacts` property controls whether the artifact is written to disk as a `.uda` file, and the `HandleSignatures` property controls whether the signature cache is updated. Both default to `true`.
+{% endcode %}
 
-Finally, ensure your data service publishes the notification when an entity is saved:
+Finally, ensure your data service publishes the notification through the scope when an entity is saved:
+
+{% code title="ExampleDataService.cs" %}
 
 ```csharp
 using Umbraco.Cms.Core.Events;
@@ -480,15 +536,17 @@ public class ExampleDataService : IExampleDataService
             // Save the entity to your data store
             // ...
 
-            // Publish the saved notification
+            // Publish the saved notification, which is handled when the scope completes
             var notification = new ExampleSavedNotification(example, _eventMessagesFactory.Get());
-            await scope.Notifications.PublishAsync(notification);
+            scope.Notifications.Publish(notification);
 
             scope.Complete();
         }
     }
 }
 ```
+
+{% endcode %}
 
 #### Including Plugin Registered Disk Entities in the Schema Comparison Dashboard
 
@@ -664,24 +722,8 @@ If your service connector doesn't implement `ITreeServiceConnector`, Deploy list
 
 ### Refreshing Signatures
 
-Umbraco Deploy improves the efficiency of transfers by caching signatures of each artifact in the database for each environment. The signature is a string-based, hashed representation of the serialized artifact. When an update is made to an entity, this signature value should be refreshed.
+Umbraco Deploy stores a signature of each artifact in the database for each environment. The signature is a string-based, hashed representation of the serialized artifact. When an update is made to an entity, this signature value must be refreshed.
 
-When using the `EntitySavedDeployRefresherNotificationAsyncHandlerBase` as shown in the [Disk Based Transfers](extending.md#disk-based-transfers) section above, signature refreshing is handled automatically when `HandleSignatures` is set to `true` (the default).
+Deploy only uses stored signatures to speed up transfers for a fixed set of Umbraco entity types, such as content, media and Document Types. For other entity types, including custom ones, Deploy creates the signature from the artifact when a transfer needs it. Deploy uses the stored signature of a custom entity for details, such as the dependencies shown in the deployment history.
 
-If you only need to refresh signatures without writing disk artifacts, you can set `HandleDiskArtifacts = false`. An example of this could be for content entities that are transferred via the backoffice rather than disk:
-
-```csharp
-private sealed class ExampleSavedDeployRefresherNotificationAsyncHandler
-    : EntitySavedDeployRefresherNotificationAsyncHandlerBase<Example, ExampleSavedNotification>
-{
-    public ExampleSavedDeployRefresherNotificationAsyncHandler(
-        IServiceConnectorFactory serviceConnectorFactory,
-        IDiskEntityService diskEntityService,
-        ISignatureService signatureService)
-        : base(serviceConnectorFactory, diskEntityService, signatureService)
-    {
-        HandleDiskArtifacts = false;
-        HandleSignatures = true;
-    }
-}
-```
+The Deploy refresher shown in the [Disk-Based Transfers](#disk-based-transfers) section refreshes the signatures by calling `ISignatureService.SetSignatures`. To refresh the signatures without writing `.uda` files, leave out the call to `WriteArtifactsAsync`.
