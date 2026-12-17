@@ -1,5 +1,7 @@
 ---
-description: How to use member authorization with the Delivery API to access protected content.
+description: >-
+  How to use member authorization with the Delivery API to access protected
+  content.
 ---
 
 # Protected content in the Delivery API
@@ -13,7 +15,7 @@ Member authorization in the Delivery API was introduced in version 12.3.
 {% endhint %}
 
 {% hint style="info" %}
-If you are not familiar with members in Umbraco, read the [Members](https://docs.umbraco.com/umbraco-cms/fundamentals/data/members) article.
+If you are not familiar with members in Umbraco, read the [Members](../../fundamentals/data/members.md) article.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -32,17 +34,16 @@ Most programming languages have OpenId Connect client libraries to handle the co
 
 Member authorization is an opt-in feature of the Delivery API. To enable it, configure `MemberAuthorization:AuthorizationCodeFlow` in the `DeliveryApi` section of `appsettings.json`:
 
-- `Enabled` must be `true`.
-- One or more `LoginRedirectUrls` must be configured. These specify where the server is allowed to redirect the client after a successful authorization.
-- Optionally one or more `LogoutRedirectUrls` must be configured. These specify where the server is allowed to redirect the client after successfully terminating a session.
-  - These are only necessary if logout is implemented in the client.
+* `Enabled` must be `true`.
+* One or more `LoginRedirectUrls` must be configured. These specify where the server is allowed to redirect the client after a successful authorization.
+* Optionally one or more `LogoutRedirectUrls` must be configured. These specify where the server is allowed to redirect the client after successfully terminating a session.
+  * These are only necessary if logout is implemented in the client.
 
 {% hint style="warning" %}
 All redirect URLs must be absolute and contain the full path to the expected resource. It is not possible to use wildcards or to allow all paths under a given domain.
 {% endhint %}
 
 {% code title="appsettings.json" %}
-
 ```json
 {
     "Umbraco": {
@@ -65,7 +66,6 @@ All redirect URLs must be absolute and contain the full path to the expected res
     }
 }
 ```
-
 {% endcode %}
 
 {% hint style="info" %}
@@ -75,7 +75,7 @@ When changing the `MemberAuthorization` configuration, Umbraco must be restarted
 {% hint style="warning" %}
 When enabling or disabling member authentication, the `DeliveryApiContentIndex` must be rebuilt to correctly reflect the existing content protection state.
 
-The index can be rebuilt from the [Examine Management dashboard](https://docs.umbraco.com/umbraco-cms/reference/searching/examine/examine-management).
+The index can be rebuilt from the [Examine Management dashboard](../searching/examine/examine-management.md).
 {% endhint %}
 
 ## Server endpoints
@@ -92,17 +92,17 @@ Keep in mind that the API versions can change over time, which might affect the 
 
 To connect the client and the server, we need to apply some configuration details to the connection:
 
-- The `client_id` must be `umbraco-member`.
-- The `response_type` must be `code`.
-- The `redirect_uri` must be one of the configured `LoginRedirectUrls`.
-- The `scope` must either be empty, or be `openid` and/or `offline_access`.
-- _PKCE_ must be enabled.
+* The `client_id` must be `umbraco-member`.
+* The `response_type` must be `code`.
+* The `redirect_uri` must be one of the configured `LoginRedirectUrls`.
+* The `scope` must either be empty, or be `openid` and/or `offline_access`.
+* _PKCE_ must be enabled.
 
 For inspiration, the [samples section](./#basic-client-configuration) at the end of this article shows how to configure an ASP.NET Core client.
 
 ## Logging in members
 
-_Authorization Code Flow +  Proof Key of Code Exchange (PKCE)_ requires the authentication service (identity provider) to be separate from the client application. This is to ensure that credentials are never exposed directly to the client application.
+_Authorization Code Flow + Proof Key of Code Exchange (PKCE)_ requires the authentication service (identity provider) to be separate from the client application. This is to ensure that credentials are never exposed directly to the client application.
 
 As an authentication service, we can use both Umbraco's built-in member authentication and external identity providers. By default the Delivery API attempts to use the built-in member authentication.
 
@@ -111,7 +111,6 @@ As an authentication service, we can use both Umbraco's built-in member authenti
 First and foremost we need a login page. By ASP.NET Core defaults, this page should be located at `/Account/Login`. However, we can change the default path by adding the following piece of code:
 
 {% code title="ConfigureCustomMemberLoginPathExtensions.cs" %}
-
 ```csharp
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
@@ -145,13 +144,11 @@ public static class ConfigureCustomMemberLoginPathExtensions
     }
 }
 ```
-
 {% endcode %}
 
 To invoke this code, we need to call `SetCustomMemberLoginPath()` in `Program.cs`:
 
 {% code title="Program.cs" %}
-
 ```csharp
 builder.CreateUmbracoBuilder()
     .AddBackOffice()
@@ -162,13 +159,11 @@ builder.CreateUmbracoBuilder()
     .SetCustomMemberLoginPath()
     .Build();
 ```
-
 {% endcode %}
 
 No matter the path to the login page, we still need a page to render the login screen. Create a content item located at the login page path, and use this template to render it:
 
 {% code title="Login.cshtml" %}
-
 ```razor
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
 @using Umbraco.Cms.Web.Common.Models
@@ -208,16 +203,15 @@ No matter the path to the login page, we still need a page to render the login s
 </body>
 </html>
 ```
-
 {% endcode %}
 
 With all this in place, it's time to test the setup. Use a browser to perform a request to `https://{server-host}/umbraco/delivery/api/v1/security/member/authorize` with these query string parameters:
 
-- `client_id=umbraco-member`
-- `redirect_uri=https://absolute.redirect.url/path/after/login` (replace the value with one of the configured login redirect URLs)
-- `response_type=code`
-- `code_challenge=WZRHGrsBESr8wYFZ9sx0tPURuZgG2lmzyvWpwXPKz8U`
-- `code_challenge_method=S256`
+* `client_id=umbraco-member`
+* `redirect_uri=https://absolute.redirect.url/path/after/login` (replace the value with one of the configured login redirect URLs)
+* `response_type=code`
+* `code_challenge=WZRHGrsBESr8wYFZ9sx0tPURuZgG2lmzyvWpwXPKz8U`
+* `code_challenge_method=S256`
 
 If everything works as expected, the request will yield a redirect to the login page. Completing the login form will cause a redirect to the specified redirect URL with a `code` query string parameter. The `code` can subsequently be exchanged for an access token, which can be used to access protected content.
 
@@ -225,11 +219,11 @@ If everything works as expected, the request will yield a redirect to the login 
 Do not worry about the URL construction and subsequent handling of the `code` parameter. This complexity is what the OpenId Connect client libraries handle for us.
 {% endhint %}
 
-For more inspiration on using the built-in member authentication, check the [Members Registration and Login](https://docs.umbraco.com/umbraco-cms/tutorials/members-registration-and-login) article. Here you will also learn how to create member sign-up functionality.
+For more inspiration on using the built-in member authentication, check the [Members Registration and Login](../../tutorials/members-registration-and-login.md) article. Here you will also learn how to create member sign-up functionality.
 
 ### How to use external identity providers
 
-Umbraco allows adding external identity providers for both backoffice users and members. The process is documented in detail in the [External Login Providers](https://docs.umbraco.com/umbraco-cms/reference/security/external-login-providers/) article.
+Umbraco allows adding external identity providers for both backoffice users and members. The process is documented in detail in the [External Login Providers](../security/external-login-providers.md) article.
 
 The Delivery API supports the same functionality. In the following we'll be using GitHub to test this.
 
@@ -243,7 +237,6 @@ Now we need to connect Umbraco members with the App:
 2. Add the code below to configure the connection to the App. Remember to update the OAuth client ID and secret.
 
 {% code title="GitHubAuthenticationExtensions.cs" %}
-
 ```csharp
 using Microsoft.Extensions.Options;
 using Umbraco.Cms.Core;
@@ -302,13 +295,11 @@ public static class GitHubAuthenticationExtensions
     }
 }
 ```
-
 {% endcode %}
 
 Finally, we need to invoke the connection configuration by calling `AddGitHubAuthentication()` in `Program.cs`.
 
 {% code title="Program.cs" %}
-
 ```csharp
 builder.CreateUmbracoBuilder()
     .AddBackOffice()
@@ -319,7 +310,6 @@ builder.CreateUmbracoBuilder()
     .AddGitHubAuthentication()
     .Build();
 ```
-
 {% endcode %}
 
 {% hint style="info" %}
@@ -330,7 +320,7 @@ Learn more about this in the [Dependency Injection](../using-ioc.md) article.
 
 Now we can test the setup. We'll be calling `https://{server-host}/umbraco/delivery/api/v1/security/member/authorize` as described previously, but we need to add one more query string parameter:
 
-- `identity_provider=UmbracoMembers.GitHub`
+* `identity_provider=UmbracoMembers.GitHub`
 
 If the setup is correct, the request will yield a redirect to the GitHub login page. Here we need to authorize the GitHub OAuth App we created earlier, in order to complete the login. Upon completion, a series of redirects will once more take us to the specified redirect URL with a `code` query string parameter.
 
@@ -394,9 +384,9 @@ The "user info" endpoint is part of the [OpenId Connect core spec](https://openi
 
 This implementation returns a few of the [standard claims](https://openid.net/specs/openid-connect-basic-1_0.html#StandardClaims), all of which are subject of availability:
 
-- `sub` (required claim)
-- `name` (if available)
-- `email` (if available)
+* `sub` (required claim)
+* `name` (if available)
+* `email` (if available)
 
 On top of this, the member groups (if any) are returned in the role claim.
 
@@ -422,7 +412,6 @@ Before we can do that, we need two things in place:
 With these in place, we can enable member authentication in Swagger for the Delivery API by adding the following to `Program.cs`:
 
 {% code title="Program.cs" %}
-
 ```csharp
 builder.CreateUmbracoBuilder()
     .AddBackOffice()
@@ -433,7 +422,6 @@ builder.CreateUmbracoBuilder()
 
 builder.Services.ConfigureOptions<Umbraco.Cms.Api.Delivery.Configuration.ConfigureUmbracoMemberAuthenticationDeliveryApiSwaggerGenOptions>();
 ```
-
 {% endcode %}
 
 The Swagger UI will now feature authorization.
@@ -451,7 +439,6 @@ To put these samples into context, refer to the article above.
 ### Basic client configuration
 
 {% code title="Program.cs" %}
-
 ```csharp
 builder.Services.AddAuthentication(options =>
     {
@@ -485,13 +472,11 @@ builder.Services.AddAuthentication(options =>
         options.ResponseMode = "form_post";
     });
 ```
-
 {% endcode %}
 
 ### Using a named identity provider
 
 {% code title="Program.cs" %}
-
 ```csharp
 builder.Services.AddAuthentication(...)
     .AddOpenIdConnect("oidc", options =>
@@ -506,7 +491,6 @@ builder.Services.AddAuthentication(...)
         };
     });
 ```
-
 {% endcode %}
 
 ## Limitations
