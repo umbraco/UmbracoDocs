@@ -24,7 +24,7 @@ On the left side, the original content is shown (Original) and the variant is sh
 
 ### Setting up the Document Type for split-view editing
 
-Some properties are inactive (_visually indicated because they are greyed out_). Which properties you can edit is specified in [the setup of the properties of your Document Type](https://docs.umbraco.com/umbraco-cms/fundamentals/data/defining-content).
+Some properties are inactive (_visually indicated because they are greyed out_). Which properties you can edit is specified in the setup of the properties of your [Document Type](https://docs.umbraco.com/umbraco-cms/model-your-content/content-types-and-structure/data/defining-content).
 
 Specifying when segmentation is allowed can be done per property using the **Allow segmentation** value.
 
