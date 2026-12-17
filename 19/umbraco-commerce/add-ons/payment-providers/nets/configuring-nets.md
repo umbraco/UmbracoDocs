@@ -11,6 +11,8 @@ description: >-
 
 If you haven't done so yet, head on over to the [Nets portal](https://portal.dibspayment.eu/) to register for a Nets Easy account.
 
+If you haven't done so yet, head on over to the [Nets portal](https://payments.nets.eu/login) to register for a [Nets Easy](https://portal.dibspayment.eu/) account.
+
 ![Sign up for Nets Easy on the Nets Portal.](../../../.gitbook/assets/nets-easy_signup.png)
 
 Or [login to the portal](https://portal.dibspayment.eu/dashboard) if you already have an account.
