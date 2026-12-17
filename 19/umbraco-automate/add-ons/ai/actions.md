@@ -108,7 +108,7 @@ All four Decision actions have an optional **Images** setting. Use it to ask abo
 - A media UDI, such as `umb://media/…`.
 - A media picker value, for example bound from a trigger or an earlier step.
 
-Every reference must be an image. A reference that cannot be read as a media reference, does not exist, or is not an image fails the step with a validation error before the provider is called. Access to each media item is checked using the service account of the automation's workspace, and the step fails when the service account cannot read it. A step can include up to 10 images, with a combined size of 20 MB. More than that fails the step with a validation error.
+Every reference must be an image. If a reference is not valid, does not exist, or is not an image, the step fails with a validation error. The provider is not called. Access to each media item is checked with the service account of the automation's workspace. The step fails when that account cannot read the item. A step can include up to 10 images, with a combined size of 20 MB. More than that fails the step with a validation error.
 
 The Decision profile must use a provider that takes images, such as OpenAI. A provider that does not, such as TypeSafe AI, fails the step with the provider's message.
 
