@@ -16,6 +16,16 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 Below are the release notes for Umbraco Engage 19, detailing all changes in this version.
 
+#### [19.0.1](https://www.nuget.org/packages/Umbraco.Engage/19.0.1) (December 18th 2026)
+
+**Upgrading**
+
+* Fixed the upgrade step that corrects the session number on personalization scores timing out on sites with large amounts of analytics data, when upgrading from a version older than Engage 17.6.1 or 18.3.1. Engage disabled itself after the timeout, and the backoffice showed "Umbraco Engage is unavailable" on every start until the step was run by hand. The step is much faster on large databases and no longer has a command timeout. Sites stuck at this step complete the upgrade on their next start with 19.0.1.
+
+**Backoffice**
+
+* Fixed page view goals with a regular expression trigger opening with the page picker and no pages after being transferred with Umbraco Deploy. They now open as regular expression goals with their pattern.
+
 #### [19.0.0](https://www.nuget.org/packages/Umbraco.Engage/19.0.0) (December 10th 2026)
 
 See [version-specific-upgrade-notes.md](upgrading/version-specific-upgrade-notes.md "mention") for breaking changes.
