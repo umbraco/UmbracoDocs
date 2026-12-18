@@ -22,8 +22,8 @@ This section contains the release notes for Umbraco Forms 19 including all chang
 
 ### [19.0.1](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F19.0.1) (December 17th 2026)
 
-* Installation: Wait until Umbraco is installed before populating the records index and the analytics data, so a new site no longer logs errors on its first start [#1822](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1822)
-* Long Answer: Count a line break as one character when checking the maximum length, so text the browser accepted is no longer rejected on submit [#1849](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1849)
+* Installation: Wait for Umbraco installation before populating the records index and analytics data (fixes first-start errors).[#1822](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1822)
+* Long Answer: Count line breaks as one character when validating maximum length. This prevents valid text from being rejected on submit. [#1849](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1849)
 * Actions Menu: Group the actions on forms, folders and entries into sections, as the CMS does for content. A new **Data** group holds View Entries and View Analytics. Packages adding a Forms action can join it through the `FORMS_ENTITY_ACTION_GROUP_DATA` constant.
 
 {% hint style="info" %}
