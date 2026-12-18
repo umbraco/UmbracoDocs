@@ -20,7 +20,7 @@ Below are the release notes for Umbraco Engage 19, detailing all changes in this
 
 **Upgrading**
 
-* Fixed the upgrade step that corrects the session number on personalization scores timing out on sites with large amounts of analytics data, when upgrading from a version older than Engage 17.6.1 or 18.3.1. Engage disabled itself after the timeout, and the backoffice showed "Umbraco Engage is unavailable" on every start until the step was run by hand. The step is much faster on large databases and no longer has a command timeout. Sites stuck at this step complete the upgrade on their next start with 19.0.1.
+* Fixed the upgrade step that corrects the session number on personalization scores timing out on sites with large amounts of analytics data. This affected upgrades from a version older than Engage 17.6.1 or 18.3.1. Engage disabled itself after the timeout, and the backoffice showed "Umbraco Engage is unavailable" on every start until the step was run by hand. The step is much faster on large databases and no longer has a command timeout. Sites stuck at this step complete the upgrade on their next start with 19.0.1.
 
 **Backoffice**
 
