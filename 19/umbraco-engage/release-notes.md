@@ -59,10 +59,6 @@ The changes below were made after 19.0.0-rc2.
 * Fixed the previous period starting and ending a day early when the date range includes the day the clocks go back in autumn.
 * Fixed profiles with no engaged time being left out of the profile list when **Include high potential profiles** is turned off.
 
-**Backoffice**
-
-* Editors without access to the **Settings** section no longer see the **Edit Document Type** button on the **Personalization** tab and the A/B testing screens. Where it was the only action, a message asks them to contact an administrator ([Issue #129](https://github.com/umbraco/Umbraco.Engage.Issues/issues/129)).
-
 **Developers**
 
 * Engage now registers its services through one composer per package instead of attribute scanning. See [Service registration](upgrading/version-specific-upgrade-notes.md#service-registration).
