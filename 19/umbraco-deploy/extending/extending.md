@@ -430,7 +430,7 @@ Then create the Deploy refresher. Deploy also provides `EntitySavedDeployRefresh
 * `GetEntities` - returns the entities from the notifications.
 * `HandleAsync` - writes the artifacts of the entities to disk and updates their signatures.
 
-Notifications published in a scope are handled when the scope completes, so the handler can receive several notifications at once. The same entity can be saved more than once in that batch. The signature store keeps the first artifact for each UDI, so keep only the last saved version of each entity.
+Notifications published in a scope are handled when the scope completes, so the handler can receive more notifications at once. The same entity can be saved more than once in that batch. The signature store keeps the first artifact for each UDI, so keep only the last saved version of each entity.
 
 {% code title="ExampleSavedDeployRefresherNotificationAsyncHandler.cs" %}
 
