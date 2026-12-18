@@ -1,6 +1,9 @@
 ---
 description: >-
-  Install, update, and run the Umbraco CLI to manage your Umbraco Cloud projects from the command line.
+  Install, update, and run the Umbraco CLI to manage your Umbraco Cloud projects
+  from the command line.
+tags:
+  - early-access
 ---
 
 # Umbraco CLI
@@ -35,7 +38,7 @@ umbraco
 
 The output looks like the following:
 
-```text
+```
 Description:
   Command-line tool for Umbraco products and services in development and CI pipelines.
 

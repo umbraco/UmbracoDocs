@@ -2,7 +2,7 @@
 
 All media within your site must be loaded in the **Media** section. The Media section is a media library for the site. Within the Media section, you can create or organize files and folders as in a File Explorer.
 
-Folders help organize the Media section and keep similar media items in a logical structure. We recommend using folders to organize your media items. When your media library starts growing, folders help in locating media quickly and easily.
+Folders help organize the Media section and keep similar media items in a logical structure. We recommend using folders to organize your media items. When your media library grows, folders help you locate media quickly.
 
 ## Creating a Folder
 
@@ -11,7 +11,7 @@ To create a folder:
 1. Go to the **Media** section.
 2. Click on **•••** next to Media.
 3. Click **Create**.
-4. Select **Folder**.
+4.  Select **Folder**.
 
     ![Create Folder](../../.gitbook/assets/create-folder-v18.png)
 5. Enter a **Name** for your folder.
@@ -47,10 +47,10 @@ To create an item under a folder:
 To move Folders within the Media section:
 
 1. Click **•••** next to the folder.
-2. Select **Move to...**.
+2.  Select **Move to...**.
 
     ![Move Folder](../../.gitbook/assets/Move-Folder.png)
-3. Choose the location where you want to move the folder to in the tree structure.
+3.  Choose the location where you want to move the folder to in the tree structure.
 
     ![Move Media.png](../../.gitbook/assets/Move-media-location.png)
 4. Click **Choose**.
@@ -95,9 +95,8 @@ The Recycle Bin is a separate tree structure within the Media tree. Clicking on 
 To restore a Folder:
 
 1. Click **•••** next to the Folder.
-2. Select **Restore**.
+2.  Select **Restore**.
 
     ![Restore Folder](../../.gitbook/assets/Restore-Folder.png)
-
 3. Choose the location where you want to move the folder to in the tree structure.
 4. Click **Restore**.

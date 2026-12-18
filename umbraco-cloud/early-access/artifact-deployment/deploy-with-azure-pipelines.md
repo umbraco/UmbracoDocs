@@ -1,6 +1,10 @@
 ---
 description: >-
-  Set up an Azure Pipelines pipeline that builds your Umbraco website and deploys it to Umbraco Cloud with Artifact Deployments.
+  Set up an Azure Pipelines pipeline that builds your Umbraco website and
+  deploys it to Umbraco Cloud with Artifact Deployments.
+tags:
+  - early-access
+  - invite-only
 ---
 
 # How to Deploy Using Azure Pipelines
@@ -10,9 +14,7 @@ With Artifact Deployments, your own pipeline builds the website, and Umbraco Clo
 The pipeline uses the [Umbraco CLI](https://github.com/umbraco/Umbraco.Cli) to upload the published website and start the deployment. Complete, ready-to-copy pipelines are available in the [Umbraco Cloud Samples repository](https://github.com/umbraco/Umbraco.Cloud.Samples).
 
 {% hint style="warning" %}
-
 The Umbraco CLI commands in this article are not released yet. Command names, options, and output can change before release.
-
 {% endhint %}
 
 ## Prerequisites
@@ -41,15 +43,13 @@ The Umbraco CLI reads the project ID and the API key from the `UMBRACO_CLOUD_PRO
 
 The variable group holds these variables:
 
-| Variable | Value | Secret |
-| --- | --- | --- |
-| `UMBRACO_CLOUD_PROJECT_ID` | The Cloud Project ID | No |
-| `UMBRACO_CLOUD_API_KEY` | The CI/CD API Key | Yes |
+| Variable                   | Value                | Secret |
+| -------------------------- | -------------------- | ------ |
+| `UMBRACO_CLOUD_PROJECT_ID` | The Cloud Project ID | No     |
+| `UMBRACO_CLOUD_API_KEY`    | The CI/CD API Key    | Yes    |
 
 {% hint style="info" %}
-
 Azure Pipelines does not pass secret variables to scripts automatically. Map the variables in the `env:` block of each step that runs the Umbraco CLI.
-
 {% endhint %}
 
 ### Add the pipeline file to your repository
@@ -84,7 +84,6 @@ The Deploy stage uploads the build once and deploys it by its ID. Every environm
 The pipeline runs on every push to `main`. The variables connect the pipeline to your project and your Umbraco Cloud environment.
 
 {% code title="azure-pipelines.yml" %}
-
 ```yaml
 trigger:
   branches:
@@ -100,7 +99,6 @@ variables:
   - name: environmentAlias
     value: live
 ```
-
 {% endcode %}
 
 ### Build stage
@@ -120,7 +118,6 @@ The stage runs these steps:
 3. Starts the deployment with `umbraco cloud deployments create`, using the `artifactId` and the environment alias.
 
 {% code title="azure-pipelines.yml (Deploy stage, shortened)" %}
-
 ```yaml
 - bash: |
     set -euo pipefail
@@ -140,7 +137,6 @@ The stage runs these steps:
     UMBRACO_CLOUD_API_KEY: $(UMBRACO_CLOUD_API_KEY)
     UMBRACO_CLOUD_PROJECT_ID: $(UMBRACO_CLOUD_PROJECT_ID)
 ```
-
 {% endcode %}
 
 The `--output json` and `--no-progress` options make the output machine-readable, so the pipeline can read values with `jq`. The full sample also fails the step when the output has no `artifactId` or `deploymentId`.
@@ -170,5 +166,5 @@ The environment restarts while the new version starts. Use Rolling Updates for d
 * [Deployment with Azure Pipelines](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/01-azure-pipelines-simple)
 * [Rolling updates](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/03-rolling-updates)
 * [Umbraco CLI](https://github.com/umbraco/Umbraco.Cli): Source code, installation, and command reference for the Umbraco CLI.
-* [Artifact Deployment Overview](README.md)
+* [Artifact Deployment Overview](./)
 * [How to Deploy using GitHub Actions](deploy-with-github-actions.md)

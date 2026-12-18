@@ -4,17 +4,17 @@ description: Here you'll find an explanation of how content is defined in Umbrac
 
 # Defining Content
 
-Before a piece of content can be created in the Umbraco backoffice, first it needs to be defined. That is why, when opening a blank installation of Umbraco, it is not possible to create content in the **Content** section.
+Before a piece of content can be created in the Umbraco backoffice, it needs to be defined. When you open a blank installation of Umbraco, you cannot create content in the **Content** section.
 
 All content needs a blueprint that holds information about what kind of data can be stored on the content node or which editors are used.
 
-Additionally, it also needs information on how it is organized, where in the structure it is allowed, and so forth. This blueprint or definition is called a **Document Type**.
+Content also needs information about organization, permitted structure, and other settings. The blueprint or definition is called a **Document Type**.
 
 ## What is a Document Type?
 
 Document Types define what kind of content can be created in the **Content** section and what an end-user sees and can interact with.
 
-It can define entire pages or more limited content that can be reused on other nodes ie. a Search Engine Optimization (SEO) group. This means that you are in complete control of what type of content can be created and where.
+A Document Type can define entire pages or limited reusable content, such as a Search Engine Optimization (SEO) group. You control what type of content can be created and where.
 
 Another example is if there is a "`Blog post`" Document Type that has some properties containing a thumbnail, a name, and an author image. Then all blog posts using the "`Blog post`" Document Type, will allow the end user to fill in a thumbnail, author name, and an author image.
 
@@ -132,7 +132,7 @@ Now that we have created a group we can start adding properties. Let's add a Ric
 
 #### Reserved property aliases
 
-Some property aliases are reserved because they match built-in members of [IPublishedContent](../../../../develop-with-umbraco/templating-and-rendering/querying/ipublishedcontent/README.md). Saving a type that uses a reserved alias fails with an **Invalid property type alias** error. The check ignores case, so `name` is reserved as well as `Name`.
+Some property aliases are reserved because they match built-in members of [IPublishedContent](../../../../develop-with-umbraco/templating-and-rendering/querying/ipublishedcontent/). Saving a type that uses a reserved alias fails with an **Invalid property type alias** error. The check ignores case, so `name` is reserved as well as `Name`.
 
 Document Types, Element Types, Media Types, and Member Types can't use these aliases:
 
@@ -177,9 +177,7 @@ Member Types also can't use these aliases:
 ![Choosing the Rich Text editor](../../../../.gitbook/assets/select-property-editor-18.png)
 
 {% hint style="info" %}
-
 The name of the Data Type is based on the name of the Document Type, the name of the property, and the property editor. For example: _Home - Body Text - Rich Text editor_.
-
 {% endhint %}
 
 * Let's **rename** it to "`Basic Rich Text editor`" and only select the most necessary options.
@@ -339,11 +337,9 @@ To import a Document Type:
 ![Importing a Document Type](../../../../.gitbook/assets/import-document-type-18.png)
 
 {% hint style="info" %}
-
 If your Document Type contains compositions or inherits from another Document Type, then you need to export/import the Composition/Document Type too.
 
 You cannot export/import Document Types on Umbraco Cloud.
-
 {% endhint %}
 
 ## More information

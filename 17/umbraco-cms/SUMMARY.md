@@ -2,7 +2,7 @@
 
 * [Umbraco CMS Documentation](README.md)
 
-## Understand Umbraco CMS
+## <i class="fa-head-side-gear">:head-side-gear:</i> Understand Umbraco CMS
 
 * [Product and Releases](understand-umbraco-cms/product-and-releases/README.md)
   * [Release Candidate Guide](understand-umbraco-cms/product-and-releases/release-candidate-guide.md)
@@ -12,7 +12,7 @@
   * [Contribute](https://docs.umbraco.com/contributing)
   * [Sustainability Best Practices](https://docs.umbraco.com/sustainability-best-practices/)
 
-## Get Started
+## <i class="fa-book-open-lines">:book-open-lines:</i> Get Started
 
 * [Installation](get-started/installation/README.md)
   * [Requirements](get-started/installation/requirements.md)
@@ -60,7 +60,7 @@
   * [Downloadable Content](get-started/backoffice-essentials/downloadable-content/README.md)
     * [YouTube: Create an Umbraco Website](get-started/backoffice-essentials/downloadable-content/youtube-create-a-simple-umbraco-website.md)
 
-## Model Your Content
+## <i class="fa-cubes-stacked">:cubes-stacked:</i> Model Your Content
 
 * [Content Types and Structure](model-your-content/content-types-and-structure/README.md)
   * [Data](model-your-content/content-types-and-structure/data/README.md)
@@ -128,7 +128,7 @@
     * [User Picker](model-your-content/property-editors/built-in-umbraco-property-editors/user-picker.md)
   * [Umbraco Flavored Markdown](model-your-content/property-editors/umbraco-flavored-markdown.md)
 
-## Manage and Publish Content
+## <i class="fa-file-lines">:file-lines:</i> Manage and Publish Content
 
 * [Publishing and Workflow](manage-and-publish-content/publishing-and-workflow/README.md)
   * [Version Management](manage-and-publish-content/publishing-and-workflow/version-management/README.md)
@@ -146,7 +146,7 @@
     * [API Users](manage-and-publish-content/users-and-members/users/api-users.md)
   * [Members](manage-and-publish-content/users-and-members/members.md)
 
-## Develop with Umbraco
+## <i class="fa-shapes">:shapes:</i> Develop with Umbraco
 
 * [Templating and Rendering](develop-with-umbraco/templating-and-rendering/README.md)
   * [Working with Templates](develop-with-umbraco/templating-and-rendering/templates.md)
@@ -314,7 +314,7 @@
   * [Creating an XML Sitemap](develop-with-umbraco/tutorials/creating-an-xml-site-map.md)
   * [Implement Custom Error Pages](develop-with-umbraco/tutorials/custom-error-page.md)
 
-## Extend Your Project
+## <i class="fa-webhook">:webhook:</i> Extend Your Project
 
 * [Backoffice Extensions](extend-your-project/backoffice-extensions/README.md)
   * [Setup Your Development Environment](extend-your-project/backoffice-extensions/development-flow/README.md)
@@ -516,7 +516,7 @@
   * [Extending the Help Menu](extend-your-project/tutorials/extending-the-help-menu.md)
   * [Creating Your First Extension](extend-your-project/tutorials/creating-your-first-extension.md)
 
-## Run in Production
+## <i class="fa-browser">:browser:</i> Run in Production
 
 * [Runtime Modes](run-in-production/runtime-modes.md)
 * [Security](run-in-production/security/README.md)

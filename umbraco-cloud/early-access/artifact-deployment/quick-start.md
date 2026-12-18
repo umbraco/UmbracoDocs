@@ -1,6 +1,10 @@
 ---
 description: >-
-  Create an Umbraco project with the Umbraco CLI, run it locally, and deploy it to the live environment of an Artifact Deployment project.
+  Create an Umbraco project with the Umbraco CLI, run it locally, and deploy it
+  to the live environment of an Artifact Deployment project.
+tags:
+  - early-access
+  - invite-only
 ---
 
 # Artifact Deployments Quick Start
@@ -17,16 +21,14 @@ The article covers five steps:
 
 ## Prerequisites
 
-* An Umbraco Cloud project that uses Artifact Deployments. For more information, see the [Managing a new Artifact Deployment Project article](../artifact-deployment/create-an-artifact-deployment-project.md).
+* An Umbraco Cloud project that uses Artifact Deployments. For more information, see the [Managing a new Artifact Deployment Project article](create-an-artifact-deployment-project.md).
 * An environment with the alias live in the project.
 * The .NET SDK 10 or later.
-* The Umbraco CLI, installed. For more information, see the [Umbraco CLI article](../umbraco-cli/README.md).
+* The Umbraco CLI, installed. For more information, see the [Umbraco CLI article](../umbraco-cli/).
 * The project ID and CI/CD API key of your project. Find both in the Cloud Portal under Deployments > Pipelines.
 
 {% hint style="warning" %}
-
 The CI/CD API key can deploy to every environment of the project. Treat the key as a secret and never store it in your source code.
-
 {% endhint %}
 
 ## Step 1: Create a new Umbraco Cloud project locally
@@ -60,9 +62,7 @@ When running the command above, the following happens:
 * The project is restored and built.
 
 {% hint style="info" %}
-
 Commit the change to the project file. The CLI uses the UserSecretsId to find your Cloud project, so later commands need no project ID.
-
 {% endhint %}
 
 ## Step 2: Run Umbraco locally
@@ -82,11 +82,9 @@ dotnet run --project src/MySite
 The site runs in the Development environment and loads the pulled configuration from user secrets. The configuration includes the Umbraco ID values that the backoffice login needs.
 
 {% hint style="info" %}
-
 With Artifact Deployments, the backoffice on Umbraco Cloud is read-only for schema.
 
 Make schema changes, such as Document Types and Data Types, in your local site. Commit the files in `umbraco/Deploy/Revision` to your source code.
-
 {% endhint %}
 
 ## Step 3: Build and publish the project
@@ -118,11 +116,9 @@ When running the command above, the following happens:
 The CLI finds your Cloud project from the `UserSecretsId` and the saved API key. You do not need to pass the project ID.
 
 {% hint style="info" %}
-
 Add `--version` or `--description` to label the artifact, for example with a build number. To find the ID of an uploaded artifact later, run `umbraco cloud artifacts list`.
 
 To publish and upload in one command, run `umbraco cloud artifacts create --project src/MySite`. The CLI publishes the project to a temporary folder, uploads it, and removes the folder.
-
 {% endhint %}
 
 ## Step 5: Deploy the artifact to the live environment
@@ -139,7 +135,7 @@ The command shows the progress of the deployment and waits until the deployment 
 
 A completed deployment ends with a line like the following:
 
-```text
+```
 Deployment <deployment-id> of artifact <artifact-id> to live: Completed in 3m 7s.
 ```
 
@@ -158,7 +154,7 @@ To deploy automatically on every change, move these steps into a CI/CD pipeline:
 
 ## Related articles
 
-* [Artifact Deployment Overview](README.md)
+* [Artifact Deployment Overview](./)
 * [Managing Project Configuration and Local Development](local-development.md)
 * [How to Deploy to Cloud When working locally](deploy-from-local.md)
-* [Umbraco CLI](../umbraco-cli/README.md)
+* [Umbraco CLI](../umbraco-cli/)

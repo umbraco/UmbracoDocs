@@ -1,15 +1,22 @@
+---
+description: >-
+  Set up a GitHub Actions workflow that deploys to a deployment slot, checks the
+  slot, and swaps it live with Rolling Updates.
+tags:
+  - early-access
+  - invite-only
+---
+
 # How to Deploy Using Rolling Updates with Pipelines
 
 With Rolling Updates, your pipeline deploys the new version to a deployment slot while Live keeps serving visitors. In this article, you set up a GitHub Actions workflow that checks the slot and swaps it live. If the check fails, the workflow rejects the deployment, and Live keeps running the current version.
 
 The article builds on the [rolling updates sample](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/03-rolling-updates) in the [Umbraco Cloud Samples repository](https://github.com/umbraco/Umbraco.Cloud.Samples). The same sample also has an Azure Pipelines version of the workflow. The Azure Pipelines version keeps the script in `scripts/`. The Azure Pipelines version reads the Live URL and basic authentication credentials from the `umbraco-cloud` variable group. The workflow uses the [Umbraco CLI](https://github.com/umbraco/Umbraco.Cli) for every call to Umbraco Cloud.
 
-For how Rolling Updates work and how to enable them, see the [Rolling Updates article](README.md). For the CLI commands on their own, see the [Deploy and Swap article](deploy-and-swap.md).
+For how Rolling Updates work and how to enable them, see the [Rolling Updates article](./). For the CLI commands on their own, see the [Deploy and Swap article](deploy-and-swap.md).
 
 {% hint style="warning" %}
-
 The Umbraco CLI commands in this article are not released yet. Command names, options, and output can change before release.
-
 {% endhint %}
 
 ## Prerequisites
@@ -42,12 +49,12 @@ The workflow needs a GitHub environment with the Umbraco Cloud credentials, the 
 
 The environment holds these secrets and variables:
 
-| Name | Type | Value |
-| --- | --- | --- |
-| `UMBRACO_CLOUD_API_KEY` | Secret | The CI/CD API Key |
-| `UMBRACO_CLOUD_PROJECT_ID` | Variable | The Cloud Project ID |
-| `UMBRACO_CLOUD_LIVE_URL` | Variable | The Live URL, for example `https://www.example.com` |
-| `UMBRACO_CLOUD_BASIC_AUTH` | Secret | Optional. `user:password` when Live uses basic authentication |
+| Name                       | Type     | Value                                                         |
+| -------------------------- | -------- | ------------------------------------------------------------- |
+| `UMBRACO_CLOUD_API_KEY`    | Secret   | The CI/CD API Key                                             |
+| `UMBRACO_CLOUD_PROJECT_ID` | Variable | The Cloud Project ID                                          |
+| `UMBRACO_CLOUD_LIVE_URL`   | Variable | The Live URL, for example `https://www.example.com`           |
+| `UMBRACO_CLOUD_BASIC_AUTH` | Secret   | Optional. `user:password` when Live uses basic authentication |
 
 The deployment slot uses the same basic authentication and IP allow-list as Live. The runner that checks the slot needs the credentials or an allow-listed IP address.
 
@@ -75,14 +82,12 @@ The workflow has a `build` job and a `deploy-live` job. The `concurrency` group 
 The `build` job publishes the website and writes the commit SHA to `wwwroot/build-info.txt`. The smoke check reads this build marker to prove that a URL runs this exact build.
 
 {% code title=".github/workflows/deploy-rolling.yml" %}
-
 ```yaml
 - name: Write build marker
   run: |
     mkdir -p publish/wwwroot
     echo "${{ github.sha }}" > publish/wwwroot/build-info.txt
 ```
-
 {% endcode %}
 
 `build-info.txt` is public and shows the commit SHA. Use another value, such as the run number, if you don't want to expose the SHA.
@@ -92,7 +97,6 @@ The `build` job publishes the website and writes the commit SHA to `wwwroot/buil
 The `deploy-live` job runs in the `umbraco-cloud-live` environment. The job uploads the artifact with `umbraco cloud artifacts create`. The job then starts the deployment to the slot with the `--slot` and `--no-wait` options, and waits for the slot with `umbraco cloud deployments status`.
 
 {% code title=".github/workflows/deploy-rolling.yml (shortened)" %}
-
 ```yaml
 - name: Deploy to the deployment slot
   id: slot
@@ -121,7 +125,6 @@ The `deploy-live` job runs in the `umbraco-cloud-live` environment. The job uplo
     if [[ "$state" != "AwaitingSwap" || -z "$slot_url" ]]; then exit 1; fi
     echo "slot_url=$slot_url" >> "$GITHUB_OUTPUT"
 ```
-
 {% endcode %}
 
 The step starts the deployment with `--no-wait` and records the deployment ID before it waits. If the wait fails or times out, the reject step still has the right deployment to reject. The step fails unless the deployment awaits a swap and has a slot URL.
@@ -133,12 +136,10 @@ The step starts the deployment with `--no-wait` and records the deployment ID be
 `smoke-check.sh` retries until the slot returns `200` and serves the expected build marker. Replace or extend the script with your own checks, such as end-to-end tests.
 
 {% code title=".github/workflows/deploy-rolling.yml" %}
-
 ```yaml
 - name: Smoke check the deployment slot
   run: .github/scripts/smoke-check.sh "${{ steps.slot.outputs.slot_url }}" "${{ github.sha }}"
 ```
-
 {% endcode %}
 
 The script keeps trying for 300 seconds by default. Set `SMOKE_TIMEOUT` and `SMOKE_INTERVAL` to change the timing. Set `SMOKE_MARKER_PATH` to read the build marker from another path than `/build-info.txt`.
@@ -148,7 +149,6 @@ The script keeps trying for 300 seconds by default. Set `SMOKE_TIMEOUT` and `SMO
 When the slot check passes, `umbraco cloud deployments swap` moves traffic to the new version. Umbraco Cloud runs its own health check against the slot before it swaps. The workflow then checks Live.
 
 {% code title=".github/workflows/deploy-rolling.yml (shortened)" %}
-
 ```yaml
 - name: Swap the deployment slot into Live
   id: swap
@@ -167,7 +167,6 @@ When the slot check passes, `umbraco cloud deployments swap` moves traffic to th
     DEPLOYMENT_ID: ${{ steps.slot.outputs.deployment_id }}
   run: umbraco cloud deployments reject --environment live --deployment-id "$DEPLOYMENT_ID" --no-progress
 ```
-
 {% endcode %}
 
 The reject step runs when any step before the swap fails, or when someone cancels the run. The reject step never runs after a successful swap.
@@ -190,6 +189,6 @@ To approve each rolling update by hand, split `deploy-live` into two jobs. The f
 * [Rolling updates sample](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/03-rolling-updates): The GitHub Actions workflow, the Azure Pipelines version, and the smoke check script.
 * [Umbraco Cloud Samples](https://github.com/umbraco/Umbraco.Cloud.Samples): All deployment samples for Umbraco Cloud.
 * [Umbraco CLI](https://github.com/umbraco/Umbraco.Cli): Source code, installation, and command reference for the Umbraco CLI.
-* [Rolling Updates](README.md)
+* [Rolling Updates](./)
 * [Deploy and Swap](deploy-and-swap.md)
 * [Managing Database Migrations](database-migrations.md)

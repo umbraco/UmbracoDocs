@@ -41,7 +41,7 @@ With this example, the syntax `{umbValue: headline}` would be processed and rend
 <ufm-label-value alias="headline"></ufm-label-value>
 ```
 
-The internal working of the `ufm-label-value` component would then be able to access the property's value using the [Context API](../../extend-your-project/backoffice-extensions/foundation/context-api/README.md).
+The internal working of the `ufm-label-value` component would then be able to access the property's value using the [Context API](../../extend-your-project/backoffice-extensions/foundation/context-api/).
 
 ### Filters
 
@@ -118,18 +118,15 @@ All expressions are evaluated in a sandbox. Only safe operations and methods are
 
 ## UFM for Block Labels
 
-Block Labels can use UFM, this is a easy way for authors to get an indication of the content without providing Block Custom Views. [Read about building a Custom View for Blocks here](../../../../extend-your-project/backoffice-extensions/extending-overview/extension-types/block-custom-view.md)
-
+Block Labels can use UFM to indicate content without providing Block Custom Views. [Read about building a Custom View for Blocks here](../../../../extend-your-project/backoffice-extensions/extending-overview/extension-types/block-custom-view.md)
 
 **Block with multiple fields examples**
 
-In UFM you can compose the Block Label of your interest.
-The following example shows how the value two properties can be presented in the Block Label:
+In UFM you can compose the Block Label of your interest. The following example shows how the value two properties can be presented in the Block Label:
 
 ```markdown
 Teaser: {= title | truncate: 28 } ${ image ? '(With image)' : ''}
 ```
-
 
 **Block with optional fields examples**
 
@@ -147,15 +144,15 @@ ${ title || rte | stripHtml | truncate: 38}
 
 The following UFM components are available to use.
 
-| Name         | Example syntax                         |
-| ------------ | -------------------------------------- |
-| Label Value  | `{umbValue: headline}`                 |
-| Localize     | `{umbLocalize: general_name}`          |
-| Content Name | `{umbContentName: pickerAlias}`        |
-| Element Name | `{umbElementName: pickerAlias}`        |
-| Member Name  | `{umbMemberName: pickerAlias}`         |
-| Link Title   | `{umbLink: pickerAlias}`               |
-| Form Name    | `{umbFormName: formAlias}`             | 
+| Name         | Example syntax                  |
+| ------------ | ------------------------------- |
+| Label Value  | `{umbValue: headline}`          |
+| Localize     | `{umbLocalize: general_name}`   |
+| Content Name | `{umbContentName: pickerAlias}` |
+| Element Name | `{umbElementName: pickerAlias}` |
+| Member Name  | `{umbMemberName: pickerAlias}`  |
+| Link Title   | `{umbLink: pickerAlias}`        |
+| Form Name    | `{umbFormName: formAlias}`      |
 
 More UFM components will be available in upcoming Umbraco releases.
 
@@ -178,7 +175,7 @@ Similarly, for brevity and backwards-compatibility, the `#` marker prefix can be
 {% hint style="info" %}
 Where does `umbLocalize` read from?
 
-`umbLocalize` resolves against Umbraco's backoffice UI localization system. See [Language Files & Localization](../../extend-your-project/server-side-extensions/language-files/README.md) for how this differs from server-side (.NET) localization.
+`umbLocalize` resolves against Umbraco's backoffice UI localization system. See [Language Files & Localization](../../extend-your-project/server-side-extensions/language-files/) for how this differs from server-side (.NET) localization.
 
 * To register your own custom term keys, register a [Localization extension](../../extend-your-project/backoffice-extensions/extending-overview/extension-types/localization.md).
 * The rendered text depends on the current backoffice user's UI Culture (**Users** section), not the site's content languages.
@@ -211,6 +208,7 @@ The Link Title component will render the title of a link from the value of a giv
 The alias prefix is `umbLink`. An example of the syntax is `{umbLink: pickerAlias}`, which would render the component as `<ufm-link alias="pickerAlias"></ufm-link>`.
 
 #### Form Name
+
 The Form Name component will render the name of a selected form. See ["Block List Labels" section in Umbraco Forms documentation](https://docs.umbraco.com/umbraco-forms/16.latest/developer/blocklistlabels) for more information.
 
 The alias prefix is `umbFormName`. An example of the syntax is `{umbFormName: formAlias}`, which would render the component as `<ufm-form-name alias="pickerAlias"></ufm-form-name>`.
@@ -220,7 +218,6 @@ The alias prefix is `umbFormName`. An example of the syntax is `{umbFormName: fo
 If you wish to develop your own custom UFM component, you can use the `ufmComponent` extension type:
 
 {% code title="umbraco-package.json" %}
-
 ```json
 {
   "name": "My.Package",
@@ -238,7 +235,6 @@ If you wish to develop your own custom UFM component, you can use the `ufmCompon
   ]
 }
 ```
-
 {% endcode %}
 
 The corresponding JavaScript/TypeScript API would contain a method to render the custom label/markup.
@@ -269,7 +265,6 @@ A class extending `UmbUfmComponentBase` cannot call `consumeContext()` directly,
 {% endhint %}
 
 {% code title="my-custom.component.js" %}
-
 ```ts
 import { UmbUfmComponentBase } from '@umbraco-cms/backoffice/ufm';
 import './my-custom.element.js';
@@ -283,13 +278,11 @@ export class MyCustomUfmComponentApi extends UmbUfmComponentBase {
 }
 export { MyCustomUfmComponentApi as api };
 ```
-
 {% endcode %}
 
 The inherited `getAttributes()` helper is called via `super.`, not `this.`. Inside `render()`, `this` is not your component instance, it's rebound by the underlying Marked renderer. So `this.getAttributes(...)` will throw. `super.getAttributes(...)` resolves to the base class method regardless of what `this` is at call time.
 
 {% code title="my-custom.element.js" %}
-
 ```ts
 import { UMB_UFM_RENDER_CONTEXT } from '@umbraco-cms/backoffice/ufm';
 import { UmbUfmElementBase } from '@umbraco-cms/backoffice/ufm';
@@ -318,7 +311,6 @@ export default class MyCustomComponentElement extends UmbUfmElementBase {
 
 customElements.define('ufm-custom-component', MyCustomComponentElement);
 ```
-
 {% endcode %}
 
 Using the `{myCustom: headline}` syntax with this pattern would render the current value of the `headline` property, styled in purple. It is pulled live via `UMB_UFM_RENDER_CONTEXT` rather than from the token text itself.
@@ -328,7 +320,6 @@ Using the `{myCustom: headline}` syntax with this pattern would render the curre
 If you wish to develop custom UFM filter, you can use the `ufmFilter` extension type:
 
 {% code title="umbraco-package.json" %}
-
 ```json
 {
   "name": "My.Package",
@@ -346,7 +337,6 @@ If you wish to develop custom UFM filter, you can use the `ufmFilter` extension 
   ]
 }
 ```
-
 {% endcode %}
 
 The corresponding JavaScript/TypeScript API would contain a function to transform the value.

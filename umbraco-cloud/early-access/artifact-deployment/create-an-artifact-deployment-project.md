@@ -1,6 +1,10 @@
 ---
 description: >-
-  Create a new Umbraco Cloud project that uses Artifact Deployments and deploy an existing artifact to a new environment.
+  Create a new Umbraco Cloud project that uses Artifact Deployments and deploy
+  an existing artifact to a new environment.
+tags:
+  - early-access
+  - invite-only
 ---
 
 # Managing a New Artifact Deployment Project
@@ -24,12 +28,11 @@ To deploy to your new environment, you have the following options:
 
 * [GitHub Actions](deploy-with-github-actions.md)
 * [Azure Pipelines](deploy-with-azure-pipelines.md)
-* Locally, using the [Umbraco CLI](../umbraco-cli/README.md)
+* Locally, using the [Umbraco CLI](../umbraco-cli/)
 
 ### Upload an existing artifact using the Umbraco CLI
 
 1. Prepare the API keys of your project. Go to **Deployments** > **Pipelines** on the project and copy the project ID and API key.
-
 2. List the artifacts already uploaded to your project:
 
 ```bash
@@ -38,7 +41,7 @@ umbraco cloud artifacts list
 
 The output looks like the following:
 
-```text
+```
 ID                                    Created (UTC)     Size      Type      Version  Description
 c43f6488-df98-4771-88b3-7e3afa8eb54b  04-12-2026 12:09  161.6 MB  artifact
 41f03df9-2e0a-41d8-b7d8-981300a849c8  03-12-2026 11:08  89.9 MB   artifact
@@ -53,7 +56,7 @@ umbraco cloud deployments create --artifact-id 41f03df9-2e0a-41d8-b7d8-981300a84
 
 The output looks like the following:
 
-```text
+```
 Finding the files to deploy in '**/publish'.
 Zipping '**/publish' for an Artifact deployment (published output): 3520 files, 278.2 MB.
 Zipping ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 278.2 MiB  00:00:00
