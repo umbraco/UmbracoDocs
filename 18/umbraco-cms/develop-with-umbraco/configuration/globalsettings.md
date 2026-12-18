@@ -246,6 +246,8 @@ This setting doesn't need to be configured.
 
 This setting contains a unique ID used to identify your project, and is populated the first time your site runs, you shouldn't change this setting.
 
+Telemetry reports send this value as the site ID. All environments of a project share it. Each environment is identified separately by an environment ID stored in its database. For more information, see the Telemetry Data section of the [Settings Dashboards](../../model-your-content/content-types-and-structure/backoffice/settings-dashboards.md) article.
+
 ### No nodes view path
 
 Key: `NoNodesViewPath` Type: `string` (default: `~/umbraco/UmbracoWebsite/NoNodes.cshtml`)
