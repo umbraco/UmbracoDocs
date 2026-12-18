@@ -16,6 +16,16 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 Below are the release notes for Umbraco Engage 17, detailing all changes in this version.
 
+#### [17.6.2](https://www.nuget.org/packages/Umbraco.Engage/17.6.2) (December 18th 2026)
+
+**Backoffice**
+
+* Fixed page view goals with a regular expression trigger opening with the page picker and no pages after being transferred with Umbraco Deploy. They now open as regular expression goals with their pattern.
+
+**Database**
+
+* Fixed the 17.6.1 upgrade step that corrects the session number on personalization scores timing out on sites with large amounts of analytics data. Engage disabled itself after the timeout, and the backoffice showed "Umbraco Engage is unavailable" on every start until the step was run by hand. The step is much faster on large databases and no longer has a command timeout. Sites stuck at this step complete the upgrade on their next start with 17.6.2. Sites that already got past it are not affected.
+
 #### [17.6.1](https://www.nuget.org/packages/Umbraco.Engage/17.6.1) (December 10th 2026)
 
 **Analytics and reporting**
@@ -49,6 +59,7 @@ Below are the release notes for Umbraco Engage 17, detailing all changes in this
 **Backoffice**
 
 * Fixed the **Analytics**, **A/B Tests** and **Personalization** tabs on a document not opening after split view was closed, until the page was reloaded. The tabs are now also visible while split view is open ([Issue #125](https://github.com/umbraco/Umbraco.Engage.Issues/issues/125)).
+* Editors without access to the **Settings** section no longer see the **Edit Document Type** button on the **Personalization** tab and the A/B testing screens. Where it was the only action, a message asks them to contact an administrator ([Issue #129](https://github.com/umbraco/Umbraco.Engage.Issues/issues/129)).
 
 **Performance and memory**
 
