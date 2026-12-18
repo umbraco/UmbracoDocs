@@ -268,7 +268,9 @@ If your evaluator depends on an experimental capability, such as Decision, mark 
 {% code title="SpamCheckEvaluator.cs" %}
 ```csharp
 #pragma warning disable UMBRACOAI_DECISION
+#pragma warning disable MEAI001
 
+using System.Text.Json;
 using Microsoft.Extensions.AI;
 using Umbraco.AI.Core.Decision;
 using Umbraco.AI.Core.Guardrails.Evaluators;
@@ -284,6 +286,8 @@ public class SpamCheckConfig
 [AIRequiresCapability(AICapability.Decision)]
 public class SpamCheckEvaluator : AIGuardrailEvaluatorBase<SpamCheckConfig>
 {
+    private const string QuestionId = "spam";
+
     private readonly IAIDecisionService _decisionService;
     private readonly IAIExperimentalFeatures _experimentalFeatures;
 
@@ -318,21 +322,35 @@ public class SpamCheckEvaluator : AIGuardrailEvaluatorBase<SpamCheckConfig>
         }
 
         // The content to judge goes in the state, not on the question
-        AIDecisionResponse<AIBinaryDecisionAnswer> response = await _decisionService.AskAsync(
-            new AIBinaryDecisionQuestion
-            {
-                Instructions = "Is this content spam?"
-            },
-            state: content,
-            cancellationToken: cancellationToken);
+        var request = new DecisionRequest([new BinaryDecisionQuestion(QuestionId, "Is this content spam?")])
+        {
+            State = JsonSerializer.SerializeToElement(content)
+        };
 
-        var isSpam = response.Answer.IsTrue(0.7);
+        DecisionResponse response = await _decisionService.GetDecisionAsync(
+            decision => decision.WithAlias("spam-check-guardrail"),
+            request,
+            cancellationToken);
+
+        // An unanswered question has no probability to judge by, so treat it as an error
+        if (response.GetAnswer(QuestionId) is not BinaryDecisionAnswer answer)
+        {
+            return new AIGuardrailResult
+            {
+                EvaluatorId = Id,
+                Flagged = true,
+                Score = 0,
+                Reason = "The AI model did not answer, so this rule can't run."
+            };
+        }
+
+        var isSpam = answer.TrueProbability >= 0.7;
 
         return new AIGuardrailResult
         {
             EvaluatorId = Id,
             Flagged = isSpam,
-            Score = response.Answer.TrueProbability,
+            Score = answer.TrueProbability,
             Reason = isSpam ? "Content looks like spam" : null
         };
     }
