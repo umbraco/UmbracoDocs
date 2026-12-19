@@ -150,7 +150,7 @@ Follow the steps outlined below to add the properties to the Media Type:
 6. Rename the editor _Employee Image Cropper_.
 7. Add two new crops called _Thumbnail_ (200px x 350px) and _wideThumbnail_ (350px x 200px).
 
-![Defining crops](../../../../.gitbook/assets/new-data-type-v14.png)\
+![Defining crops](../../../../.gitbook/assets/new-data-type.png)\
 8\. Click **Save**.\
 9\. Click **Add**.\
 10\. Name the remaining four properties _Width_, _Height_, _Size_, and _Type_, and give them the aliases as mentioned above. They should all use the **Label** editor.
