@@ -18,6 +18,17 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 This section contains the release notes for Umbraco Commerce 19, including all changes for this version.
 
+#### 19.0.1 (21st Dec 2026)
+
+* Fixed removing an order line that has properties in the backoffice, which failed with "No order line found with the given ID" ([#939](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/939)).
+* Fixed the backoffice not saving an order's custom properties when only one is sent ([#940](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/940)).
+* Fixed the Storefront API still updating an order line after a quantity of 0 removed it.
+* Fixed the Storefront API bundle items update refusing valid requests and accepting lines from outside the bundle.
+* Fixed a Storefront API batch update failing when an earlier entry in the batch removed a line.
+* Fixed the stock check for products in a bundle, which now counts the bundle quantity times the item quantity, both when adding and when changing a quantity.
+* Adding a product to a bundle that isn't on the order now fails with a validation error, and the Storefront API returns "not found". Before, the product was added as a separate line.
+* Bundle IDs now always match exactly, including upper and lower case. The Storefront API bundle item endpoints return "not found" for an ID in a different case.
+
 #### 19.0.0 (10th Dec 2026)
 
 Umbraco Commerce 19 is the release for Umbraco CMS 19. For the breaking changes and what to update, see the [Version Specific Upgrade Notes](upgrading/version-specific-upgrades.md) article. You can also see [every issue fixed in this release](https://github.com/umbraco/Umbraco.Commerce.Issues/issues?q=label%3Arelease%2F19.0.0).

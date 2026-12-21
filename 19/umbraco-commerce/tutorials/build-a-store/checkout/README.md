@@ -6,11 +6,11 @@ description: Learn how to implement a checkout flow in Umbraco Commerce.
 
 When it comes to implementing a checkout in Umbraco Commerce, there are two options available to you.
 
-## [Using the Umbraco.Commerce.Checkout Drop-in Checkout Flow](https://docs.umbraco.com/umbraco-commerce-packages/checkout/checkout)
+## [Using the Umbraco.Commerce.Checkout Drop-in Checkout Flow](../../../add-ons/packages/checkout/)
 
-The [Umbraco.Commerce.Checkout](https://docs.umbraco.com/umbraco-commerce-packages/checkout/checkout) add-on is a great starting point for most stores. It provides a ready-to-use checkout experience.
+The [Umbraco.Commerce.Checkout](../../../add-ons/packages/checkout/) add-on is a great starting point for most stores. It provides a ready-to-use checkout experience.
 
-For details on how to install and configure the `Umbraco.Commerce.Checkout` add-on, see the [Umbraco.Commerce.Checkout](https://docs.umbraco.com/umbraco-commerce-packages/checkout/checkout) documentation.
+For details on how to install and configure the `Umbraco.Commerce.Checkout` add-on, see the [Umbraco.Commerce.Checkout](../../../add-ons/packages/checkout/) documentation.
 
 ## Creating a Custom Shopping Cart
 

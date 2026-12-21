@@ -102,5 +102,4 @@ To run your project locally and deploy your changes to Umbraco Cloud, see the [H
 * [Artifact Deployment Overview](./)
 * [Umbraco CLI](../umbraco-cli/)
 * [How to Deploy to Cloud When working locally](deploy-from-local.md)
-* [Umbraco CI/CD Flow](../../build-and-customize-your-solution/handle-deployments-and-environments/umbraco-cicd/)
 * [Working with a Cloud database locally](../../build-and-customize-your-solution/set-up-your-project/databases/cloud-database/local-database.md)

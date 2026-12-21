@@ -16,6 +16,17 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 Below are the release notes for Umbraco Engage 18, detailing all changes in this version.
 
+#### [18.3.2](https://www.nuget.org/packages/Umbraco.Engage/18.3.2) (December 18th 2026)
+
+**Backoffice**
+
+* Fixed page view goals with a regular expression trigger opening with the page picker and no pages after being transferred with Umbraco Deploy. They now open as regular expression goals with their pattern.
+* Editors without access to the **Settings** section no longer see the **Edit Document Type** button on the **Personalization** tab and the A/B testing screens. Where it was the only action, a message asks them to contact an administrator ([Issue #129](https://github.com/umbraco/Umbraco.Engage.Issues/issues/129)).
+
+**Database**
+
+* Fixed the 18.3.1 upgrade step that corrects the session number on personalization scores timing out on sites with large amounts of analytics data. Engage disabled itself after the timeout, and the backoffice showed "Umbraco Engage is unavailable" on every start until the step was run by hand. The step is much faster on large databases and no longer has a command timeout. Sites stuck at this step complete the upgrade on their next start with 18.3.2. Sites that already got past it are not affected.
+
 #### [18.3.1](https://www.nuget.org/packages/Umbraco.Engage/18.3.1) (December 10th 2026)
 
 **Analytics and reporting**
