@@ -9,6 +9,14 @@ description: >-
 Decision is **experimental**. The API surface may change between releases. It is disabled by default. See [Enabling Decision](#enabling-decision) below.
 {% endhint %}
 
+{% hint style="info" %}
+
+From Umbraco AI 19.2, Decision uses the Microsoft.Extensions.AI Decision types. The change breaks code written against the earlier experimental API.
+
+`IAIDecisionClient` and the `AIDecision*` request, response, question, answer, and option types are removed. `IAIDecisionService`, Decision middleware, and Decision capabilities now take and return the Microsoft.Extensions.AI types. For example, `AskAsync` is replaced by `GetDecisionAsync`. The Management API Decision models changed to match.
+
+{% endhint %}
+
 The Decision API asks a model typed questions about a piece of content and returns typed answers. You do not prompt a chat model and parse its text. Instead, you describe what to decide and get back the probability of "yes", the key of one option, or a score. Pick-one and score answers also include a probability for every option or level.
 
 Use Decision for classification-shaped tasks, such as:
