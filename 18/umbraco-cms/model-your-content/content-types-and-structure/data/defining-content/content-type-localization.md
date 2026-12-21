@@ -1,31 +1,31 @@
 ---
-description: Setup localization for Document Types in the Umbraco backoffice.
+description: Set up localization for Document Types, Element Types, Media Types, and Member Types in the Umbraco backoffice.
 ---
 
-# Document Type Localization
+# Content Type Localization
 
 The Umbraco backoffice is localized to match the [user's configured UI Culture](../../../../develop-with-umbraco/tutorials/multilanguage-setup.md#changing-the-default-backoffice-language-of-a-user).
 
-When defining a Document Type, you can apply localization to:
+You can localize the text you enter when defining Document Types, [Element Types](document-type-options.md#element-type), [Media Types](../../backoffice/README.md#media-types), and [Member Types](../../backoffice/README.md#member-types). You can apply localization to:
 
-* Document Type names and descriptions.
+* Content type names and descriptions.
 * Property names and descriptions.
 * Custom property validation messages.
 * Tab and group names.
 
-Setting up localization for Document Types is a three-step process:
+Setting up localization for content types is a three-step process:
 
-* Register the Document Type localization files via [a new manifest 'umbraco-package.json' file](../../../../extend-your-project/backoffice-extensions/extending-overview/extension-types/localization.md#registering-localization).
-* Create the localizations in [user defined Document Type localization files](../../../../extend-your-project/backoffice-extensions/extending-overview/extension-types/localization.md#the-localization-file).
-* Apply the localizations to the Document Type.
+* Register the localization files via [a new manifest 'umbraco-package.json' file](../../../../extend-your-project/backoffice-extensions/extending-overview/extension-types/localization.md#registering-localization).
+* Create the localizations in [user defined localization files](../../../../extend-your-project/backoffice-extensions/extending-overview/extension-types/localization.md#the-localization-file).
+* Apply the localizations to the content type.
 
 {% hint style="info" %}
-Everything in this article also applies to defining [Media Types](../../backoffice/README.md#media-types) and [Member Types](../../backoffice/README.md#member-types).
+Localization keys also work in other names and labels across the backoffice, not only in content types. For more information, see the [Backoffice Localization](../../../../extend-your-project/backoffice-extensions/foundation/localization.md) article.
 {% endhint %}
 
-## Registering Document Type localization Files
+## Registering localization files
 
-To register Document Type localizations, you must create a new manifest using an `umbraco-package.json` file.
+To register localizations, you must create a new manifest using an `umbraco-package.json` file.
 
 {% hint style="info" %}
 The `umbraco-package.json` file is only registered when placed directly in the `/App_Plugins/` or `/App_Plugins/{SubFolderName}` folder. It will not be recognized in nested subfolders.
@@ -34,16 +34,16 @@ The `umbraco-package.json` file is only registered when placed directly in the `
 {% code title="umbraco-package.json" %}
 ```json
 {
-  "name": "Document Type Localization",
+  "name": "Content Type Localization",
   "extensions": [
     {
       "type": "localization",
-      "alias": "DocumentType.Localize.En",
+      "alias": "ContentType.Localize.En",
       "name": "English",
       "meta": {
         "culture": "en"
       },
-      "js": "/App_Plugins/DocumentTypeLocalization/doctype-en.js"
+      "js": "/App_Plugins/ContentTypeLocalization/content-type-en.js"
     }
   ]
 }
@@ -52,9 +52,9 @@ The `umbraco-package.json` file is only registered when placed directly in the `
 
 ## Creating localizations
 
-Once you have registered the Document Type localization, you can add your localization texts for use in Document Types. The following localizations are used for the samples in this article:
+Once you have registered the localization file, you can add your localization texts for use in content types. The following localizations are used for the samples in this article:
 
-{% code title="doctype-en.js" lineNumbers="true" %}
+{% code title="content-type-en.js" lineNumbers="true" %}
 ```js
 export default {
     contentTypes: {
@@ -87,7 +87,9 @@ Umbraco must be restarted to register the localization manifest. Any subsequent 
 
 ## Applying localizations
 
-The localizations are applied by using the syntax `#{area alias}_{key alias}`.
+The localizations are applied by using the syntax `#{area alias}_{key alias}`. If a key isn't found, the backoffice shows the text as entered, including the `#`.
+
+The following steps use a Document Type as an example:
 
 1. Create a **Document Type with Template** called `#contentTypes_article` with the **alias**: `articlePage`.
 2. Under the newly created Document Type, follow these steps:

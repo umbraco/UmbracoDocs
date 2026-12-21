@@ -4,13 +4,13 @@ description: Learn how to implement a shopping cart in Umbraco Commerce.
 
 # Implementing a Shopping Cart
 
-When it comes to implementing a shopping cart in Umbraco Commerce, there are two options available to you. 
+When it comes to implementing a shopping cart in Umbraco Commerce, there are two options available to you.
 
-## [Using the Umbraco.Commerce.Cart Drop-in Shopping Cart](https://docs.umbraco.com/umbraco-commerce-packages/cart/cart)
+## [Using the Umbraco.Commerce.Cart Drop-in Shopping Cart](../../../add-ons/packages/cart/)
 
-The [Umbraco.Commerce.Cart](https://docs.umbraco.com/umbraco-commerce-packages/cart/cart) add-on is a great starting point for most stores. It provides a ready-to-use shopping cart experience.
+The [Umbraco.Commerce.Cart](../../../add-ons/packages/cart/) add-on is a great starting point for most stores. It provides a ready-to-use shopping cart experience.
 
-For details on how to install and configure the Umbraco.Commerce.Cart add-on, see the [Umbraco.Commerce.Cart](https://docs.umbraco.com/umbraco-commerce-packages/cart/cart) documentation.
+For details on how to install and configure the Umbraco.Commerce.Cart add-on, see the [Umbraco.Commerce.Cart](../../../add-ons/packages/cart/) documentation.
 
 ## Creating a Custom Shopping Cart
 

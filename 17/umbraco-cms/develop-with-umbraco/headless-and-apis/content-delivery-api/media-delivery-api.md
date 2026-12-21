@@ -4,7 +4,7 @@ description: Using the Media Delivery API.
 
 # Media Delivery API
 
-The Media Delivery API allows for accessing the Umbraco media items in a headless manner. This API applies many of the same concepts as its content counterpart, although with fewer options. If you haven't already, familiarize yourself with the [Content Delivery API](https://docs.umbraco.com/umbraco-cms/reference/content-delivery-api) before reading this article.
+The Media Delivery API allows for accessing the Umbraco media items in a headless manner. This API applies many of the same concepts as its content counterpart, although with fewer options. If you haven't already, familiarize yourself with the [Content Delivery API](./) before reading this article.
 
 {% hint style="info" %}
 The Media Delivery API specification is created to mimic that of the Content Delivery API. However, the default implementation of this specification is limited and does not support the entire specification.
@@ -21,7 +21,6 @@ To use the Media Delivery API you must first enable it. Even if the Content Deli
 The Media Delivery API is enabled by adding the `Media` section to the `DeliveryApi` configuration in `appsettings.json`:
 
 {% code title="appsettings.json" %}
-
 ```json
 {
     "Umbraco": {
@@ -38,7 +37,6 @@ The Media Delivery API is enabled by adding the `Media` section to the `Delivery
     }
 }
 ```
-
 {% endcode %}
 
 As this configuration sample illustrates, it is possible to restrict public access to media independently from content. As with the Content Delivery API, media is publicly accessible by default when the Media Delivery API is enabled.
@@ -58,155 +56,147 @@ The Media Delivery API can either be queried for a specific media item or a page
 In the Media Delivery API, `id` parameters always refer to media item keys (`Guid`), not node ids (`integer`).
 {% endhint %}
 
-{% swagger method="get" path="/media/item/{id}" baseUrl="/umbraco/delivery/api/v2" summary="Gets a media item by id" %}
-{% swagger-description %}
+## Gets a media item by id
+
+<mark style="color:blue;">`GET`</mark> `/umbraco/delivery/api/v2/media/item/{id}`
+
 Returns a single item.
-{% endswagger-description %}
 
-{% swagger-parameter in="path" name="id" type="String" required="true" %}
-GUID of the media item
-{% endswagger-parameter %}
+#### Path Parameters
 
-{% swagger-parameter in="header" name="Api-Key" type="String" required="false" %}
-Access token
-{% endswagger-parameter %}
+| Name                                 | Type   | Description            |
+| ------------------------------------ | ------ | ---------------------- |
+| id<mark style="color:red;">\*</mark> | String | GUID of the media item |
 
-{% swagger-parameter in="query" name="expand" type="String" required="false" %}
-Which properties to expand in the response
-{% endswagger-parameter %}
+#### Query Parameters
 
-{% swagger-parameter in="query" name="fields" type="String" required="false" %}
-Which properties to include in the response (_by default all properties are included_)
-{% endswagger-parameter %}
+| Name   | Type   | Description                                                                            |
+| ------ | ------ | -------------------------------------------------------------------------------------- |
+| expand | String | Which properties to expand in the response                                             |
+| fields | String | Which properties to include in the response (_by default all properties are included_) |
 
-{% swagger-response status="200: OK" description="Media item" %}
+#### Headers
 
-{% endswagger-response %}
+| Name    | Type   | Description  |
+| ------- | ------ | ------------ |
+| Api-Key | String | Access token |
 
-{% swagger-response status="401: Unauthorized" description="Missing permissions after protection is set up" %}
+{% tabs %}
+{% tab title="200: OK Media item" %}
 
-{% endswagger-response %}
+{% endtab %}
 
-{% swagger-response status="404: Not Found" description="Media item not found" %}
+{% tab title="401: Unauthorized Missing permissions after protection is set up" %}
 
-{% endswagger-response %}
-{% endswagger %}
+{% endtab %}
 
-{% swagger method="get" path="/media/item/{path}" baseUrl="/umbraco/delivery/api/v2" summary="Gets a media item by path" %}
-{% swagger-description %}
+{% tab title="404: Not Found Media item not found" %}
+
+{% endtab %}
+{% endtabs %}
+
+## Gets a media item by path
+
+<mark style="color:blue;">`GET`</mark> `/umbraco/delivery/api/v2/media/item/{path}`
+
 Returns a single item.
-{% endswagger-description %}
 
-{% swagger-parameter in="path" name="path" type="String" required="true" %}
-Path of the media item. The path is composed by the names of any ancestor folders and the name of the media item itself, separated by
+#### Path Parameters
 
-`/`
+| Name                                   | Type   | Description                                                                                                                                                               |
+| -------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| path<mark style="color:red;">\*</mark> | String | <p>Path of the media item. The path is composed by the names of any ancestor folders and the name of the media item itself, separated by</p><p><code>/</code></p><p>.</p> |
 
-.
-{% endswagger-parameter %}
+#### Query Parameters
 
-{% swagger-parameter in="header" name="Api-Key" type="String" required="false" %}
-Access token
-{% endswagger-parameter %}
+| Name   | Type   | Description                                                                            |
+| ------ | ------ | -------------------------------------------------------------------------------------- |
+| expand | String | Which properties to expand in the response                                             |
+| fields | String | Which properties to include in the response (_by default all properties are included_) |
 
-{% swagger-parameter in="query" name="expand" type="String" required="false" %}
-Which properties to expand in the response
-{% endswagger-parameter %}
+#### Headers
 
-{% swagger-parameter in="query" name="fields" type="String" required="false" %}
-Which properties to include in the response (_by default all properties are included_)
-{% endswagger-parameter %}
+| Name    | Type   | Description  |
+| ------- | ------ | ------------ |
+| Api-Key | String | Access token |
 
-{% swagger-response status="200: OK" description="Media item" %}
+{% tabs %}
+{% tab title="200: OK Media item" %}
 
-{% endswagger-response %}
+{% endtab %}
 
-{% swagger-response status="401: Unauthorized" description="Missing permissions after protection is set up" %}
+{% tab title="401: Unauthorized Missing permissions after protection is set up" %}
 
-{% endswagger-response %}
+{% endtab %}
 
-{% swagger-response status="404: Not Found" description="Media item not found" %}
+{% tab title="404: Not Found Media item not found" %}
 
-{% endswagger-response %}
-{% endswagger %}
+{% endtab %}
+{% endtabs %}
 
-{% swagger method="get" path="/media/items" baseUrl="/umbraco/delivery/api/v2" summary="Gets media item(s) by id" %}
-{% swagger-description %}
+## Gets media item(s) by id
+
+<mark style="color:blue;">`GET`</mark> `/umbraco/delivery/api/v2/media/items`
+
 Returns single or multiple items by id.
-{% endswagger-description %}
 
-{% swagger-parameter in="query" name="id" type="String Array" required="true" %}
-GUIDs of the media items
-{% endswagger-parameter %}
+#### Query Parameters
 
-{% swagger-parameter in="header" name="Api-Key" type="String" required="false" %}
-Access token
-{% endswagger-parameter %}
+| Name                                 | Type         | Description                                                                            |
+| ------------------------------------ | ------------ | -------------------------------------------------------------------------------------- |
+| id<mark style="color:red;">\*</mark> | String Array | GUIDs of the media items                                                               |
+| expand                               | String       | Which properties to expand in the response                                             |
+| fields                               | String       | Which properties to include in the response (_by default all properties are included_) |
 
-{% swagger-parameter in="query" name="expand" type="String" required="false" %}
-Which properties to expand in the response
-{% endswagger-parameter %}
+#### Headers
 
-{% swagger-parameter in="query" name="fields" type="String" required="false" %}
-Which properties to include in the response (_by default all properties are included_)
-{% endswagger-parameter %}
+| Name    | Type   | Description  |
+| ------- | ------ | ------------ |
+| Api-Key | String | Access token |
 
-{% swagger-response status="200: OK" description="List of media items" %}
+{% tabs %}
+{% tab title="200: OK List of media items" %}
 
-{% endswagger-response %}
+{% endtab %}
 
-{% swagger-response status="401: Unauthorized" description="Missing permissions after protection is set up" %}
+{% tab title="401: Unauthorized Missing permissions after protection is set up" %}
 
-{% endswagger-response %}
-{% endswagger %}
+{% endtab %}
+{% endtabs %}
 
-{% swagger method="get" path="/media" baseUrl="/umbraco/delivery/api/v2" summary="Gets media item(s) from a query" %}
-{% swagger-description %}
+## Gets media item(s) from a query
+
+<mark style="color:blue;">`GET`</mark> `/umbraco/delivery/api/v2/media`
+
 Returns single or multiple items.
-{% endswagger-description %}
 
-{% swagger-parameter in="query" name="fetch" type="String" required="true" %}
-Structural query string option (e.g. `ancestors`, `children`, `descendants`).
+#### Query Parameters
 
-**Note:** The default API implementation only supports `children`.
-{% endswagger-parameter %}
+| Name                                    | Type         | Description                                                                                                                                                                                                            |
+| --------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| fetch<mark style="color:red;">\*</mark> | String       | <p>Structural query string option (e.g. <code>ancestors</code>, <code>children</code>, <code>descendants</code>).</p><p><strong>Note:</strong> The default API implementation only supports <code>children</code>.</p> |
+| filter                                  | String Array | Filtering query string options (e.g. `mediaType`, `name`)                                                                                                                                                              |
+| sort                                    | String Array | Sorting query string options (e.g. `createDate`, `name`, `sortOrder`, `updateDate`)                                                                                                                                    |
+| skip                                    | Integer      | Amount of items to skip                                                                                                                                                                                                |
+| take                                    | Integer      | Amount of items to take. Type: Integer. Default: 10. Limits: No limits. Accepts 0.                                                                                                                                     |
+| expand                                  | String       | Which properties to expand in the response                                                                                                                                                                             |
+| fields                                  | String       | Which properties to include in the response (_by default all properties are included_)                                                                                                                                 |
 
-{% swagger-parameter in="query" name="filter" type="String Array" required="false" %}
-Filtering query string options (e.g. `mediaType`, `name`)
-{% endswagger-parameter %}
+#### Headers
 
-{% swagger-parameter in="query" name="sort" type="String Array" required="false" %}
-Sorting query string options (e.g. `createDate`, `name`, `sortOrder`, `updateDate`)
-{% endswagger-parameter %}
+| Name    | Type   | Description  |
+| ------- | ------ | ------------ |
+| Api-Key | String | Access token |
 
-{% swagger-parameter in="query" name="skip" type="Integer" required="false" %}
-Amount of items to skip
-{% endswagger-parameter %}
+{% tabs %}
+{% tab title="200: OK Paginated list of media items" %}
 
-{% swagger-parameter in="query" name="take" type="Integer" required="false" %}
-Amount of items to take. Type: Integer. Default: 10. Limits: No limits. Accepts 0.
-{% endswagger-parameter %}
+{% endtab %}
 
-{% swagger-parameter in="header" name="Api-Key" type="String" required="false" %}
-Access token
-{% endswagger-parameter %}
+{% tab title="400: Bad Request Invalid request" %}
 
-{% swagger-parameter in="query" name="expand" type="String" required="false" %}
-Which properties to expand in the response
-{% endswagger-parameter %}
-
-{% swagger-parameter in="query" name="fields" type="String" required="false" %}
-Which properties to include in the response (_by default all properties are included_)
-{% endswagger-parameter %}
-
-{% swagger-response status="200: OK" description="Paginated list of media items" %}
-
-{% endswagger-response %}
-
-{% swagger-response status="400: Bad Request" description="Invalid request" %}
-
-{% endswagger-response %}
-{% endswagger %}
+{% endtab %}
+{% endtabs %}
 
 ### Request samples
 

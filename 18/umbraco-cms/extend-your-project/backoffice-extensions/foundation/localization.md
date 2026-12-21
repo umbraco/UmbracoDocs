@@ -24,7 +24,7 @@ If a translation is missing, the default value within `umb-localize` will be sho
 ```
 {% endcode %}
 
-Instead of showing the default value we can show the key alias if we set `debug="true"`:
+You can show the key alias instead of the default value. Set `debug="true"`:
 
 {% code title="my-element.ts" %}
 ```html
@@ -52,7 +52,7 @@ You can have a look and try out the element in the [UI API Documentation](https:
 
 ### **Localize Controller**
 
-In some situations, you need the localization as a variable that can be parsed. In this case, the Localization Controller can be used in your `element.ts` file. This can be setup in two ways:
+In some situations, you need the localization as a variable that can be parsed. You can use the Localization Controller in your `element.ts` file. You can set up the Localization Controller in two ways:
 
 * Using [Umbraco Element](localization.md#umbraco-element)
 * Using [Umbraco Controller](localization.md#umbraco-controller)

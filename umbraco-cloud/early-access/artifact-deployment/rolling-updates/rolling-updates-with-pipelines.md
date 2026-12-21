@@ -23,7 +23,7 @@ The Umbraco CLI commands in this article are not released yet. Command names, op
 
 * An Umbraco Cloud project that uses Artifact Deployments.
 * The Live environment on a Dedicated plan, with Rolling Updates enabled.
-* Rolling Updates health check settings reviewed in the Cloud Portal. Umbraco Cloud runs the health check against the slot before it moves traffic.
+* A health check path configured in the Cloud Portal, if you don't want to use the default (`/umbraco/api/health/ready`). Umbraco Cloud runs the health check against the slot before it moves traffic.
 * The **Cloud Project ID** and the **CI/CD API Key**, from **Deployments** > **Pipelines** in the Cloud Portal.
 * A GitHub repository with your Umbraco website, and admin access to create environments, secrets, and variables.
 

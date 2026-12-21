@@ -20,6 +20,16 @@ If you are upgrading to a new major version, you can find information about the 
 
 This section contains the release notes for Umbraco Forms 19 including all changes for this version.
 
+### [19.0.1](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F19.0.1) (December 17th 2026)
+
+* Installation: Wait for Umbraco installation before populating the records index and analytics data (fixes first-start errors).[#1822](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1822)
+* Long Answer: Count line breaks as one character when validating maximum length. This prevents valid text from being rejected on submit. [#1849](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1849)
+* Actions Menu: Group the actions on forms, folders and entries into sections, as the CMS does for content. A new **Data** group holds View Entries and View Analytics. Packages adding a Forms action can join it through the `FORMS_ENTITY_ACTION_GROUP_DATA` constant.
+
+{% hint style="info" %}
+In a forms collection, the button on each row runs the first action in the row's menu. For a form, that's now **View Entries**. On sites with Umbraco Deploy, it used to be **Add to Transfer Queue**.
+{% endhint %}
+
 ### [19.0.0](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F19.0.0) (December 10th 2026)
 
 Forms 19.0.0 is the first full release of Umbraco Forms 19. It needs Umbraco CMS `19.0.0` and .NET 11. This entry lists the changes since the first prerelease. For the new major version's changes, see the 19.0.0-rc1 entry below and the [Version Specific Upgrade Notes](upgrading/version-specific.md) article.
