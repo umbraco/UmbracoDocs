@@ -66,7 +66,7 @@
   * [Data](model-your-content/content-types-and-structure/data/README.md)
     * [Defining Content](model-your-content/content-types-and-structure/data/defining-content/README.md)
       * [Document Type Options](model-your-content/content-types-and-structure/data/defining-content/document-type-options.md)
-      * [Document Type Localization](model-your-content/content-types-and-structure/data/defining-content/document-type-localization.md)
+      * [Content Type Localization](model-your-content/content-types-and-structure/data/defining-content/content-type-localization.md)
       * [Elements](model-your-content/content-types-and-structure/data/defining-content/elements.md)
       * [Using Tabs](model-your-content/content-types-and-structure/data/defining-content/adding-tabs.md)
     * [Creating Media](model-your-content/content-types-and-structure/data/creating-media/README.md)

@@ -23,7 +23,7 @@ Make sure the `AuthCookieDomain` in your SecuritySettings of your Umbraco config
 "AuthCookieDomain": ".domain.com",
 ```
 
-To learn more, read the documentation about the [SecuritySettings](https://docs.umbraco.com/umbraco-cms/reference/configuration/securitysettings)
+To learn more, read the documentation about [SecuritySettings](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/securitysettings).
 
 ## Machine Key and Data Protection
 

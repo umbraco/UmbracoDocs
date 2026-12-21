@@ -62,6 +62,5 @@ umbraco cloud deployments reject --environment <environment-alias> --deployment-
 ## Related articles
 
 * [Managing Project Configuration and Local Development](local-development.md)
-* [Umbraco CLI](../umbraco-cli/)
-* [Artifact Deployment Overview](./)
-* [Umbraco CI/CD Flow](../../build-and-customize-your-solution/handle-deployments-and-environments/umbraco-cicd/)
+* [Umbraco CLI](../umbraco-cli/README.md)
+* [Artifact Deployment Overview](README.md)
