@@ -7,6 +7,10 @@ description: >-
 
 Agent memory lets an agent keep short facts between chats. An agent that has memory turned on can remember that your brand writes in British English, or that a project launches on 1 March. It uses those facts the next time you chat.
 
+{% hint style="info" %}
+Agent memory is available from Umbraco.AI.Agent 18.6.0.
+{% endhint %}
+
 Memory is off for every agent until an admin turns it on. You choose a memory mode for each agent.
 
 {% hint style="info" %}
@@ -32,12 +36,14 @@ Memories live in layers. Each run reads "About you" plus one other layer.
 
 | Layer                | Holds                                              | Used in                                         | Limit |
 | -------------------- | -------------------------------------------------- | ----------------------------------------------- | ----- |
-| **About you**        | Facts about one user, such as role and preferences | Every agent set to **Work and person**          | 30    |
-| **You + this agent** | One user's memories for one agent                  | That user's private chats with that agent       | 50    |
-| **Project**          | Facts about a Copilot Workspace project            | Every chat in the project                       | 50    |
-| **Shared chat**      | Facts from a chat that was ever shared             | That chat                                       | 50    |
+| **About you**    | Facts about one user, such as role and preferences | Every agent set to **Work and person**    | 30    |
+| **Agent memory** | One user's memories for one agent                  | That user's private chats with that agent | 50    |
+| **Project**      | Facts about a Copilot Workspace project            | Every chat in the project                 | 50    |
+| **Shared chat**  | Facts from a chat that was ever shared             | That chat                                 | 50    |
 
-The agent picks the other layer in this order: project, then shared chat, then "You + this agent".
+Chat notes call "About you" **personal memory**. They call the other layers **agent memory**, **project memory**, and **this chat's memory**.
+
+The agent picks the other layer in this order: project, then shared chat, then agent memory.
 
 When a layer is full, `remember` fails. The agent then merges or forgets a memory, or tells the user.
 
@@ -50,7 +56,7 @@ Each agent has a **Memory** setting in the **Agent Behavior** box on the agent's
 | Mode                | What the agent remembers                                                          |
 | ------------------- | --------------------------------------------------------------------------------- |
 | **Off**             | Nothing. The agent has no memory block and no memory tools. This is the default.  |
-| **Work only**       | Project, shared chat, and "You + this agent" memories. Never "About you".         |
+| **Work only**       | Project, shared chat, and agent memories. Never "About you".                      |
 | **Work and person** | All layers, including "About you".                                                |
 
 A new mode applies from the agent's next run. Setting an agent back to **Off** keeps its memories. Choose a mode again to bring them back.
@@ -67,14 +73,14 @@ When an agent saves or forgets a memory, a note appears in the chat. The note sh
 
 | Note                          | What it means                                                                          | Buttons          |
 | ----------------------------- | -------------------------------------------------------------------------------------- | ---------------- |
-| **Saved to** a layer          | The agent saved a fact. A note adds "until" and the date when the fact has an end date. | Move, Undo       |
+| **Saved to** a layer          | The agent saved a fact. A note adds "until" and the date when the fact has an end date. | Move to, Undo    |
 | **Learned**                   | The agent saved a lesson.                                                              | Undo             |
 | **Updated**                   | The agent merged one or more memories into a new one.                                  | Undo             |
 | **Held for you to check**     | A check held the save. The note gives the reason.                                      | Keep, Discard    |
 | **Not saved**                 | The agent tried to save a secret or the layer is full. The note gives the reason.     | None             |
 | **Forgot**                    | The agent removed a memory.                                                            | Undo             |
 
-* **Move** moves the memory to the other layer. It doesn't show for lessons, or when the other layer is turned off for the agent or the user.
+* **Move to** moves the memory to the other layer, for example from agent memory to personal memory. It doesn't show for lessons, or when the other layer is turned off for the agent or the user.
 * **Undo** on a saved memory removes it. On a merge, Undo removes the new memory and brings back the old ones. On **Forgot**, Undo brings the memory back. Undo needs room in the layer.
 * A note shows the memory's current state when you reopen the chat. A memory that is gone reads **Removed**.
 
@@ -105,19 +111,26 @@ A held memory keeps the agent from learning a poisoned fact. It doesn't stop the
 
 ## Manage Your Memories
 
-Users see and manage their own memories in the user profile. Select your avatar, then find the memory table below **Your AI**.
+Users see and manage their own memories in the user profile. Select your avatar, then find the **Your AI memory** box below **Your AI**.
 
 ![The Your AI box in the user profile with the memory table below it](../../.gitbook/assets/your-ai-profile.png)
 
 The table groups memories under **About you** and each agent. A group's header shows its state, for example "paused" or "memory is off for this agent". Everyone who is signed in to the backoffice can open it. No AI section access is needed.
 
-* Edit a memory to change its text or end date.
+* Edit a memory to change its text or end date, or to change which agents use it.
 * Delete a memory to remove it.
 * Use the switch **Let agents remember things about me** to turn "About you" off for every agent. Stored memories are kept and shown as paused. Project and chat memory carry on.
 
-![The Edit memory dialog with the text and a Forget after date](../../.gitbook/assets/agent-memory-edit.png)
+![The Edit memory dialog with the text, a Forget after date, and the Used by field](../../.gitbook/assets/agent-memory-edit.png)
 
 A memory is limited to 300 characters. The **Forget after** date is optional. Umbraco rejects text that looks like a secret.
+
+The **Used by** field moves a fact between layers:
+
+* **Every agent** puts the fact in "About you". The option shows only while your personal memory is on.
+* An agent's name with **only**, such as **Website Assistant only**, puts the fact in that agent's memory. Agents with memory turned off are not listed.
+
+Lessons and held memories can't be moved, so the field doesn't show for them.
 
 ### Project and Shared Chat Memory
 
@@ -143,9 +156,9 @@ Changes apply from each server's next run, including on a load-balanced site. Se
 
 Umbraco doesn't delete a user who has ever signed in. To erase a person's AI data, open **Users**, select the user, and choose **Erase AI memory and personal context** from the **...** menu.
 
-This permanently deletes the user's personal contexts and resources, and their "About you" and "You + this agent" memories. It includes held, forgotten, and replaced memories. Memories the user saved in projects and shared chats stay. The memory table shows them as saved by that user.
+This permanently deletes the user's personal contexts and resources, and their "About you" and agent memories. It includes held, forgotten, and replaced memories. Memories the user saved in projects and shared chats stay. The memory table shows them as saved by that user.
 
-Deleting an agent deletes all "You + this agent" memories for that agent. Deleting a project or a chat deletes its memories.
+Deleting an agent deletes every user's agent memories for that agent. Deleting a project or a chat deletes its memories.
 
 ## Data Protection
 

@@ -7,6 +7,10 @@ description: >-
 
 An add-on can register its own settings. Umbraco stores them with AI Settings, serves them from the settings API, and deploys them with the rest of AI Settings. A setting can also show as a box on the **AI** > **Settings** screen. The screen's one **Save** button saves it.
 
+{% hint style="info" %}
+Add-on settings are available from Umbraco.AI 18.11.0.
+{% endhint %}
+
 The Agent package uses this for its `Agent.Memory.Enabled` and `Agent.Memory.PersonalMemory` settings. See [Agent Memory](../../add-ons/agent/memory.md).
 
 ## Register a Setting

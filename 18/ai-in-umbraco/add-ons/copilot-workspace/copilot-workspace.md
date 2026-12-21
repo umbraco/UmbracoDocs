@@ -59,6 +59,10 @@ Create a project with **New project** in the sidebar, or via the top-level creat
 
 ## Memory
 
+{% hint style="info" %}
+Project and shared chat memory are available from Umbraco.AI.Agent.Copilot.Workspace 18.5.0.
+{% endhint %}
+
 Agents with memory turned on save short facts as you chat. See [Agent Memory](../agent/memory.md) for how memory works. Workspace shows two layers of it.
 
 ### Project Memory

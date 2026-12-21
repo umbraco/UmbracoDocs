@@ -7,6 +7,10 @@ description: >-
 
 Agent memory has three extension points. A memory space resolver decides where a run keeps its memories. A save check decides whether a new memory is saved, held, or refused. Notifications tell your code when a memory changes.
 
+{% hint style="info" %}
+Memory spaces and save checks are available from Umbraco.AI.Agent 18.6.0.
+{% endhint %}
+
 For what memory is and how users see it, see [Agent Memory](memory.md).
 
 ## Memory Spaces
@@ -30,7 +34,7 @@ The Agent package owns two space types, in `AIMemorySpaceTypes`:
 | Constant                      | Value        | Space                                        |
 | ----------------------------- | ------------ | -------------------------------------------- |
 | `AIMemorySpaceTypes.User`      | `user`       | "About you". The key is the user's key.      |
-| `AIMemorySpaceTypes.UserAgent` | `user-agent` | "You + this agent". The key is the user's key. |
+| `AIMemorySpaceTypes.UserAgent` | `user-agent` | Agent memory: one user's memories for one agent. The key is the user's key. |
 
 Copilot Workspace adds `project` and `conversation` spaces with its own resolver. A space type that no installed resolver owns returns a 404 from the memory API.
 

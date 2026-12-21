@@ -127,6 +127,10 @@ See [Managing Settings](../backoffice/managing-settings.md#ai-disclosure-notice)
 
 ## Personal Context
 
+{% hint style="info" %}
+The `PersonalContextEnabled` setting is available from Umbraco.AI 18.11.0.
+{% endhint %}
+
 `PersonalContextEnabled` is the site switch for [personal context](personal-context.md). When it is `false`, no run loads personal context. Stored contexts and resources are kept. Like `DisclosureNoticeMode`, the setting has no `appsettings.json` fallback.
 
 ## Add-on Settings

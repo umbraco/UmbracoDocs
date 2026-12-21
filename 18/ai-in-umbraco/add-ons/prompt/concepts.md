@@ -82,6 +82,10 @@ A prompt with no scope (or with no allow rules) is not allowed to run anywhere. 
 
 ## Personal Context
 
+{% hint style="info" %}
+**Include Personal Context** on prompts is available from Umbraco.AI.Prompt 18.6.0.
+{% endhint %}
+
 **Include Personal Context** adds the signed-in user's own AI Contexts and resources to the prompt run. It is off by default, so existing prompts don't change. Leave it off for prompts with a fixed output format.
 
 ![The prompt editor with the Include Personal Context toggle](../../.gitbook/assets/prompt-include-personal-context.png)

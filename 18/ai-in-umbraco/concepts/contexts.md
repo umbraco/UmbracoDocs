@@ -121,6 +121,10 @@ For programmatic context management, see the [IAIContextService](../reference/se
 
 ## Personal Context
 
+{% hint style="info" %}
+Personal context is available from Umbraco.AI 18.11.0.
+{% endhint %}
+
 Users can also pick AI Contexts for themselves, and add their own resources, in their user profile. Prompts and agents that allow it load them next to the contexts you set up. See [Personal Context](personal-context.md).
 
 ## Version History

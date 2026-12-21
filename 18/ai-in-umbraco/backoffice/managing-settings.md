@@ -147,6 +147,10 @@ The setting is found in the **Transparency** group on the Settings page.
 
 ### Personal Context
 
+{% hint style="info" %}
+The Personal Context switch is available from Umbraco.AI 18.11.0.
+{% endhint %}
+
 Controls whether users can add their own AI Contexts and resources, and whether prompts and agents load them. See [Personal Context](../concepts/personal-context.md).
 
 ![The Personal Context and Agent Memory boxes on the AI Settings page](../.gitbook/assets/backoffice-ai-settings-personal-context-memory.png)
@@ -160,6 +164,10 @@ When the switch is off, no prompt or agent loads personal context. Stored contex
 The setting is found in the **Personal Context** box, after the **Transparency** box.
 
 ### Agent Memory
+
+{% hint style="info" %}
+The Agent Memory settings are available from Umbraco.AI.Agent 18.6.0.
+{% endhint %}
 
 Controls whether agents remember facts between chats. This box is added by the Agent package. If the Agent package isn't installed, the box doesn't show. See [Agent Memory](../add-ons/agent/memory.md).
 

@@ -7,6 +7,10 @@ description: >-
 
 Personal context is a set of AI Contexts and resources that belongs to one user. Each user builds it in their user profile. When a prompt or agent allows it, Umbraco adds the user's personal context to the run. It goes next to the contexts the prompt or agent already uses.
 
+{% hint style="info" %}
+Personal context is available from Umbraco.AI 18.11.0. The **Include Personal Context** setting is available from Umbraco.AI.Agent 18.6.0 and Umbraco.AI.Prompt 18.6.0.
+{% endhint %}
+
 Use personal context for things that follow the person, such as "I write product pages with the material first, then sizes". An admin sets up [Contexts](contexts.md) for everyone. A user sets up personal context for themselves.
 
 ## What a User Can Add
