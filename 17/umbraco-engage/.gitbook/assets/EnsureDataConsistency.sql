@@ -1,6 +1,9 @@
 -- =============================================================================
 -- Umbraco Engage: Clean up orphaned data for all foreign key constraints and enable/check them
 -- =============================================================================
+-- The device table has an index on a computed column (useragentHash), so any insert, update or delete on it needs QUOTED_IDENTIFIER ON.
+-- sqlcmd and SQL Agent job steps default it to OFF.
+SET QUOTED_IDENTIFIER ON;
 -- projectId/goalId were replaced by projectKey/goalKey (with a trusted FK created at migration time) in Engage 17.5.0.
 -- Column names are checked via COL_LENGTH and run through EXEC because a plain UPDATE referencing a dropped column
 -- fails to bind even inside an untaken IF branch once the column no longer exists.
@@ -38,6 +41,8 @@ DELETE t FROM [umbracoEngageAnalyticsPageviewCleanupQueue] t WHERE NOT EXISTS (S
 DELETE t FROM [umbracoEngageAnalyticsPageviewPersonalizationSegment] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]) OR NOT EXISTS (SELECT 1 FROM [umbracoEngagePersonalizationSegment] r WHERE r.[id] = t.[segmentId]);
 DELETE t FROM [umbracoEngageAnalyticsScrollDepth] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]);
 DELETE t FROM [umbracoEngageAnalyticsSearchQuery] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]);
+-- Detach pageviews from sessions about to be deleted below, or the pageview to session foreign key would block the delete.
+UPDATE t SET t.[sessionId] = NULL FROM [umbracoEngageAnalyticsPageview] t WHERE t.[sessionId] IS NOT NULL AND EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsSession] s WHERE s.[id] = t.[sessionId] AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsVisitor] r WHERE r.[id] = s.[visitorId]));
 DELETE t FROM [umbracoEngageAnalyticsSession] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsVisitor] r WHERE r.[id] = t.[visitorId]);
 DELETE t FROM [umbracoEngageAnalyticsTimeOnPage] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]);
 DELETE t FROM [umbracoEngageAnalyticsUmbracoFormsSubmission] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]);
