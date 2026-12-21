@@ -184,7 +184,9 @@ Controls whether agents remember facts between chats. This box is added by the A
 Changes apply from the next run on every server. An agent only uses memory when its **Memory** setting isn't **Off**.
 
 {% hint style="info" %}
-When a default Decision profile is set, Agent Memory sends the text of each memory that an agent tries to save to that profile's provider. See [Agent Memory](../add-ons/agent/memory.md#data-protection).
+
+When a default Decision profile is set, Agent Memory checks each new memory with that profile. The memory text goes to that profile's provider. See [Agent Memory](../add-ons/agent/memory.md#data-protection).
+
 {% endhint %}
 
 ## Configuring Settings
