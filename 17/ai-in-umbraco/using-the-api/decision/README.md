@@ -11,7 +11,7 @@ Decision is **experimental**. The API surface may change between releases. It is
 
 {% hint style="info" %}
 
-From Umbraco AI 17.11, Decision uses the Microsoft.Extensions.AI Decision types. The change breaks code written against the earlier experimental API.
+From Umbraco.AI 17.11.0, Decision uses the Microsoft.Extensions.AI Decision types. The change breaks code written against the earlier experimental API.
 
 `IAIDecisionClient` and the `AIDecision*` request, response, question, answer, and option types are removed. `IAIDecisionService`, Decision middleware, and Decision capabilities now take and return the Microsoft.Extensions.AI types. For example, `AskAsync` is replaced by `GetDecisionAsync`. The Management API Decision models changed to match.
 
