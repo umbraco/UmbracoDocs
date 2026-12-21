@@ -372,7 +372,13 @@ public async Task<IReadOnlyList<string>> GetAllowedToolsAsync(
 
 ## Permission Filtering at Runtime
 
-When an agent runs, `IAIAgentService.StreamAgentAsync` and related methods automatically filter frontend tools based on the resolved permissions -- a tool is included only if its ID is in the resolved allowed list. Unpermitted tools are silently excluded.
+When an agent runs, `IAIAgentService.StreamAgentAsync` and related methods filter frontend tools based on the resolved permissions. A frontend tool is included when one of these allows it:
+
+* Its tool ID
+* One of the agent's tool scopes
+* A tool scope that one of the user's groups allows
+
+A deny from any of the user's groups always wins. Frontend tools that aren't allowed are left out without an error.
 
 ## Security Considerations
 
