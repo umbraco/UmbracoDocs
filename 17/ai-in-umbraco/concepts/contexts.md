@@ -45,6 +45,10 @@ Each resource type declares its default mode. Media resources default to `OnDema
 
 ### Media Resources
 
+{% hint style="info" %}
+Media resources are available from Umbraco.AI 17.11.0.
+{% endhint %}
+
 The `media` resource type sends the details of a media item. When the file holds text, it adds a `## File content` section.
 
 The AI reads `.txt`, `.md`, `.csv`, `.docx`, `.xlsx`, `.pptx` and `.pdf` files. Umbraco.AI stores the text in the database and refreshes it when the file changes. Deleting the media item removes the stored text. PDF text starts every page after the first with a `--- Page N ---` line.
@@ -52,6 +56,10 @@ The AI reads `.txt`, `.md`, `.csv`, `.docx`, `.xlsx`, `.pptx` and `.pdf` files. 
 A PDF with no text layer, such as a scan, gives no text. Files over 50 MB are not read.
 
 ### Limits on Resource Size
+
+{% hint style="info" %}
+Resource size limits and paged reads are available from Umbraco.AI 17.11.0.
+{% endhint %}
 
 An `Always` resource over `AIContextOptions.InjectedResourceMaxCharacters` is cut at the last line break before the limit. The default is 20,000 characters. A note names the `get_context_resource` tool and the offset to read on from. A value of `0` or less turns the limit off.
 

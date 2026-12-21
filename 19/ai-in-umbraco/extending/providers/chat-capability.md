@@ -68,6 +68,10 @@ public class MyChatCapability : AIChatCapabilityBase<MyProviderSettings>
 
 ## Declaring PDF Support
 
+{% hint style="info" %}
+Declaring PDF support is available from Umbraco.AI 19.2.0.
+{% endhint %}
+
 A user can attach a PDF in chat. Umbraco.AI sends the PDF to the model as a file when the model reads PDFs. Otherwise, it sends the text of the PDF.
 
 Declare which models read PDFs by overriding `GetInputSupport` on your capability. Return an `AIModelInputSupport` with `Pdf` set.

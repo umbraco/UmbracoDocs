@@ -61,6 +61,10 @@ Contexts contain one or more resources. Each resource represents a piece of cont
 
 ### Media Resources
 
+{% hint style="info" %}
+Media resources are available from Umbraco.AI 18.11.0.
+{% endhint %}
+
 A Media resource points at a media item. The AI gets the item's details and, when the file holds text, the text of the file.
 
 The AI reads these file types:
