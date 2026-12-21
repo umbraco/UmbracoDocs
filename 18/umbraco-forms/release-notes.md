@@ -20,7 +20,7 @@ If you are upgrading to a new major version, you can find information about the 
 
 This section contains the release notes for Umbraco Forms 18 including all changes for this version.
 
-### [18.4.0-rc](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F18.4.0) (December 10th 2026)
+### [18.4.0](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F18.4.0) (December 22nd 2026)
 
 #### Workflow settings checked when a form is saved
 
@@ -36,6 +36,17 @@ An existing Send email or Send XSLT email workflow with a sender taken from the 
 
 #### Other
 
+* Entries: Encode the file name and location in an entry's file preview, and only link to `http` and `https` locations
+* Installation: Wait for Umbraco to be installed before populating the analytics data, so the first start of a new site no longer logs errors [#1822](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1822)
+* Long Answer: Count line breaks as one character when validating the maximum length, so text the browser accepted is no longer refused on submit [#1849](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1849)
+* All items detailed under release candidates for 18.4.0.
+
+{% hint style="warning" %}
+This release changes some existing behaviour. Check the [Workflow settings checked when a form is saved](upgrading/version-specific.md#workflow-settings-checked-when-a-form-is-saved) section of the Version Specific Upgrade Notes article before upgrading.
+{% endhint %}
+
+### [18.4.0-rc](https://github.com/umbraco/Umbraco.Forms.Issues/issues?q=is%3Aissue+label%3Arelease%2F18.4.0) (December 10th 2026)
+
 * Record Index: Remove a field's values from the records index for existing entries when the field is made sensitive or deleted. Before, the values stayed until the index was rebuilt. The form's records are re-indexed in the background. If the log reports that the re-index failed, rebuild the records index from the **Examine Management** dashboard
 * Form Design: Wrap long field captions and condition summaries in the **Design** view, and show each field's alias on its own line [#1815](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1815)
 * Workflows: Ignore empty entries in a Change Record State workflow's **Words**, so a trailing comma no longer matches every entry [#1830](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1830)
@@ -50,10 +61,6 @@ An existing Send email or Send XSLT email workflow with a sender taken from the 
 * Entries: Show **This value is hidden.** for a sensitive value withheld from the user, instead of `[isSensitiveValue]` [#1848](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1848)
 * Entries: Leave withheld sensitive values out of the editable fields when editing an entry, so saving can't overwrite the stored value [#1848](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1848)
 * Record Storage: On SQLite, stop submitting, approving, rejecting or deleting an entry from hanging and then failing with "database is locked" while workflows run. The operation now holds the database write lock until its workflows finish. A slow workflow, such as sending email or posting to a URL, delays other writes until then. SQL Server is unaffected [#1820](https://github.com/umbraco/Umbraco.Forms.Issues/issues/1820)
-
-{% hint style="warning" %}
-This release changes some existing behaviour. Check the [Workflow settings checked when a form is saved](upgrading/version-specific.md#workflow-settings-checked-when-a-form-is-saved) section of the Version Specific Upgrade Notes article before upgrading.
-{% endhint %}
 
 ### 18.3.2 (December 8th 2026)
 
