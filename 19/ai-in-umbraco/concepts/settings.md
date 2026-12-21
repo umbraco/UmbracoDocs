@@ -19,6 +19,8 @@ AI Settings provide a central place to configure system-wide defaults for Umbrac
 | `ClassifierChatProfileId`        | Optional profile for internal classification tasks (e.g., agent routing). Falls back to default chat profile |
 | `DefaultDecisionProfileId`       | The profile used when no profile is specified for decisions (experimental). Also used by Auto agent mode when Decision is enabled |
 | `DisclosureNoticeMode`           | How the backoffice shows the notice that tells users a response is AI-generated: `Always` (default), `Dismissible`, or `Off` |
+| `PersonalContextEnabled`         | Whether prompts and agents can load a user's [personal context](personal-context.md). Defaults to `true` |
+| `AdditionalValues`               | Values of settings that add-ons register, keyed by setting key. See [Add-on Settings](../extending/settings/README.md) |
 
 {% hint style="info" %}
 Settings are a singleton entity - there is only one settings record for the entire application.
@@ -123,6 +125,22 @@ Unlike the profile settings, this setting has no `appsettings.json` fallback. Wh
 
 See [Managing Settings](../backoffice/managing-settings.md#ai-disclosure-notice) for how each option behaves in the backoffice.
 
+## Personal Context
+
+{% hint style="info" %}
+The `PersonalContextEnabled` setting is available from Umbraco.AI 19.2.0.
+{% endhint %}
+
+`PersonalContextEnabled` is the site switch for [personal context](personal-context.md). When it is `false`, no run loads personal context. Stored contexts and resources are kept. Like `DisclosureNoticeMode`, the setting has no `appsettings.json` fallback.
+
+## Add-on Settings
+
+Add-ons can register their own settings. Umbraco stores the values in `AdditionalValues` on `AISettings`. For example, the Agent package registers `Agent.Memory.Enabled` and `Agent.Memory.PersonalMemory` for [Agent Memory](../add-ons/agent/memory.md).
+
+Read a value in code with `IAISettingsService.GetSettingValueAsync<T>()`. To register a setting, see [Add-on Settings](../extending/settings/README.md).
+
+[Umbraco Deploy](../add-ons/deploy/README.md) carries `PersonalContextEnabled` and every registered add-on setting with AI Settings.
+
 ## Configuration File Fallback
 
 For advanced scenarios like Continuous Integration/Continuous Deployment (CI/CD) pipelines or infrastructure-as-code, you can configure defaults via `appsettings.json`:
@@ -174,3 +192,5 @@ See [Settings API](../management-api/settings/README.md) for details.
 
 - [Profiles](profiles.md) - The profiles that can be set as defaults
 - [Managing Settings](../backoffice/managing-settings.md) - Backoffice guide
+- [Personal Context](personal-context.md) - What the Personal Context switch controls
+- [Add-on Settings](../extending/settings/README.md) - Register your own settings

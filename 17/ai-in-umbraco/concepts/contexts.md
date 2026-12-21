@@ -119,6 +119,14 @@ You can create, edit, and delete contexts through the backoffice. See [Managing 
 
 For programmatic context management, see the [IAIContextService](../reference/services/ai-context-service.md) reference.
 
+## Personal Context
+
+{% hint style="info" %}
+Personal context is available from Umbraco.AI 17.11.0.
+{% endhint %}
+
+Users can also pick AI Contexts for themselves, and add their own resources, in their user profile. Prompts and agents that allow it load them next to the contexts you set up. See [Personal Context](personal-context.md).
+
 ## Version History
 
 Contexts support version history. Every time you save a context, a new version is created. You can:
@@ -132,6 +140,7 @@ See [Version History](versioning.md) for more information.
 ## Related
 
 * [Profiles](profiles.md) - Use contexts with AI profiles
+* [Personal Context](personal-context.md) - Contexts and resources that belong to one user
 * [Version History](versioning.md) - Track context changes over time
 * [Managing Contexts](../backoffice/managing-contexts.md) - Backoffice guide
 * [Knowledge Sets](../extending/knowledge-sets.md) - Ship background knowledge from a package in code

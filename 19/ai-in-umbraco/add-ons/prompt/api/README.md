@@ -42,6 +42,7 @@ The Prompt Management API provides endpoints for creating, managing, and executi
     "tags": ["seo", "content"],
     "isActive": true,
     "includeEntityContext": true,
+    "includePersonalContext": false,
     "optionCount": 1,
     "displayMode": "PropertyAction",
     "scope": {
@@ -75,6 +76,7 @@ The Prompt Management API provides endpoints for creating, managing, and executi
 | `tags`                 | string[] | Organization tags                                               |
 | `isActive`             | bool     | Whether the prompt is available                                 |
 | `includeEntityContext` | bool     | Include entity in system message                                |
+| `includePersonalContext` | bool   | Add the user's [personal context](../../../concepts/personal-context.md) (default: `false`) |
 | `optionCount`          | int      | Number of result options (0 = informational, 1 = single, 2+)    |
 | `displayMode`          | string   | `PropertyAction` or `TipTapTool`                                |
 | `scope`                | object   | Scope rules (allow/deny) defining where the prompt can run      |
