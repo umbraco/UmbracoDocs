@@ -1,7 +1,7 @@
 ---
 description: >-
-  Set up a GitHub Actions workflow that builds your Umbraco website and deploys
-  it to Umbraco Cloud with Artifact Deployments.
+  Generate a GitHub Actions workflow with the Umbraco CLI that builds your
+  website and deploys it to Umbraco Cloud with Artifact Deployments.
 tags:
   - early-access
   - invite-only
@@ -9,178 +9,222 @@ tags:
 
 # How to Deploy Using GitHub Actions
 
-With Artifact Deployments, your own workflow builds the website, and Umbraco Cloud deploys the result. In this article, you register a workflow in GitHub and learn how a deployment workflow for Umbraco Cloud is structured.
+With Artifact Deployments, your own workflow builds the website, and Umbraco Cloud deploys the result. In this article, you generate a workflow with the [Umbraco CLI](../umbraco-cli/) and set it up in GitHub. You also learn how the workflow is structured.
 
-The workflow uses the [Umbraco CLI](https://github.com/umbraco/Umbraco.Cli) to upload the published website and start the deployment. Complete, ready-to-copy workflows are available in the [Umbraco Cloud Samples repository](https://github.com/umbraco/Umbraco.Cloud.Samples).
-
-{% hint style="warning" %}
-The Umbraco CLI commands in this article are not released yet. Command names, options, and output can change before release.
-{% endhint %}
+The Umbraco CLI fits the workflow to the environments of your Umbraco Cloud project. The generated file is a starting point that you own and can change.
 
 ## Prerequisites
 
 * An Umbraco Cloud project that uses Artifact Deployments.
 * The **Cloud Project ID** and the **CI/CD API Key**, from **Deployments** > **Pipelines** in the Cloud Portal.
-* A GitHub repository with your Umbraco website.
-* Admin access to the repository, to create environments, secrets, and variables.
+* A GitHub repository with your Umbraco website, cloned to your machine.
+* Admin access to the repository, to create secrets and environments.
+* The Umbraco CLI version 0.2.1 or later. For more information, see the [Umbraco CLI](../umbraco-cli/) article.
 
-The workflow installs the Umbraco CLI on the runner, so you don't need to install anything locally.
+## Generate the Workflow
 
-## Register the Workflow in GitHub
+Run the commands in this section from your local clone of the repository.
 
-GitHub Actions runs every workflow file in the `.github/workflows/` folder of your repository. Before the first run, create a GitHub environment and store the Umbraco Cloud credentials in it.
+1. Connect the repository to your Umbraco Cloud project. Skip this step if the repository is already connected, for example, because you created the project with `umbraco new --project-id`.
 
-### Create a GitHub environment
+```bash
+umbraco cloud configuration connect --project-id <project-id>
+```
 
-A GitHub environment groups the credentials for one Umbraco Cloud environment. You can also add protection rules, such as required reviewers.
+2. Enter the CI/CD API key when prompted.
+3. Generate the workflow:
+
+```bash
+umbraco cloud pipelines create --provider github
+```
+
+The command writes `.github/workflows/umbraco-cloud.yml` at the root of the repository. The output shows the environments the workflow deploys to, and what to set up before the first run:
+
+```
+Wrote .github/workflows/umbraco-cloud.yml: deploys to dev → live. Runs on pushes to main.
+Before the first run:
+  - Add the repository secret UMBRACO_CLOUD_API_KEY: the CI/CD API key from the Cloud Portal.
+  - Add required reviewers to the GitHub environment "live" to approve deployments to it.
+```
+
+The CLI fills in these values for you:
+
+| Value               | Source                                                                                          |
+| ------------------- | ----------------------------------------------------------------------------------------------- |
+| Deploy jobs         | The mainline environments of your Cloud project, in promotion order                             |
+| Project ID          | The Cloud project your repository is connected to                                               |
+| Path to the website | The web project in your repository. Use `--project` to choose another project                   |
+| Trigger branch      | The default branch of your repository                                                           |
+| .NET SDK version    | The target framework of the web project, and `global.json` if your repository has one            |
+| Umbraco CLI version | The version that generated the file                                                             |
+
+Flexible environments are not included in the workflow.
+
+{% hint style="info" %}
+Add `--dry-run` to print the workflow instead of writing the file.
+
+The command does not replace an existing file. To generate the workflow again, for example after adding an environment, add `--force`. The `--force` option overwrites your own changes to the file.
+{% endhint %}
+
+## Set Up the Workflow in GitHub
+
+Store the API key in GitHub before you push the workflow file. The push to the default branch starts the first run.
+
+### Store the API key
+
+1. Go to **Settings** > **Secrets and variables** > **Actions** in your repository.
+2. Select **New repository secret**.
+3. Enter `UMBRACO_CLOUD_API_KEY` as the name, and the CI/CD API Key as the value.
+4. Select **Add secret**.
+
+{% hint style="warning" %}
+The CI/CD API key can deploy to every environment of the project. Never store the key in the workflow file. The project ID is not a secret and is part of the generated file.
+{% endhint %}
+
+### Require approval before a deployment
+
+Each deploy job runs in a GitHub environment with the same name as the Umbraco Cloud environment. Add required reviewers to approve a deployment before it starts.
+
+{% hint style="warning" %}
+Without required reviewers, a push to the default branch deploys to every environment in the workflow, including Live.
+{% endhint %}
 
 1. Go to **Settings** > **Environments** in your repository.
 2. Select **New environment**.
-3. Name the environment `umbraco-cloud-live`, and select **Configure environment**.
+3. Enter the alias of the Umbraco Cloud environment as the name, for example `live`, and select **Configure environment**.
+4. Select **Required reviewers**, add the reviewers, and save the protection rules.
 
-### Store the Umbraco Cloud credentials
+### Push the workflow
 
-The Umbraco CLI reads the project ID and the API key from the `UMBRACO_CLOUD_PROJECT_ID` and `UMBRACO_CLOUD_API_KEY` environment variables.
+Commit and push the generated file to the default branch:
 
-1. On the `umbraco-cloud-live` environment page, select **Add environment secret**.
-2. Add `UMBRACO_CLOUD_API_KEY` with the CI/CD API Key as the value.
-3. Select **Add environment variable**.
-4. Add `UMBRACO_CLOUD_PROJECT_ID` with the Cloud Project ID as the value.
+```bash
+git add .github/workflows/umbraco-cloud.yml
+git commit -m "Add Umbraco Cloud deployment workflow"
+git push
+```
 
-The environment now holds these values:
+GitHub registers the workflow and starts the first run. The workflow appears on the **Actions** tab as **Deploy to Umbraco Cloud**.
 
-| Name                       | Type     | Value                |
-| -------------------------- | -------- | -------------------- |
-| `UMBRACO_CLOUD_API_KEY`    | Secret   | The CI/CD API Key    |
-| `UMBRACO_CLOUD_PROJECT_ID` | Variable | The Cloud Project ID |
+## How the Workflow Works
 
-{% hint style="info" %}
-You can also add the secret and the variable at repository level under **Settings** > **Secrets and variables** > **Actions**. Environment-level values only reach jobs that run in that environment.
-{% endhint %}
+The generated workflow has one `build` job and one deploy job per environment. The `build` job publishes the website and uploads it to Umbraco Cloud as an artifact. The deploy jobs then deploy the artifact to one environment at a time.
 
-### Add the workflow file
+<figure><img src="../../.gitbook/assets/github-actions-deployment-workflow.png" alt="Diagram of the generated GitHub Actions workflow: the build job publishes the website and uploads it to Umbraco Cloud, and the deploy-dev and deploy-live jobs deploy the same artifact by its ID, one after the other."><figcaption></figcaption></figure>
 
-1. Create the file `.github/workflows/deploy.yml` in your repository. Start from the [GitHub Actions sample](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/02-github-actions-simple).
-2. Set `PROJECT_PATH` to the path of your website's `.csproj` file.
-3. Set `ENVIRONMENT_ALIAS` to the Umbraco Cloud environment you deploy to, for example `live`.
-4. Commit and push the file to `main`.
+The website is built and uploaded once. Every environment gets exactly the same build.
 
-Run `umbraco cloud environments list` to see the aliases of your environments.
-
-GitHub registers the workflow when the file reaches the default branch. The workflow then appears on the **Actions** tab, and the push starts the first run.
-
-## How a Deployment Workflow Works
-
-A deployment workflow for Umbraco Cloud has two jobs. The `build` job publishes the website, and the `deploy` job uploads the output to Umbraco Cloud and deploys it.
-
-<figure><img src="../../.gitbook/assets/github-actions-deployment-workflow.png" alt="Diagram of the GitHub Actions workflow: the build job publishes the website and stores it as an artifact, and the deploy job installs the Umbraco CLI, uploads the artifact, and starts the deployment."><figcaption></figcaption></figure>
-
-The `deploy` job uploads the build once and deploys it by its ID. Every environment you deploy to gets exactly the same build.
+The examples in this section are from a workflow generated for a project with the environments `dev` and `live`.
 
 ### Triggers and settings
 
-The workflow runs on every push to `main`, and on demand from the **Actions** tab. The `concurrency` group makes sure only one deployment runs at a time. A second run waits instead of cancelling the first.
+The workflow runs on every push to the default branch, and on demand from the **Actions** tab. The `concurrency` group makes sure only one deployment runs at a time. A second run waits instead of cancelling the first.
 
-{% code title=".github/workflows/deploy.yml" %}
+{% code title=".github/workflows/umbraco-cloud.yml (comments removed)" %}
 ```yaml
 name: Deploy to Umbraco Cloud
 
 on:
   push:
-    branches: [main]
+    branches: ["main"]
   workflow_dispatch:
-
-concurrency:
-  group: deploy-umbraco-cloud
-  cancel-in-progress: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: umbraco-cloud
+  cancel-in-progress: false
+
 env:
-  PROJECT_PATH: src/MySite/MySite.csproj
-  ENVIRONMENT_ALIAS: live
+  UMBRACO_CLOUD_PROJECT_ID: "<project-id>"
+  UMBRACO_CLI_VERSION: "0.2.1"
 ```
 {% endcode %}
 
+To upgrade the Umbraco CLI in the workflow, change `UMBRACO_CLI_VERSION`.
+
 ### build job
 
-The `build` job checks out the code, installs the .NET SDK, and runs `dotnet publish` in the `Release` configuration. The `actions/upload-artifact` action stores the output as a workflow artifact named `site`.
+The `build` job checks out the code, and installs the .NET SDK and the Umbraco CLI. The `umbraco cloud artifacts create --project` command then runs `dotnet publish` in the `Release` configuration and uploads the output.
 
-Set `include-hidden-files: true` on the upload. Without the setting, folders such as `.well-known/` are left out of the artifact.
-
-Add your own steps here, such as running tests or building front-end assets. Umbraco Cloud deploys the published output as it is, so the artifact must contain everything the website needs to run.
-
-### deploy job
-
-The `deploy` job runs in the `umbraco-cloud-live` GitHub environment, so it can read the secret and the variable you stored there. The job maps them to the environment variables that the Umbraco CLI reads.
-
-The job runs these steps:
-
-1. Downloads the `site` artifact from the `build` job.
-2. Installs the Umbraco CLI as a .NET tool. Add `--version <x.y.z>` to the install command to pin a version.
-3. Uploads the published website with `umbraco cloud artifacts create`, and reads the `artifactId` from the JSON output.
-4. Starts the deployment with `umbraco cloud deployments create`, using the `artifactId` and the environment alias.
-
-{% code title=".github/workflows/deploy.yml (deploy job, shortened)" %}
+{% code title=".github/workflows/umbraco-cloud.yml (build job, shortened)" %}
 ```yaml
-deploy:
-  needs: build
-  runs-on: ubuntu-latest
-  environment: umbraco-cloud-live
+- name: Publish and upload
+  id: upload
   env:
     UMBRACO_CLOUD_API_KEY: ${{ secrets.UMBRACO_CLOUD_API_KEY }}
-    UMBRACO_CLOUD_PROJECT_ID: ${{ vars.UMBRACO_CLOUD_PROJECT_ID }}
+    PROJECT_PATH: "src/MySite/MySite.csproj"
+  run: |
+    umbraco cloud artifacts create \
+      --project "$PROJECT_PATH" \
+      --version "${{ github.run_number }}" \
+      --output json \
+      --no-progress | tee "$RUNNER_TEMP/artifact.json"
+    id="$(jq -r '.artifactId // empty' "$RUNNER_TEMP/artifact.json")"
+    if [[ -z "$id" ]]; then
+      echo "::error::No artifactId in the artifacts create output."
+      exit 1
+    fi
+    echo "artifact_id=$id" >> "$GITHUB_OUTPUT"
+```
+{% endcode %}
+
+The job reads the `artifactId` from the JSON output and passes it to the deploy jobs as a job output.
+
+Add your own steps before **Publish and upload**, such as running tests or building front-end assets. Umbraco Cloud deploys the published output as it is, so the output must contain everything the website needs to run.
+
+### Deploy jobs
+
+Each deploy job is named after the alias of an environment, for example `deploy-dev` and `deploy-live`. A deploy job only starts when the job before it has succeeded.
+
+{% code title=".github/workflows/umbraco-cloud.yml (deploy-live job, shortened)" %}
+```yaml
+deploy-live:
+  name: "Deploy to live"
+  needs: [build, deploy-dev]
+  runs-on: ubuntu-latest
+  environment: "live"
   steps:
-    # Download the artifact, set up .NET, and install the Umbraco CLI first.
+    # Install the .NET SDK and the Umbraco CLI first.
 
-    - name: Upload artifact to Umbraco Cloud
-      id: artifact
-      run: |
-        umbraco cloud artifacts create \
-          --path publish \
-          --output json \
-          --no-progress | tee artifact.json
-        echo "artifact_id=$(jq -r '.artifactId' artifact.json)" >> "$GITHUB_OUTPUT"
-
-    - name: Deploy to ${{ env.ENVIRONMENT_ALIAS }}
+    - name: Deploy
       env:
-        ARTIFACT_ID: ${{ steps.artifact.outputs.artifact_id }}
+        UMBRACO_CLOUD_API_KEY: ${{ secrets.UMBRACO_CLOUD_API_KEY }}
+        ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        ENVIRONMENT_ALIAS: "live"
+        DEPLOYMENT_MESSAGE: "Run ${{ github.run_number }} of ${{ github.workflow }}"
       run: |
         umbraco cloud deployments create \
           --artifact-id "$ARTIFACT_ID" \
           --environment "$ENVIRONMENT_ALIAS" \
+          --message "$DEPLOYMENT_MESSAGE" \
           --output json \
           --no-progress
 ```
 {% endcode %}
 
-The `--output json` and `--no-progress` options make the output machine-readable, so the workflow can read values with `jq`. The full sample also fails the step when the output has no `artifactId` or `deploymentId`, and writes the result to the job summary.
-
 The `umbraco cloud deployments create` command waits until the deployment completes or fails. By default, it waits up to 15 minutes. Add `--timeout 30m` to wait longer.
 
 The command exits with code `3` when the deployment fails, and `4` when the wait times out. After a timeout, the deployment continues on Umbraco Cloud. Exit code `5` means Umbraco Cloud rejected the project ID or API key.
 
-### Extend the workflow
+### Deployments without downtime
 
-* **Approvals**: Add required reviewers to the `umbraco-cloud-live` environment. The `deploy` job then waits for approval before it runs.
-* **More environments**: Add a job per environment, for example `deploy-stage` and then `deploy-live` with `needs: deploy-stage`. Upload the artifact in the first job, expose the `artifactId` as a job output, and deploy the same artifact in the later jobs.
-* **Deployments without downtime**: With Rolling Updates, the workflow deploys to a deployment slot, checks the slot, and swaps it into Live. If the check fails, the workflow rejects the deployment and Live keeps running. See the [rolling updates sample](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/03-rolling-updates).
+When an environment has Rolling Updates enabled, the CLI generates a rolling update job for that environment instead. The job deploys to the deployment slot, runs your checks, and swaps the new version live. For more information, see the [How to Deploy Using Rolling Updates with Pipelines](rolling-updates/rolling-updates-with-pipelines.md) article.
 
 ## Run and Verify the Deployment
 
-1. Push a change to `main`, or go to the **Actions** tab, select **Deploy to Umbraco Cloud**, and select **Run workflow**.
-2. Open the run, and follow the `build` and `deploy` jobs.
-3. Check the job summary for the `deploymentId` and the deployment state.
+1. Push a change to the default branch. You can also go to the **Actions** tab, select **Deploy to Umbraco Cloud**, and select **Run workflow**.
+2. Open the run, and follow the `build` job and the deploy jobs.
+3. Open the **Deploy** step of a deploy job to see the deployment ID and the deployment state.
 4. Open the environment in the Cloud Portal, and check that the website runs the new version.
 
-The environment restarts while the new version starts. Use Rolling Updates for deployments without downtime.
+With a standard deployment, the environment restarts while the new version starts. Use Rolling Updates for deployments without downtime.
 
 ## Related Resources
 
-* [Umbraco Cloud Samples](https://github.com/umbraco/Umbraco.Cloud.Samples): Complete workflows for GitHub Actions and Azure Pipelines.
-* [Deployment with GitHub Actions](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/02-github-actions-simple)
-* [Rolling updates](https://github.com/umbraco/Umbraco.Cloud.Samples/tree/main/examples/03-rolling-updates)
-* [Umbraco CLI](https://github.com/umbraco/Umbraco.Cli): Source code, installation, and command reference for the Umbraco CLI.
+* [Umbraco CLI](../umbraco-cli/)
+* [Umbraco CLI on GitHub](https://github.com/umbraco/Umbraco.Cli): Source code and command reference for the Umbraco CLI.
 * [Artifact Deployment Overview](./)
-* [How to Deploy using Azure Pipelines](deploy-with-azure-pipelines.md)
+* [How to Deploy Using Azure Pipelines](deploy-with-azure-pipelines.md)
+* [How to Deploy Using Rolling Updates with Pipelines](rolling-updates/rolling-updates-with-pipelines.md)

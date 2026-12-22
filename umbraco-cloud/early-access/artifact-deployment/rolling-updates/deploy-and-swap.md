@@ -87,7 +87,9 @@ umbraco cloud deployments reject --environment live --deployment-id <deployment-
 
 ### Automate the swap in a pipeline
 
-In a CI/CD pipeline, read the deployment ID and slot URL from the JSON output. Pass the deployment ID to swap or reject, so only the deployment you checked goes live. The `--output` (`-o`) option accepts `text` or `json`.
+The Umbraco CLI can generate a pipeline that deploys to the slot, runs your checks, and swaps or rejects the deployment. For more information, see the [How to Deploy Using Rolling Updates with Pipelines](rolling-updates-with-pipelines.md) article.
+
+To write the steps yourself, read the deployment ID and slot URL from the JSON output. Pass the deployment ID to swap or reject, so only the deployment you checked goes live. The `--output` (`-o`) option accepts `text` or `json`.
 
 {% code title="deploy.sh" %}
 ```bash
