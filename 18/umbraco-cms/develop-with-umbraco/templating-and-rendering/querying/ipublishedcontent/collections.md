@@ -97,9 +97,65 @@ Returns all descendants of the current page (children, grandchildren etc), and t
 </ul>
 ```
 
-### .OfTypes
+### .Siblings()
 
-Filters a collection of content by content type alias
+Returns the items that share a parent with the current page, excluding the current page.
+
+```csharp
+<ul>
+    @foreach(var item in Model.Siblings())
+    {
+        <li><a href="@item.Url()">@item.Name</a></li>
+    }
+</ul>
+```
+
+### .SiblingsAndSelf()
+
+Returns the items that share a parent with the current page, including the current page.
+
+```csharp
+<ul>
+    @* Mark the current page in the list *@
+    @foreach(var item in Model.SiblingsAndSelf())
+    {
+        <li class="@(item.Key == Model.Key ? "active" : null)"><a href="@item.Url()">@item.Name</a></li>
+    }
+</ul>
+```
+
+### Filtering by level
+
+The ancestor and descendant methods have overloads that take a tree level. Content at the root of the tree is at level 1.
+
+* Ancestor overloads return items at the given level or closer to the root: `Ancestor(int)`, `Ancestors(int)`, `AncestorOrSelf(int)`, and `AncestorsOrSelf(int)`.
+* Descendant overloads return items at the given level or deeper: `Descendant(int)`, `Descendants(int)`, `DescendantOrSelf(int)`, and `DescendantsOrSelf(int)`.
+
+```csharp
+@* Get the root of the site *@
+var siteRoot = Model.AncestorOrSelf(1);
+
+@* Get all pages below the current page from level 3 and deeper *@
+var deepPages = Model.Descendants(3);
+```
+
+### Filtering by Document Type
+
+Use a Document Type alias to only return items of that type.
+
+* The ancestor methods take the alias directly: `Ancestor(string)`, `Ancestors(string)`, and `AncestorOrSelf(string)`.
+* The other methods have separate `OfType` variants: `ChildrenOfType`, `FirstChildOfType`, `DescendantsOfType`, `DescendantOfType`, `DescendantsOrSelfOfType`, `DescendantOrSelfOfType`, `SiblingsOfType`, and `SiblingsAndSelfOfType`.
+* To filter a collection you already have, use `OfTypes`. The method accepts one or more aliases.
+
+```csharp
+@* Build a submenu from the "contentPage" items below the site root *@
+<ul>
+    @foreach(var item in Model.Root().ChildrenOfType("contentPage"))
+    {
+        <li><a href="@item.Url()">@item.Name</a></li>
+    }
+</ul>
+```
 
 ```csharp
 <ul>
@@ -110,6 +166,8 @@ Filters a collection of content by content type alias
     }
 </ul>
 ```
+
+When you use Models Builder, the generic overloads return strongly typed models. For example, `Model.Descendants<BlogPost>()` returns all descendants that are `BlogPost` items.
 
 ***
 
@@ -130,7 +188,7 @@ var nodes = Model.Descendants().Where(x => x.TemplateId > 0 && x.Name.StartsWith
 
 ```csharp
 @* Orders a collection by the property name "title" *@
-var nodes = Model.Children().OrderBy(x => x.GetProperty("title"))
+var nodes = Model.Children().OrderBy(x => x.Value<string>("title"));
 ```
 
 ### .GroupBy
