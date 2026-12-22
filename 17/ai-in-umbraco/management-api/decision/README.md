@@ -11,7 +11,7 @@ Decision is **experimental**. When the `Umbraco:AI:Experimental:Decision` featur
 
 The Decision API asks a Decision profile one typed question about an optional piece of content. It returns a typed answer.
 
-To ask multiple questions about the same content in one call, use [`IAIDecisionService.GetDecisionResponseAsync`](../../using-the-api/decision/README.md#asking-multiple-questions-at-once) from C#. The Management API asks one question per call.
+To ask multiple questions about the same content in one call, use [`IAIDecisionService.GetDecisionAsync`](../../using-the-api/decision/README.md#asking-multiple-questions-at-once) from C#. The Management API asks one question per call.
 
 ## Base URL
 

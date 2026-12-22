@@ -9,40 +9,57 @@ description: >-
 Decision is experimental and disabled by default. See [Enabling Decision](README.md#enabling-decision).
 {% endhint %}
 
-Use `AIScoreDecisionQuestion` to rate content against an ordered list of labelled levels. The answer is an `AIScoreDecisionAnswer`, which returns a score and a probability for each level.
+Use `ScoreDecisionQuestion` to rate content against an ordered list of labelled levels. The answer is a `ScoreDecisionAnswer`, which returns a score and a probability for each level.
 
 ## Question Properties
 
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `Instructions` | `string` | Yes | What to score. |
-| `Levels` | `IReadOnlyList<AIDecisionScoreLevel>` | Yes | The levels, **lowest first**. Between 2 and 10 entries, none with an empty description. |
+Create the question with its constructor:
 
-Each level is an `AIDecisionScoreLevel` with a `Description`:
-
-{% code title="AIDecisionScoreLevel.cs" %}
+{% code title="ScoreDecisionQuestion" %}
 
 ```csharp
-public sealed record AIDecisionScoreLevel(string Description);
+new ScoreDecisionQuestion(
+    string id,
+    IReadOnlyList<DecisionScoreLevel> levels,
+    string? instructions = null)
 ```
 
 {% endcode %}
 
-A level is identified by its position in `Levels`, starting at 0 for the lowest level. Two levels can share the same description.
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `id` | Yes | Identifies the question, and keys its answer in the response. Must not be blank, and must be unique within the request. |
+| `levels` | Yes | The levels, **lowest first**. Between 2 and 10 entries. |
+| `instructions` | Yes | What to score. Umbraco AI rejects a question with blank instructions. |
 
-Pass the content to judge as the `state` argument of `AskAsync`, or as the request's `State`. Questions also have an optional `Id`. See [Requests, Questions, and Answers](README.md#requests-questions-and-answers).
+Each level is a `DecisionScoreLevel` with an `Id` and a `Description`:
+
+{% code title="DecisionScoreLevel" %}
+
+```csharp
+new DecisionScoreLevel(string id, string description)
+```
+
+{% endcode %}
+
+Level IDs must be unique and not blank. Level descriptions must not be blank. The ID is the label that keys the answer's probabilities.
+
+Pass the content to judge as the `State` of the `DecisionRequest`. See [Requests, Questions, and Answers](README.md#requests-questions-and-answers).
 
 ## Answer Properties
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `Score` | `double` | Where the answer landed, as a 0-based index into `Levels`. The value can be fractional, such as `1.8`. |
-| `Probabilities` | `IReadOnlyDictionary<int, double>` | The estimated probability for every level, keyed by its 0-based index into `Levels`. The probabilities add up to 1. |
-| `Confidence` | `double?` | The provider's own confidence in `Score`, from 0.0 to 1.0. `null` when the provider does not report one. Values from different providers are not comparable. |
+| `Score` | `double?` | Where the answer landed, as a 0-based position in `Levels`. The value can be fractional, such as `1.8`. `null` when the provider reports only probabilities. |
+| `Probabilities` | `IReadOnlyList<DecisionProbability>` | The estimated probability for every level. Each entry has the level's `Id` and a `Value`. The values add up to 1. |
 
-`AskAsync` returns an `AIDecisionResponse<AIScoreDecisionAnswer>`. Read the answer from its `Answer` property. The response also has `ModelId` and `Usage`.
+When `Score` is `null`, call `answer.GetExpectedScore(question)` to work out the score from the probabilities.
 
-The answer does not include a level label. To get one, round `Score` to the nearest index and look it up in `Levels`. With the levels `poor`, `ok`, and `good`, a `Score` of `1.8` sits between `ok` (1) and `good` (2). The nearest level is `good`.
+Read the provider's own confidence in the score from `answer.AdditionalProperties` under the `confidence` key. The key is missing when the provider does not report one. See [Requests, Questions, and Answers](README.md#requests-questions-and-answers).
+
+Look up the answer with `response.GetAnswer(id)`. The answer can also be an `UnansweredDecisionAnswer`, if the model did not answer. See [Unanswered questions](README.md#unanswered-questions).
+
+The answer does not include a level label. To get one, round the score to the nearest position and look it up in `Levels`. With the levels `poor`, `ok`, and `good`, a score of `1.8` sits between `ok` (1) and `good` (2). The nearest level is `good`.
 
 ## Example
 
@@ -52,7 +69,10 @@ The following service rates how readable a page summary is:
 
 ```csharp
 #pragma warning disable UMBRACOAI_DECISION
+#pragma warning disable MEAI001
 
+using System.Text.Json;
+using Microsoft.Extensions.AI;
 using Umbraco.AI.Core.Decision;
 
 namespace MyProject.Services;
@@ -66,36 +86,50 @@ public class ReadabilityRater
         _decisionService = decisionService;
     }
 
-    public async Task<string> RateAsync(string summary, CancellationToken cancellationToken)
+    public async Task<string?> RateAsync(string summary, CancellationToken cancellationToken)
     {
-        var question = new AIScoreDecisionQuestion
-        {
-            Instructions = "How easy is this summary to read for a general audience?",
-            Levels =
+        var question = new ScoreDecisionQuestion(
+            "readability",
             [
-                new AIDecisionScoreLevel("poor"),
-                new AIDecisionScoreLevel("ok"),
-                new AIDecisionScoreLevel("good")
-            ]
+                new DecisionScoreLevel("poor", "Hard to follow, even for an expert"),
+                new DecisionScoreLevel("ok", "Understandable with some effort"),
+                new DecisionScoreLevel("good", "Clear to a general audience")
+            ],
+            "How easy is this summary to read for a general audience?");
+
+        var request = new DecisionRequest([question])
+        {
+            State = JsonSerializer.SerializeToElement(summary)
         };
 
-        var response = await _decisionService.AskAsync(
+        DecisionResponse response = await _decisionService.GetDecisionAsync(
             decision => decision.WithAlias("readability-rating"),
-            question,
-            summary,
+            request,
             cancellationToken);
 
-        // Round the score to the nearest level
-        var nearest = Math.Clamp((int)Math.Round(response.Answer.Score), 0, question.Levels.Count - 1);
+        if (response.GetAnswer("readability") is not ScoreDecisionAnswer answer)
+        {
+            return null;
+        }
 
-        return question.Levels[nearest].Description; // "poor", "ok", or "good"
+        // The score is a 0-based position. Without one, work it out from the probabilities.
+        double? score = answer.Score ?? answer.GetExpectedScore(question);
+        if (score is null)
+        {
+            return null;
+        }
+
+        // Round the score to the nearest level
+        var nearest = Math.Clamp((int)Math.Round(score.Value), 0, question.Levels.Count - 1);
+
+        return question.Levels[nearest].Id; // "poor", "ok", or "good"
     }
 }
 ```
 
 {% endcode %}
 
-Use `Score` when you need a finer value than the label, such as for sorting or averaging. Use `Probabilities` to see how the model spread its answer across the levels. For example, `response.Answer.Probabilities[0]` is the probability of `poor`.
+Use `Score` when you need a finer value than the label, such as for sorting or averaging. Use `Probabilities` to see how the model spread its answer across the levels. For example, the entry with the `Id` `poor` holds the probability of `poor`.
 
 ## Related
 
