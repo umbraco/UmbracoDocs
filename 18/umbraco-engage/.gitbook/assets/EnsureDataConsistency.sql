@@ -1,6 +1,9 @@
 -- =============================================================================
 -- Umbraco Engage: Clean up orphaned data for all foreign key constraints and enable/check them
 -- =============================================================================
+-- The device table has an index on a computed column (useragentHash), so any insert, update or delete on it needs QUOTED_IDENTIFIER ON.
+-- sqlcmd and SQL Agent job steps default it to OFF.
+SET QUOTED_IDENTIFIER ON;
 -- projectId/goalId were replaced by projectKey/goalKey (with a trusted FK created at migration time) in Engage 17.5.0.
 -- Column names are checked via COL_LENGTH and run through EXEC because a plain UPDATE referencing a dropped column
 -- fails to bind even inside an untaken IF branch once the column no longer exists.
@@ -14,20 +17,37 @@ DELETE t FROM [umbracoEngageAbTestingAbTestVariant] t WHERE NOT EXISTS (SELECT 1
 DELETE t FROM [umbracoEngageAbTestingAbTestVisitorToVariant] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAbTestingAbTest] r WHERE r.[id] = t.[abTestId]) OR NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsVisitor] r WHERE r.[id] = t.[visitorId]);
 UPDATE t SET t.[abTestVariantId] = NULL FROM [umbracoEngageAbTestingAbTestVisitorToVariant] t WHERE t.[abTestVariantId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAbTestingAbTestVariant] r WHERE r.[id] = t.[abTestVariantId]);
 DELETE t FROM [umbracoEngageAnalyticsAnnotationPageVariant] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsAnnotation] r WHERE r.[id] = t.[annotationId]);
+-- Detach devices from browser versions about to be deleted below, or the device to browser version foreign key would block the delete.
+UPDATE t SET t.[browserVersionId] = NULL FROM [umbracoEngageAnalyticsDevice] t WHERE t.[browserVersionId] IS NOT NULL AND EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsBrowserVersion] v WHERE v.[id] = t.[browserVersionId] AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsBrowser] r WHERE r.[id] = v.[browserId]));
 DELETE t FROM [umbracoEngageAnalyticsBrowserVersion] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsBrowser] r WHERE r.[id] = t.[browserId]);
 UPDATE t SET t.[browserVersionId] = NULL FROM [umbracoEngageAnalyticsDevice] t WHERE t.[browserVersionId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsBrowserVersion] r WHERE r.[id] = t.[browserVersionId]);
 UPDATE t SET t.[operatingSystemVersionId] = NULL FROM [umbracoEngageAnalyticsDevice] t WHERE t.[operatingSystemVersionId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsOperatingSystemVersion] r WHERE r.[id] = t.[operatingSystemVersionId]);
 DELETE t FROM [umbracoEngageAnalyticsGoalCompletion] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]) OR NOT EXISTS (SELECT 1 FROM [umbracoEngageSettingsGoal] r WHERE r.[id] = t.[goalId]);
 UPDATE t SET t.[locationId] = NULL FROM [umbracoEngageAnalyticsIpAddress] t WHERE t.[locationId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsIpLocation] r WHERE r.[id] = t.[locationId]);
+-- Detach IP addresses from locations about to be deleted below, or the IP address to location foreign key would block the delete.
+UPDATE t SET t.[locationId] = NULL FROM [umbracoEngageAnalyticsIpAddress] t WHERE t.[locationId] IS NOT NULL AND EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsIpLocation] l WHERE l.[id] = t.[locationId] AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsIpCountry] r WHERE r.[id] = l.[countryId]));
 DELETE t FROM [umbracoEngageAnalyticsIpLocation] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsIpCountry] r WHERE r.[id] = t.[countryId]);
 UPDATE t SET t.[provinceId] = NULL FROM [umbracoEngageAnalyticsIpLocation] t WHERE t.[provinceId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsIpProvince] r WHERE r.[id] = t.[provinceId]);
 UPDATE t SET t.[countyId] = NULL FROM [umbracoEngageAnalyticsIpLocation] t WHERE t.[countyId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsIpCounty] r WHERE r.[id] = t.[countyId]);
 UPDATE t SET t.[cityId] = NULL FROM [umbracoEngageAnalyticsIpLocation] t WHERE t.[cityId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsIpCity] r WHERE r.[id] = t.[cityId]);
 DELETE t FROM [umbracoEngageAnalyticsLinks] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]);
 UPDATE t SET t.[pageId] = NULL FROM [umbracoEngageAnalyticsLinks] t WHERE t.[pageId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPage] r WHERE r.[id] = t.[pageId]);
+-- Detach devices from operating system versions about to be deleted below, or the device to operating system version foreign key would block the delete.
+UPDATE t SET t.[operatingSystemVersionId] = NULL FROM [umbracoEngageAnalyticsDevice] t WHERE t.[operatingSystemVersionId] IS NOT NULL AND EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsOperatingSystemVersion] v WHERE v.[id] = t.[operatingSystemVersionId] AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsOperatingSystem] r WHERE r.[id] = v.[operatingSystemId]));
 DELETE t FROM [umbracoEngageAnalyticsOperatingSystemVersion] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsOperatingSystem] r WHERE r.[id] = t.[operatingSystemId]);
 UPDATE t SET t.[searchEngineId] = NULL FROM [umbracoEngageAnalyticsPage] t WHERE t.[searchEngineId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsSearchEngine] r WHERE r.[id] = t.[searchEngineId]);
 DELETE t FROM [umbracoEngageAnalyticsPageEvent] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]);
+-- Delete the child rows of pageviews about to be deleted below: until CompleteAlignSchema.sql these foreign keys have no ON DELETE CASCADE and would block the delete.
+DROP TABLE IF EXISTS #pageviewsToDelete;
+SELECT t.[id] INTO #pageviewsToDelete FROM [umbracoEngageAnalyticsPageview] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPage] r WHERE r.[id] = t.[pageId]) OR NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsIpAddress] r WHERE r.[id] = t.[ipAddressId]);
+DELETE t FROM [umbracoEngageAnalyticsGoalCompletion] t WHERE EXISTS (SELECT 1 FROM #pageviewsToDelete r WHERE r.[id] = t.[pageviewId]);
+DELETE t FROM [umbracoEngageAnalyticsLinks] t WHERE EXISTS (SELECT 1 FROM #pageviewsToDelete r WHERE r.[id] = t.[pageviewId]);
+DELETE t FROM [umbracoEngageAnalyticsPageEvent] t WHERE EXISTS (SELECT 1 FROM #pageviewsToDelete r WHERE r.[id] = t.[pageviewId]);
+DELETE t FROM [umbracoEngageAnalyticsPageviewPersonalizationSegment] t WHERE EXISTS (SELECT 1 FROM #pageviewsToDelete r WHERE r.[id] = t.[pageviewId]);
+DELETE t FROM [umbracoEngageAnalyticsScrollDepth] t WHERE EXISTS (SELECT 1 FROM #pageviewsToDelete r WHERE r.[id] = t.[pageviewId]);
+DELETE t FROM [umbracoEngageAnalyticsSearchQuery] t WHERE EXISTS (SELECT 1 FROM #pageviewsToDelete r WHERE r.[id] = t.[pageviewId]);
+DELETE t FROM [umbracoEngageAnalyticsTimeOnPage] t WHERE EXISTS (SELECT 1 FROM #pageviewsToDelete r WHERE r.[id] = t.[pageviewId]);
+DROP TABLE #pageviewsToDelete;
 DELETE t FROM [umbracoEngageAnalyticsPageview] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPage] r WHERE r.[id] = t.[pageId]) OR NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsIpAddress] r WHERE r.[id] = t.[ipAddressId]);
 UPDATE t SET t.[referrerPageId] = NULL FROM [umbracoEngageAnalyticsPageview] t WHERE t.[referrerPageId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPage] r WHERE r.[id] = t.[referrerPageId]);
 UPDATE t SET t.[sessionId] = NULL FROM [umbracoEngageAnalyticsPageview] t WHERE t.[sessionId] IS NOT NULL AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsSession] r WHERE r.[id] = t.[sessionId]);
@@ -38,6 +58,8 @@ DELETE t FROM [umbracoEngageAnalyticsPageviewCleanupQueue] t WHERE NOT EXISTS (S
 DELETE t FROM [umbracoEngageAnalyticsPageviewPersonalizationSegment] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]) OR NOT EXISTS (SELECT 1 FROM [umbracoEngagePersonalizationSegment] r WHERE r.[id] = t.[segmentId]);
 DELETE t FROM [umbracoEngageAnalyticsScrollDepth] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]);
 DELETE t FROM [umbracoEngageAnalyticsSearchQuery] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]);
+-- Detach pageviews from sessions about to be deleted below, or the pageview to session foreign key would block the delete.
+UPDATE t SET t.[sessionId] = NULL FROM [umbracoEngageAnalyticsPageview] t WHERE t.[sessionId] IS NOT NULL AND EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsSession] s WHERE s.[id] = t.[sessionId] AND NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsVisitor] r WHERE r.[id] = s.[visitorId]));
 DELETE t FROM [umbracoEngageAnalyticsSession] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsVisitor] r WHERE r.[id] = t.[visitorId]);
 DELETE t FROM [umbracoEngageAnalyticsTimeOnPage] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]);
 DELETE t FROM [umbracoEngageAnalyticsUmbracoFormsSubmission] t WHERE NOT EXISTS (SELECT 1 FROM [umbracoEngageAnalyticsPageview] r WHERE r.[id] = t.[pageviewId]);
