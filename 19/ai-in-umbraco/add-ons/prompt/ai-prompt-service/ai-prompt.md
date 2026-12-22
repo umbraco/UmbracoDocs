@@ -30,6 +30,7 @@ public sealed class AIPrompt : IAIVersionableEntity
     public IReadOnlyList<string> Tags { get; set; } = [];
     public bool IsActive { get; set; } = true;
     public bool IncludeEntityContext { get; set; } = true;
+    public bool IncludePersonalContext { get; set; }
     public int OptionCount { get; set; } = 1;
     public AIPromptDisplayMode DisplayMode { get; set; } = AIPromptDisplayMode.PropertyAction;
     public AIPromptScope? Scope { get; set; }
@@ -62,6 +63,7 @@ public sealed class AIPrompt : IAIVersionableEntity
 | `Tags`                 | `IReadOnlyList<string>` | Organization tags                                                                  |
 | `IsActive`             | `bool`                  | Whether prompt is available                                                        |
 | `IncludeEntityContext` | `bool`                  | Include entity in system message                                                   |
+| `IncludePersonalContext` | `bool`                | Add the signed-in user's personal context. Defaults to `false`                     |
 | `OptionCount`          | `int`                   | Number of result options to generate (0 = informational, 1 = single, 2+ = options) |
 | `DisplayMode`          | `AIPromptDisplayMode`   | Where the prompt is shown (`PropertyAction` or `TipTapTool`)                       |
 | `Scope`                | `AIPromptScope?`        | Allow/deny rules defining where the prompt runs                                    |

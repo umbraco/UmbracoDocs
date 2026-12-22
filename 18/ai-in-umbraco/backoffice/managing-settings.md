@@ -145,10 +145,54 @@ You may be legally required to tell people when content is AI-generated, for exa
 
 The setting is found in the **Transparency** group on the Settings page.
 
+### Personal Context
+
+{% hint style="info" %}
+The Personal Context switch is available from Umbraco.AI 18.11.0.
+{% endhint %}
+
+Controls whether users can add their own AI Contexts and resources, and whether prompts and agents load them. See [Personal Context](../concepts/personal-context.md).
+
+![The Personal Context and Agent Memory boxes on the AI Settings page](../.gitbook/assets/backoffice-ai-settings-personal-context-memory.png)
+
+| Field                | Description                                                         |
+| -------------------- | ------------------------------------------------------------------- |
+| Personal Context     | A switch. On by default.                                            |
+
+When the switch is off, no prompt or agent loads personal context. Stored contexts and resources are kept, and load again when you turn the switch back on. The change applies from the next run.
+
+The setting is found in the **Personal Context** box, after the **Transparency** box.
+
+### Agent Memory
+
+{% hint style="info" %}
+The Agent Memory settings are available from Umbraco.AI.Agent 18.6.0.
+{% endhint %}
+
+Controls whether agents remember facts between chats. This box is added by the Agent package. If the Agent package isn't installed, the box doesn't show. See [Agent Memory](../add-ons/agent/memory.md).
+
+| Field           | Description                                                                              |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| Agent Memory    | A switch. On by default.                                                                 |
+| Personal Memory | **Allowed**, **Opt-in**, or **Not allowed**. The default is **Allowed**. Disabled while **Agent Memory** is off. |
+
+* **Agent Memory** off: every agent behaves as if its memory mode is **Off**. Stored memories are kept.
+* **Allowed**: agents can remember things about people. Each user can turn it off.
+* **Opt-in**: each user's "About you" memory is off until they turn it on.
+* **Not allowed**: no agent reads or saves "About you" memories for anyone. Stored memories are kept and paused.
+
+Changes apply from the next run on every server. An agent only uses memory when its **Memory** setting isn't **Off**.
+
+{% hint style="info" %}
+
+When a default Decision profile is set, Agent Memory checks each new memory with that profile. The memory text goes to that profile's provider. See [Agent Memory](../add-ons/agent/memory.md#data-protection).
+
+{% endhint %}
+
 ## Configuring Settings
 
 1. Navigate to the **AI** section > **Settings**.
-2. Select the desired profiles via the pickers, and choose an AI Disclosure Notice option.
+2. Select the desired profiles via the pickers, choose an AI Disclosure Notice option, and set the Personal Context and Agent Memory options.
 3. Click **Save**.
 
 ## Settings Precedence

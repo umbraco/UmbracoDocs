@@ -43,6 +43,8 @@ GET /umbraco/ai/management/api/v1/agents/{agentIdOrAlias}
         "allowedToolIds": [],
         "allowedToolScopeIds": ["content-read", "search"],
         "outputSchema": null,
+        "memoryMode": "off",
+        "includePersonalContext": true,
         "userGroupPermissions": {}
     },
     "isActive": true,

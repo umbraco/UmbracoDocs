@@ -42,6 +42,8 @@ PUT /umbraco/ai/management/api/v1/agents/{agentIdOrAlias}
         "instructions": "Updated instructions...",
         "allowedToolIds": [],
         "allowedToolScopeIds": ["content-read", "content-write", "search"],
+        "memoryMode": "off",
+        "includePersonalContext": true,
         "userGroupPermissions": {}
     },
     "isActive": true

@@ -28,6 +28,7 @@ POST /umbraco/ai/management/api/v1/prompts
     "guardrailIds": [],
     "tags": ["seo", "content"],
     "includeEntityContext": true,
+    "includePersonalContext": false,
     "optionCount": 1,
     "displayMode": "PropertyAction",
     "scope": {
@@ -56,6 +57,7 @@ POST /umbraco/ai/management/api/v1/prompts
 | `guardrailIds`         | guid[]   | No       | Guardrails evaluated during execution                                       |
 | `tags`                 | string[] | No       | Organization tags                                                           |
 | `includeEntityContext` | bool     | No       | Include entity in system message (default: `true`)                          |
+| `includePersonalContext` | bool   | No       | Add the user's [personal context](../../../concepts/personal-context.md) (default: `false`) |
 | `optionCount`          | int      | No       | Number of result options: 0 = informational, 1 = single (default), 2+ = options |
 | `displayMode`          | string   | No       | `PropertyAction` (default) or `TipTapTool`                                  |
 | `scope`                | object   | No       | Scope rules (allow/deny) defining where the prompt can run                  |

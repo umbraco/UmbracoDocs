@@ -57,6 +57,42 @@ A project groups related conversations under shared instructions and reusable co
 
 Create a project with **New project** in the sidebar, or via the top-level create menu. Deleting a project detaches its conversations rather than deleting them.
 
+## Memory
+
+{% hint style="info" %}
+Project and shared chat memory are available from Umbraco.AI.Agent.Copilot.Workspace 18.5.0.
+{% endhint %}
+
+Agents with memory turned on save short facts as you chat. See [Agent Memory](../agent/memory.md) for how memory works. Workspace shows two layers of it.
+
+### Project Memory
+
+A project has a **Memory** tab, between **Details** and **Info**. Every chat in the project reads and adds to the project's memory, whether the chat is shared or not.
+
+![The Memory tab of a project, with a held memory and Keep and Discard buttons](../../.gitbook/assets/copilot-workspace-project-memory.png)
+
+* Select the edit icon to change a memory's text or end date.
+* Select the delete icon to remove a memory.
+* A held memory is listed first with a **Held** tag. Hover over the tag to see the reason. Use **Keep** or **Discard**. The badge on the tab counts held memories only.
+* **Keep** fails with an error while the project's memory is full. Delete or edit a memory first.
+
+A project holds up to 50 active memories. Only the project's owner can change them.
+
+### Shared Chat Memory
+
+A chat outside a project that you have shared gets its own memory. It shows in the **Memory** section of the context panel, below **Shared with**. A chat that was never shared doesn't show the section.
+
+![The Memory section in the context panel of a shared chat](../../.gitbook/assets/copilot-workspace-shared-chat-memory.png)
+
+* A chat keeps its own memory after its first share, even when you stop sharing it.
+* The owner can change the chat's memory. A person with an active **Live** share can read it but not change it.
+* A person with a **Snapshot** share, or a share you stopped, doesn't see the section.
+* A person you share a project chat with never sees the project's memory list. They only see the replies.
+
+{% hint style="info" %}
+Replies are shaped by the owner's memory. When you share a chat that has memory, Workspace warns you that the person you share with will see replies shaped by your memory.
+{% endhint %}
+
 ## The Context Panel
 
 While chatting, the context panel on the right shows what's grounding the current conversation. This includes the project's instructions, contexts, and resources (if the conversation belongs to a project), plus anything attached directly to the conversation itself. Collapse it for more chat space, or expand it to review or edit what the agent can see:
