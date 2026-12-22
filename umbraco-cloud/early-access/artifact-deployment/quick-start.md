@@ -147,10 +147,18 @@ You can deploy the same artifact to other environments. Run `umbraco cloud deplo
 
 ## Next steps
 
-To deploy automatically on every change, move these steps into a CI/CD pipeline:
+To deploy automatically on every change, generate a CI/CD pipeline with the Umbraco CLI. The `umbraco cloud pipelines create` command writes a pipeline that builds your website and deploys it to your Cloud environments.
 
-* [How to Deploy using GitHub Actions](deploy-with-github-actions.md)
-* [How to Deploy using Azure Pipelines](deploy-with-azure-pipelines.md)
+The project must be in a Git repository. Set the `--provider` option to `github` or `azure-devops`:
+
+```bash
+umbraco cloud pipelines create --provider github
+```
+
+To set up the generated pipeline, see the article for your CI system:
+
+* [How to Deploy Using GitHub Actions](deploy-with-github-actions.md)
+* [How to Deploy Using Azure Pipelines](deploy-with-azure-pipelines.md)
 
 ## Related articles
 
