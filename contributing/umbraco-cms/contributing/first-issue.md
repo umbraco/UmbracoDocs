@@ -25,7 +25,7 @@ Great question! The short version goes like this:
     Switch to the `main` branch
 4.  **Build**
 
-    Build your fork of Umbraco locally as described in the build documentation: you can [debug with Visual Studio Code](../BUILD.md#debugging-with-vs-code) or [with Visual Studio](../BUILD.md#debugging-with-visual-studio).
+    Build your fork of Umbraco locally as described in the build documentation: you can [debug with Visual Studio Code](build.md#debugging-with-vs-code) or [with Visual Studio](build.md#debugging-with-visual-studio).
 5.  **Branch**
 
     Create a new branch now and name it after the issue you're fixing, we usually follow the format: `temp-12345`. This means it's a temporary branch for the particular issue you're working on, in this case issue number `12345`. Don't commit to `main`, create a new branch first.
@@ -67,7 +67,7 @@ That said, the Umbraco development team likes to follow the hints that ReSharper
 
 **Questions?**
 
-You can get in touch with \[the core contributors team]\[core collabs] in multiple ways; we love open conversations and we are a friendly bunch. No question you have is stupid. Any question you have usually helps out multiple people with the same question. Ask away:
+You can get in touch with [the Core Collaborators team](https://community.umbraco.com/contribute/community-teams/the-core-collaborators/) in multiple ways; we love open conversations and we are a friendly bunch. No question you have is stupid. Any question you have usually helps out multiple people with the same question. Ask away:
 
 * If there's an existing issue on the issue tracker then that's a good place to leave questions and discuss how to start or move forward.
 * If you want to ask questions on some code you've already written you can create a draft pull request, [detailed in a GitHub blog post](https://github.blog/2019-02-14-introducing-draft-pull-requests/).

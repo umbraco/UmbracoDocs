@@ -4,7 +4,7 @@
 
 In order to use Umbraco as a CMS and build your website with it, you should not build it yourself. If you're reading this then you're trying to contribute to Umbraco or you're debugging a complex issue.
 
-* Are you about to [create a pull request for Umbraco](../CONTRIBUTING.md)?
+* Are you about to [create a pull request for Umbraco](README.md)?
 * Are you trying to get to the bottom of a problem in your existing Umbraco installation?
 
 If the answer is yes, read on. Otherwise, make sure to head on over [to the download page](https://our.umbraco.com/download) and start using Umbraco CMS as intended.
@@ -28,7 +28,7 @@ To run Umbraco, initialize the client git submodule:
 
 Did you read ["Are you sure"](build.md#are-you-sure)?
 
-[More details about contributing to Umbraco and how to use the GitHub tooling can be found in our guide to contributing.](../CONTRIBUTING.md)
+[More details about contributing to Umbraco and how to use the GitHub tooling can be found in our guide to contributing.](README.md)
 
 If you want to run a build without debugging, see [Building from source](build.md#building-from-source) below. This runs the build in the same way it is run on our build servers.
 
