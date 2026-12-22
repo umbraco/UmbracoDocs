@@ -165,7 +165,7 @@ Prompts have a display mode that determines how they are presented to editors:
 | Mode               | Value | Description                                         |
 | ------------------ | ----- | --------------------------------------------------- |
 | **Property Action**| `0`   | Appears as an action button on compatible property editors |
-| **TipTap Tool**    | `1`   | Appears as a toolbar button in the rich text editor  |
+| **Rich Text Editor (TipTap)** | `1` | Appears as a toolbar button in the rich text editor |
 
 ### Property Action (Default)
 
@@ -173,7 +173,7 @@ The prompt appears as an action on text-based property editors. When executed, r
 
 Once a response loads, the dialog shows the notice "Responses are AI-generated and may be inaccurate." Whether it appears, and whether editors can dismiss it, is controlled by the [AI Disclosure Notice](../../backoffice/managing-settings.md#ai-disclosure-notice) setting.
 
-### TipTap Tool
+### Rich Text Editor (TipTap)
 
 The prompt appears as a toolbar button in the rich text editor. This mode supports text selection for targeted content transformation. See [Rich Text Editor Integration](#rich-text-editor-integration) above.
 
