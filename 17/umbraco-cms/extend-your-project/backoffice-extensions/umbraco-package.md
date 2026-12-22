@@ -204,6 +204,7 @@ Umbraco leaves these URLs untouched:
 * URLs that already contain a query string. You manage the caching of these yourself.
 * URLs outside `/App_Plugins`, for example absolute URLs to a Content Delivery Network (CDN).
 * Bare module specifiers, for example `@umbraco-cms/backoffice/extension-api`.
+* Import map addresses that end in `/`, for example an entry that maps a whole folder. A folder mapping with a query string is invalid, and browsers block every import under it.
 
 ### Bundle your assets
 
