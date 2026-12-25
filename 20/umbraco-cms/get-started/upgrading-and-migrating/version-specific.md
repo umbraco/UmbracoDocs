@@ -26,6 +26,36 @@ If you upgrade from Umbraco 17, review the Umbraco 18 breaking changes as well a
 
 Take a backup of your database before you upgrade. Once the Umbraco 19 upgrade has started, Umbraco 18 can no longer open the database. Restoring the backup is the only way back.
 
+### Check your content version cleanup setting
+
+{% hint style="warning" %}
+Umbraco 20 enables [content version cleanup](../../develop-with-umbraco/configuration/content-version-cleanup.md) by default. If your site doesn't set `EnableCleanup`, it starts permanently deleting old versions of documents and elements within about an hour of the upgrade. Deleted versions can only be restored from a database backup.
+{% endhint %}
+
+Check the `Umbraco:CMS:Content:ContentVersionCleanupPolicy:EnableCleanup` setting in each environment before you upgrade:
+
+* **Set to `true` or `false`**: nothing changes. Projects created with the `dotnet new umbraco` template since Umbraco 9.1 have it set to `true`.
+* **Not set, and you want to keep all versions**: set it to `false` before you upgrade.
+* **Not set, and you want cleanup**: check that the default rules suit your site. They keep every version for 7 days and the newest version of each day for 90 days.
+
+To keep cleanup off, add this to `appsettings.json`:
+
+{% code title="appsettings.json" %}
+```json
+{
+  "Umbraco": {
+    "CMS": {
+      "Content": {
+        "ContentVersionCleanupPolicy": {
+          "EnableCleanup": false
+        }
+      }
+    }
+  }
+}
+```
+{% endcode %}
+
 ### Resolve obsolete warnings
 
 Umbraco 19 removes around 400 members that were marked as obsolete in earlier versions. Before you upgrade, update to the latest Umbraco 17 or 18 patch release and build your solution. Fix every obsolete warning that mentions removal in Umbraco 19. The warning text names the replacement to use.
@@ -95,6 +125,41 @@ From Umbraco 18, the `EnableMediaRecycleBinProtection` setting defaults to `true
 For details, see the entry on `EnableMediaRecycleBinProtection` in the Umbraco 18 breaking changes.
 
 ## Breaking changes
+
+<details>
+
+<summary>Umbraco 20</summary>
+
+### Content version cleanup is enabled by default
+
+The default of `EnableCleanup` changed from `false` to `true`. Sites that don't set it start deleting old versions after the upgrade. The project template no longer includes the setting.
+
+By default, a run deletes around 50,000 versions. If there are more, the next hourly run continues where it stopped.
+
+For how to keep cleanup off, see [Check your content version cleanup setting](version-specific.md#check-your-content-version-cleanup-setting). See [#25233](https://github.com/umbraco/Umbraco-CMS/pull/25233).
+
+### New rules for content version cleanup
+
+Twelve optional rules replace the two settings that decided which versions to keep. You can set each rule globally or per Document Type, in the backoffice, the configuration, or code. See [Content Version Cleanup](../../develop-with-umbraco/configuration/content-version-cleanup.md).
+
+The default rules keep versions for the same periods as before, and the upgrade moves the values set on Document Types to the new rules. The following changes can affect which versions are deleted, and when:
+
+* **Current versions count**: the current draft, the published version, and versions marked as **Prevent cleanup** now count towards the rules. For example, if the published version is the newest version of a day, no other version of that day is kept by a daily rule.
+* **Oldest version**: a daily rule also keeps the oldest version of an item while it's inside the period.
+* **Schedule**: a full cleanup runs once a day instead of every hour. A version can stay up to a day longer than before.
+
+The following changes can affect your configuration and code:
+
+* **Obsolete settings**: `KeepAllVersionsNewerThanDays` and `KeepLatestVersionPerDayForDays` still work, but will be removed in Umbraco 21. Use `KeepWithin` and `KeepWithinDaily` instead, with a duration such as `P7D` for 7 days. The new settings are used when both are set.
+* **Invalid values**: a number below `-1`, or a duration with weeks, minutes, or seconds, in one of the new settings stops the site from starting. The error message names the setting.
+* **Database**: the `umbracoContentVersionCleanupPolicy` table has been removed. The values are now stored as JSON in the `versionCleanupPolicy` column of `cmsContentType`. Update custom SQL that uses the table.
+* **`HistoryCleanup`**: use the new `Rules` property to read or write the rules of a Document Type. The two old properties only hold whole days, so code that copies them can lose rules.
+* **Custom cleanup policies**: `IContentVersionCleanupPolicy.Apply` is obsolete. Implement `SelectVersionsToDelete` instead, which receives every version of each item. Existing implementations keep working. A class that inherits from `DefaultContentVersionCleanupPolicy` and redeclares `Apply` is no longer called, and must implement `SelectVersionsToDelete`.
+* **Backoffice localization**: the keys `contentTypeEditor_historyCleanupKeepAllVersionsNewerThanDays` and `contentTypeEditor_historyCleanupKeepLatestVersionPerDayForDays` have been removed.
+
+See [#25231](https://github.com/umbraco/Umbraco-CMS/pull/25231).
+
+</details>
 
 <details>
 

@@ -13,9 +13,9 @@ The following snippet will give an overview of the keys and values in the conten
   "CMS": {
     "Content": {
       "ContentVersionCleanupPolicy": {
-        "EnableCleanup": false,
-        "KeepAllVersionsNewerThanDays": 7,
-        "KeepLatestVersionPerDayForDays": 90
+        "EnableCleanup": true,
+        "KeepWithin": "P7D",
+        "KeepWithinDaily": "P90D"
       },
       "AllowedMediaHosts":  [],
       "AllowedUploadedFileExtensions": [],
@@ -211,46 +211,63 @@ This option is enabled by default from Umbraco version 18.
 
 ## Content version cleanup policy
 
-The global settings for the scheduled job which cleans historic content versions. These settings can be overridden per Document Type.
+The global settings for the scheduled job that deletes old content versions. Every rule can be overridden per Document Type.
 
-Current draft and published versions will never be removed, nor will individual content versions which have been marked as "preventCleanup".
-
-See [Content Version Cleanup](content-version-cleanup.md) for more details on overriding configuration and preventing cleanup of specific versions.
+See [Content Version Cleanup](content-version-cleanup.md) for how the rules work, how to override them, and how to prevent cleanup of specific versions.
 
 ```json
 "ContentVersionCleanupPolicy": {
-  "EnableCleanup": false,
-  "KeepAllVersionsNewerThanDays": 7,
-  "KeepLatestVersionPerDayForDays": 90,
-  "MaxVersionsToDeletePerRun": 50000
+  "EnableCleanup": true,
+  "KeepLast": 0,
+  "KeepHourly": 0,
+  "KeepDaily": 0,
+  "KeepWeekly": 0,
+  "KeepMonthly": 0,
+  "KeepYearly": 0,
+  "KeepWithin": "P7D",
+  "KeepWithinHourly": "P0D",
+  "KeepWithinDaily": "P90D",
+  "KeepWithinWeekly": "P0D",
+  "KeepWithinMonthly": "P0D",
+  "KeepWithinYearly": "P0D",
+  "MaxVersionsToDeletePerRun": 50000,
+  "ContentTypes": {}
 }
 ```
 
-If you don't wish to retain any content versions except for the current draft and currently published you can set both of the "keep" settings values to 0. After doing this, the next time the scheduled job runs (hourly) all non-current versions (except those marked "prevent cleanup") will be removed.
+To only keep the current draft, the published version, and versions marked as **Prevent cleanup**, set both `KeepWithin` and `KeepWithinDaily` to `P0D`.
 
 ### Enable cleanup
 
-When `true` a scheduled job will delete historic content versions that are not kept according to the policy every hour.
+When `true`, a scheduled job deletes the versions that no rule keeps. When `false`, no versions are deleted, regardless of the settings of a Document Type.
 
-When `false`, the scheduled job will never delete any content versions regardless of overridden settings for a Document Type.
+This defaults to `true`. Before Umbraco 20, it defaulted to `false` ([more about this change](https://github.com/umbraco/Umbraco-CMS/pull/25233)). See [Upgrade from Umbraco 19](content-version-cleanup.md#upgrade-from-umbraco-19) before you upgrade a site that doesn't set it.
 
-This defaults to `false` when not set in the configuration which will be the case for those upgrading from v9.0.0. However, the dotnet new template will supply an `appsettings.json` with the value set to true for all sites starting from Umbraco 9.1.0.
+### Keep the newest
 
-### Keep all versions newer than days
+`KeepLast`, `KeepHourly`, `KeepDaily`, `KeepWeekly`, `KeepMonthly`, and `KeepYearly` set how many versions or periods to keep. `0` turns the rule off, and `-1` keeps all of them.
 
-All versions that fall in this period will be kept.
+### Keep within
 
-### Keep latest version per day for days
-
-For content versions that fall in this period, the most recent version for each day is kept. All previous versions for that day are removed unless marked as preventCleanup.
-
-This variable is independent of `KeepAllVersionsNewerThanDays`, if both were set to the same value `KeepLatestVersionPerDayForDays` would never apply as `KeepAllVersionsNewerThanDays` is considered first.
+`KeepWithin`, `KeepWithinHourly`, `KeepWithinDaily`, `KeepWithinWeekly`, `KeepWithinMonthly`, and `KeepWithinYearly` set how far back to keep versions, as an ISO 8601 duration of years, months, days, and hours. `P0D` turns the rule off.
 
 ### Maximum versions to delete per run
 
-This setting controls how many content versions are processed in a single cleanup run. When more eligible versions exist than this limit, the remainder will be cleaned up in subsequent hourly runs. This allows large version histories to be cleaned incrementally without overwhelming the database.
+The maximum number of versions to delete in a single run. A run stops after the item that reaches this number, and the next hourly run continues with the following item.
 
-Set to 0 to disable the limit and process all eligible versions in a single run.
+Set to 0 to delete all versions that no rule keeps in a single run.
+
+### Content types
+
+Settings per Document Type, with its alias as the key. See [Set rules for a Document Type](content-version-cleanup.md#set-rules-for-a-document-type).
+
+### Keep all versions newer than days
+
+Obsolete, and will be removed in Umbraco 21. Use `KeepWithin` instead.
+
+### Keep latest version per day for days
+
+Obsolete, and will be removed in Umbraco 21. Use `KeepWithinDaily` instead.
 
 ## Imaging
 

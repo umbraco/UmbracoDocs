@@ -1,93 +1,251 @@
+---
+description: >-
+  Automatically delete old content versions, and set rules for which versions to
+  keep for the whole site or per Document Type.
+---
+
 # Content Version Cleanup
 
-A new version is created whenever you save and publish a content item in Umbraco. This is how you can roll back to a previous version. Each published version stores a record in the database, not only for the version but also for each content item property for that version. In a multi-lingual site, further rows are added for every culture variation. Over time this amount of data can build and swallow up the capacity of your SQL Server and slow the performance of the Umbraco backoffice.
+A new version is created whenever you save or publish a content item in Umbraco. This is how you can roll back to a previous version. Each version is stored in the database, together with the value of every property. In a multilingual site, further rows are added for every culture. Over time this data can fill up your database and slow down the backoffice.
+
+Content version cleanup deletes old versions. You decide which versions to keep with a set of rules, for the whole site or per Document Type.
 
 ## How it works
 
-Content version cleanup runs as a scheduled job every hour. The job only deletes versions when `EnableCleanup` is set to `true`.
+Cleanup is enabled by default. To keep all versions, set `EnableCleanup` to `false`:
 
-{% hint style="info" %}
-`EnableCleanup` defaults to `false` when it is not set in the configuration. Projects created with the `dotnet new umbraco` template set it to `true` in `appsettings.json`.
-{% endhint %}
-
-Each time the job runs, it checks how old each content version is. Two settings divide the version history into three stages:
-
-| Version age | What happens | Controlled by |
-| --- | --- | --- |
-| Up to `KeepAllVersionsNewerThanDays` (default: 7 days) | All versions are kept. | `KeepAllVersionsNewerThanDays` |
-| Between `KeepAllVersionsNewerThanDays` and `KeepLatestVersionPerDayForDays` (default: 7–90 days) | The latest version saved on each day is kept. Earlier versions from that day are deleted. | `KeepLatestVersionPerDayForDays` |
-| Older than `KeepLatestVersionPerDayForDays` (default: 90 days) | All versions are deleted. | `KeepLatestVersionPerDayForDays` |
-
-Both settings count days from the date a version was created. `KeepLatestVersionPerDayForDays` is not added to `KeepAllVersionsNewerThanDays`.
-
-Ages are measured in elapsed time from when the version was saved. For example, a version stays in the "keep all" stage until 7 × 24 hours have passed. When keeping the latest version per day, versions are grouped by calendar day in UTC. On a server in UTC+1, a version saved at 00:30 local time belongs to the previous day.
-
-The following versions are never deleted, regardless of age:
-
-* The current draft version.
-* The currently published version.
-* Versions marked as **Prevent cleanup**. See [Prevent cleanup of important versions](#prevent-cleanup-of-important-versions).
-* All versions of content based on a Document Type set to **Prevent cleanup**. See [Overriding global settings](#overriding-global-settings).
-
-### Example
-
-An editor publishes a page five times on 1 March: at 09:00, 11:00, 13:00, 15:00, and 17:00. The page is published again on 2 March, so none of the 1 March versions is the current or published version. With the default settings:
-
-* On 5 March, all five versions are kept, because they are less than 7 days old.
-* On 10 March, only the 17:00 version is kept. The four earlier versions from 1 March are deleted.
-* On 1 June, the 17:00 version is also deleted, because it is more than 90 days old.
-
-{% hint style="info" %}
-With the default settings, you can roll back to:
-
-* Any version from the last 7 days.
-* The latest version saved on each day in the last 90 days.
-* Any version marked as **Prevent cleanup**.
-
-The **History** box on the **Info** tab works as an audit log. Cleanup does not clear it, so it still lists entries for deleted versions.
-{% endhint %}
-
-The feature can be configured in the `appSettings.json`:
-
+{% code title="appsettings.json" %}
 ```json
 {
   "Umbraco": {
     "CMS": {
       "Content": {
         "ContentVersionCleanupPolicy": {
-          "EnableCleanup": true,
-          "KeepLatestVersionPerDayForDays": 90,
-          "KeepAllVersionsNewerThanDays": 7
+          "EnableCleanup": false
         }
       }
     }
   }
 }
 ```
+{% endcode %}
 
-To change the defaults for the whole site, see [ContentSettings](contentsettings.md#content-version-cleanup-policy). To change them for a single Document Type, see [Overriding global settings](#overriding-global-settings).
+{% hint style="warning" %}
+Upgrading from Umbraco 19 or earlier? Cleanup was disabled there unless `EnableCleanup` was set to `true`. See [Upgrade from Umbraco 19](#upgrade-from-umbraco-19) before you upgrade.
+{% endhint %}
 
-To keep cleanup enabled but protect specific versions, see [Prevent cleanup of important versions](#prevent-cleanup-of-important-versions).
+A scheduled job runs every hour:
 
-Each cleanup run processes up to 50,000 eligible versions by default. Any remaining versions are cleaned up in later runs. To change this limit, see [Maximum versions to delete per run](contentsettings.md#maximum-versions-to-delete-per-run).
+* A full cleanup runs once a day, and the first time the job runs after the site starts. It applies the rules to every document and element.
+* The runs in between only look at content with rules in hours, because no other rule needs to be checked more often.
+
+This means that a version can stay up to a day longer than its rules say. Changing the rules of a Document Type can also take up to a day to have full effect.
+
+The following versions are never deleted:
+
+* The current draft version.
+* The currently published version.
+* Versions marked as **Prevent cleanup**. See [Prevent cleanup of important versions](#prevent-cleanup-of-important-versions).
+* All versions of content based on a Document Type set to **Prevent cleanup**. See [Set rules for a Document Type](#set-rules-for-a-document-type).
 
 Cleanup deletes database rows, but it does not shrink database files or rebuild indexes. Upgraded sites with a long version history may need these tasks. Add them to your regular database maintenance plan if they are not already part of it.
 
-## Overriding global settings
+## Rules
 
-You can override the global settings for a specific Document Type:
+There are two kinds of rules, each available for six periods:
+
+| Period | Keep the newest | Keep within |
+| --- | --- | --- |
+| Every version | `KeepLast` | `KeepWithin` |
+| Hourly | `KeepHourly` | `KeepWithinHourly` |
+| Daily | `KeepDaily` | `KeepWithinDaily` |
+| Weekly | `KeepWeekly` | `KeepWithinWeekly` |
+| Monthly | `KeepMonthly` | `KeepWithinMonthly` |
+| Yearly | `KeepYearly` | `KeepWithinYearly` |
+
+A version is kept when **any** rule keeps it. Adding a rule never causes more versions to be deleted. The rules are applied to each document or element separately.
+
+### Keep the newest
+
+These rules take a number and guarantee a minimum number of versions, whatever their age. `KeepLast: 10` keeps the 10 newest versions. `KeepDaily: 14` keeps the newest version of each of the last 14 days that have a version, even if those days are years ago.
+
+* `0` turns the rule off.
+* `-1` keeps the newest version of every period. For `KeepLast`, it keeps every version.
+
+If an item has fewer periods than the number you set, its oldest version is kept as well.
+
+### Keep within
+
+These rules take a period of time, counted back from the moment the cleanup runs. `KeepWithin: "P7D"` keeps every version from the last 7 days. `KeepWithinDaily: "P90D"` keeps the newest version of each day in the last 90 days.
+
+The period is written as an ISO 8601 duration of years, months, days, and hours:
+
+| Value | Meaning |
+| --- | --- |
+| `P7D` | 7 days |
+| `P1Y6M` | 1 year and 6 months |
+| `PT12H` | 12 hours |
+| `P1DT12H` | 1 day and 12 hours |
+| `P0D` | Turns the rule off |
+
+Weeks, minutes, and seconds are not supported.
+
+Except for `KeepWithin`, these rules also keep the oldest version of an item while it is inside the period.
+
+### Days, weeks, months, and years
+
+Periods are in UTC, and weeks are ISO weeks that start on Monday. On a server in UTC+1, a version saved at 00:30 local time belongs to the previous day.
+
+The current draft, the published version, and versions marked as **Prevent cleanup** count towards the rules like any other version.
+
+### Default rules
+
+Without any configuration, two rules are active:
+
+* `KeepWithin` is 7 days, so every version from the last 7 days is kept.
+* `KeepWithinDaily` is 90 days, so the newest version of each day in the last 90 days is kept.
+
+#### Example
+
+A page was created on 1 February. An editor publishes it five times on 1 March: at 09:00, 11:00, 13:00, 15:00, and 17:00. The page is published again on 2 March, so none of the 1 March versions is the current or published version. With the default rules:
+
+* On 5 March, all five versions are kept, because they are less than 7 days old.
+* On 10 March, only the 17:00 version is kept. The four earlier versions from 1 March are deleted.
+* On 1 June, the 17:00 version is also deleted, because it is more than 90 days old.
+
+With `KeepLast: 10` added, all of these versions are kept until the page has 10 newer ones.
+
+{% hint style="info" %}
+The **History** box on the **Info** tab works as an audit log. Cleanup does not clear it, so it still lists entries for deleted versions.
+{% endhint %}
+
+## Set rules for the whole site
+
+Set the global rules in `appsettings.json`:
+
+{% code title="appsettings.json" %}
+```json
+{
+  "Umbraco": {
+    "CMS": {
+      "Content": {
+        "ContentVersionCleanupPolicy": {
+          "KeepLast": 10,
+          "KeepWithin": "P7D",
+          "KeepWithinDaily": "P90D",
+          "KeepWithinMonthly": "P1Y"
+        }
+      }
+    }
+  }
+}
+```
+{% endcode %}
+
+See [ContentSettings](contentsettings.md#content-version-cleanup-policy) for all settings, including the maximum number of versions to delete per run.
+
+An invalid value, such as `-2` or `P2W`, stops the site from starting. The error message names the setting.
+
+## Set rules for a Document Type
+
+Every rule can be overridden for a Document Type. Each rule is looked up separately, and the last of these that sets it is used:
+
+1. The global rules.
+2. The rules set on the Document Type in the backoffice.
+3. The `ContentTypes` section in the configuration.
+4. Rules set in code.
+
+### In the backoffice
 
 1. Go to the **Settings** section.
 2. Open the Document Type.
 3. Go to the **Settings** workspace view.
 4. In the **History cleanup** group, do one of the following:
     * Turn on **Prevent cleanup** to keep all versions of content based on this Document Type.
-    * Enter values in **Keep all versions newer than days** and **Keep latest version per day for days**. Leave a field empty to use the global setting.
+    * Expand a period and change **Keep the newest** or **Keep within**. Select **Inherit** to use the global rule, **Off** to turn the rule off, or **Custom** to enter a value.
 5. Click **Save**.
 
-<figure><img src="../../.gitbook/assets/prevent-cleanup.png" alt="Content Version Cleanup - Document Type overrides"><figcaption><p>Content Version Cleanup - Document Type overrides</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/content-version-cleanup-document-type.png" alt="History cleanup rules of a Document Type, with a row per period"><figcaption><p>History cleanup rules of a Document Type</p></figcaption></figure>
+
+Rules marked **Set in configuration** come from the configuration or code, and can't be changed in the backoffice.
 
 For Element Types, the **History cleanup** settings are only available when **Allow in Library** is turned on in the **Structure** view. The settings then apply to Elements in the **Library** section.
+
+### In the configuration
+
+Add the alias of the Document Type to `ContentTypes`:
+
+{% code title="appsettings.json" %}
+```json
+"ContentVersionCleanupPolicy": {
+  "ContentTypes": {
+    "article": {
+      "PreventCleanup": false,
+      "KeepWithinDaily": "P1Y",
+      "KeepYearly": -1
+    },
+    "legalNotice": {
+      "PreventCleanup": true
+    }
+  }
+}
+```
+{% endcode %}
+
+Setting `PreventCleanup` to `false` stops editors from preventing cleanup for that Document Type in the backoffice.
+
+To keep every version by default and only clean up specific Document Types, set `KeepLast` to `-1` globally and override it:
+
+{% code title="appsettings.json" %}
+```json
+"ContentVersionCleanupPolicy": {
+  "KeepLast": -1,
+  "ContentTypes": {
+    "article": {
+      "KeepLast": 10
+    }
+  }
+}
+```
+{% endcode %}
+
+### In code
+
+The settings of a Document Type are named options, with its alias as the name:
+
+{% code title="VersionCleanupComposer.cs" %}
+```csharp
+using Microsoft.Extensions.DependencyInjection;
+using Umbraco.Cms.Core.Composing;
+using Umbraco.Cms.Core.Configuration.Models;
+using Umbraco.Cms.Core.DependencyInjection;
+using Umbraco.Cms.Core.Models;
+
+namespace MySite;
+
+public class VersionCleanupComposer : IComposer
+{
+    public void Compose(IUmbracoBuilder builder)
+        => builder.Services.Configure<ContentTypeVersionCleanupPolicySettings>("article", settings =>
+        {
+            settings.PreventCleanup = false;
+            settings.KeepLast = 10;
+            settings.KeepWithinDaily = new CalendarDuration(years: 1, months: 6);
+        });
+}
+```
+{% endcode %}
+
+Two methods set every rule at once, so that none of them can be changed in the backoffice:
+
+* `CopyFrom` uses the global rules.
+* `KeepNone` turns every rule off.
+
+To use different values for some rules, set them after calling one of these methods.
+
+{% hint style="info" %}
+To read the settings of a Document Type in your own code, use `IOptionsFactory<ContentTypeVersionCleanupPolicySettings>`. `IOptionsMonitor` and `IOptionsSnapshot` cache the settings, so they can miss changes made in the backoffice.
+{% endhint %}
 
 ## Prevent cleanup of important versions
 
@@ -109,3 +267,15 @@ To allow cleanup of a version again, click **Enable cleanup** next to it.
 {% hint style="info" %}
 The **Rollback** option is only available to users with the **Rollback** permission.
 {% endhint %}
+
+## Upgrade from Umbraco 19
+
+{% hint style="warning" %}
+Cleanup is [enabled by default from Umbraco 20](https://github.com/umbraco/Umbraco-CMS/pull/25233). If your site doesn't set `EnableCleanup`, it starts permanently deleting old versions of documents and elements within about an hour of the upgrade. Deleted versions can only be restored from a database backup.
+
+To keep cleanup off, set `EnableCleanup` to `false` before you upgrade. Sites that already set `EnableCleanup`, to either value, are not affected.
+{% endhint %}
+
+* Rules set on Document Types in the backoffice are moved to the new rules automatically.
+* `KeepAllVersionsNewerThanDays` and `KeepLatestVersionPerDayForDays` still work, but are obsolete and will be removed in Umbraco 21. Replace them with `KeepWithin` and `KeepWithinDaily`. For example, `"KeepAllVersionsNewerThanDays": 7` becomes `"KeepWithin": "P7D"`. If both are set, the new setting is used.
+* Days are kept per calendar day in UTC, and the current draft and published versions now count towards the rules.
