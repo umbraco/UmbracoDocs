@@ -154,7 +154,7 @@ The following changes can affect your configuration and code:
 * **Invalid values**: a number below `-1`, or a duration with weeks, minutes, or seconds, in one of the new settings stops the site from starting. The error message names the setting.
 * **Database**: the `umbracoContentVersionCleanupPolicy` table has been removed. The values are now stored as JSON in the `versionCleanupPolicy` column of `cmsContentType`. Update custom SQL that uses the table.
 * **`HistoryCleanup`**: use the new `Rules` property to read or write the rules of a Document Type. The two old properties only hold whole days, so code that copies them can lose rules.
-* **Custom cleanup policies**: `IContentVersionCleanupPolicy.Apply` is obsolete. Implement `SelectVersionsToDelete` instead, which receives every version of each item. Existing implementations keep working. A class that inherits from `DefaultContentVersionCleanupPolicy` and redeclares `Apply` is no longer called, and must implement `SelectVersionsToDelete`.
+* **Custom cleanup policies**: `IContentVersionCleanupPolicy.Apply` is obsolete. Implement `SelectVersionsToDelete` instead, which receives every version of each item. Existing implementations keep working. If a class inherits from `DefaultContentVersionCleanupPolicy` and declares its own `Apply` method, that method is no longer called. Move its logic to `SelectVersionsToDelete`.
 * **Backoffice localization**: the keys `contentTypeEditor_historyCleanupKeepAllVersionsNewerThanDays` and `contentTypeEditor_historyCleanupKeepLatestVersionPerDayForDays` have been removed.
 
 See [#25231](https://github.com/umbraco/Umbraco-CMS/pull/25231).
@@ -844,7 +844,7 @@ Add the package if any of the following apply:
    * By explicitly selecting `InMemoryAuto`.
    * By starting a new project with the default `--models-mode` (which is `InMemoryAuto`, adding the package automatically).
 2. You rely on Razor runtime compilation to edit templates via the backoffice.
-3. You use the RoslynCompiler class (you'll also need to update your namespace usings).
+3. You use the RoslynCompiler class (you'll also need to update your `using` directives).
 
 {% hint style="info" %}
 The choice to include `Umbraco.Cms.DevelopmentMode.Backoffice` depends on how you work with models and templates. It is not based in the hosting environment, and using it enables Razor runtime compilation and disables Hot Reload.
@@ -1257,7 +1257,7 @@ More details and code examples can be found in the [Two-Factor Authentication](.
 
 * **External Login Providers require a client registration**
 
-The C# models for External Login Providers have changed and no longer hold configuration options for the “Sign in with XYZ” button. To show a button in the Backoffice to sign in with an external provider, you need to register this through the extension type called [`authProvider`](https://docs.umbraco.com/umbraco-cms/customizing/umbraco-package#extensions) :
+The C# models for External Login Providers have changed and no longer hold configuration options for the “Sign in with” button. To show a button in the Backoffice to sign in with an external provider, you need to register this through the extension type called [`authProvider`](https://docs.umbraco.com/umbraco-cms/customizing/umbraco-package#extensions) :
 
 ```typescript
    {
@@ -1306,7 +1306,7 @@ The deprecated version, `Microsoft.Data.SQlite`, has been removed and will requi
 
 * **Webhook payload property casing has changed**
 
-Following changes to serialization, property names in the payload now use camelCase instead of PascalCase. For example, the 'CreateDate' property is now 'createDate'.
+Following changes to serialization, property names in the payload now use `camelCase` instead of `PascalCase`. For example, the 'CreateDate' property is now 'createDate'.
 
 **In-depth and further breaking changes for Umbraco 14 can be found on the** [**CMS GitHub**](https://github.com/umbraco/Umbraco-CMS/pulls?q=is%3Apr+base%3Av14%2Fdev+label%3Acategory%2Fbreaking) **repository and on** [**Our Website**](https://our.umbraco.com/download/releases/1400)**.**
 
