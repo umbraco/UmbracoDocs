@@ -263,4 +263,4 @@ Webhook settings are configured in `appsettings.*.json` under `Umbraco::CMS`:
 
 ## Testing Webhooks
 
-Use [Beeceptor](https://beeceptor.com/) or [RequestBin](https://pipedream.com/requestbin) to test the event trigger integrations before deploying them to production.
+Use [Beeceptor](https://beeceptor.com/) or RequestBin to test the event trigger integrations before deploying them to production.

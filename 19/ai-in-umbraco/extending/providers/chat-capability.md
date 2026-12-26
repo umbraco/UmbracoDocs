@@ -66,6 +66,39 @@ public class MyChatCapability : AIChatCapabilityBase<MyProviderSettings>
 
 {% endcode %}
 
+## Declaring PDF Support
+
+{% hint style="info" %}
+Declaring PDF support is available from Umbraco.AI 19.2.0.
+{% endhint %}
+
+A user can attach a PDF in chat. Umbraco.AI sends the PDF to the model as a file when the model reads PDFs. Otherwise, it sends the text of the PDF.
+
+Declare which models read PDFs by overriding `GetInputSupport` on your capability. Return an `AIModelInputSupport` with `Pdf` set.
+
+{% code title="MyChatCapability.cs" %}
+
+```csharp
+using Umbraco.AI.Core.Models;
+
+public override AIModelInputSupport GetInputSupport(string modelId)
+    => new() { Pdf = modelId.StartsWith("my-vision-", StringComparison.Ordinal) };
+```
+
+{% endcode %}
+
+The `Pdf` value has three states:
+
+| Value   | Meaning                                              | Result in chat                 |
+| ------- | ---------------------------------------------------- | ------------------------------ |
+| `true`  | The model reads PDFs                                 | The PDF goes to the model      |
+| `false` | The model does not read PDFs                         | The text of the PDF goes       |
+| `null`  | The capability does not say (the default)            | The text of the PDF goes       |
+
+Umbraco.AI projects the declaration into the model's metadata as `input.pdf` (`AIModelMetadataKeys.InputPdf`). The method must be cheap, local and synchronous. It runs on every request, so it can't depend on the model list.
+
+Extracted PDF text in chat is cut at 100,000 characters. A PDF with no text layer sends `[File: <name>]` and the line "No text could be read from this PDF."
+
 ## Implementing IChatClient
 
 The `IChatClient` interface from Microsoft.Extensions.AI:

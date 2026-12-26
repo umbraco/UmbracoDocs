@@ -38,7 +38,7 @@ dotnet add package Umbraco.Workflow.DataGenerator
 dotnet run
 ```
 
-When the application restarts, it will automatically install [The Starter Kit](https://docs.umbraco.com/umbraco-cms/tutorials/starter-kit).
+When the application restarts, it will automatically install <a href="https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/tutorials/starter-kit" target="_blank">The Starter Kit</a>.
 
 ## Getting started
 

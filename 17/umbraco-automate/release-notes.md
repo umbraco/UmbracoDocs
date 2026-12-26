@@ -14,6 +14,16 @@ If there are any breaking changes or other issues to be aware of when upgrading,
 
 This section contains the release notes for Umbraco Automate 17, including all changes for this version.
 
+### [17.6.1](https://github.com/umbraco/Umbraco.Automate/compare/Umbraco.Automate@17.6.0...Umbraco.Automate@17.6.1) (December 8th 2026)
+
+{% hint style="warning" %}
+
+**Webhook triggers leave out credential and session headers.** `${ trigger.headers }` no longer includes the `Cookie`, `Authorization`, or `Proxy-Authorization` headers. A migration removes them from runs that are already stored, and replaying a run doesn't bring them back. Steps that read one of these headers get no value. For more information, see [Triggers](concepts/triggers.md).
+
+{% endhint %}
+
+* Security: Fix the security advisory [GHSA-h5wx-7wvq-v3jm](https://github.com/umbraco/Umbraco.Automate/security/advisories/GHSA-h5wx-7wvq-v3jm), insufficiently protected credentials in the Webhook trigger.
+
 ### [17.6.0](https://github.com/umbraco/Umbraco.Automate/compare/Umbraco.Automate@17.5.1...Umbraco.Automate@17.6.0) (November 10th 2026)
 
 {% hint style="warning" %}

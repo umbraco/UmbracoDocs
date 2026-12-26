@@ -38,6 +38,7 @@ GET /umbraco/ai/management/api/v1/prompts/{idOrAlias}
     "tags": ["seo", "content"],
     "isActive": true,
     "includeEntityContext": true,
+    "includePersonalContext": false,
     "optionCount": 1,
     "displayMode": "PropertyAction",
     "scope": {

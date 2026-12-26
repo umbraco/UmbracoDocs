@@ -19,7 +19,7 @@ When the agent declares a structured-output schema, each output field is exposed
 
 | Setting          | Description |
 | ---------------- | ----------- |
-| Agent            | The agent to run. Only agents scoped to the **Automations** surface are listed. |
+| Agent            | The agent to run. Only agents scoped to the **Automations** surface, and that the service account of the workspace can use, are listed. See [Agent access](#agent-access). |
 | Message          | The message sent to the agent. Supports bindings. |
 | Attachments      | Optional media to send with the message. Supports bindings. See [Attachments](#attachments). |
 | Tool permissions | Whether the agent can make changes. See [Tool permissions](#tool-permissions). |
@@ -59,6 +59,25 @@ The agent's tools act as the service account of the automation's workspace. They
 
 Start nodes and permissions are checked on top of the section. For example, the agent can't read or change content outside the account's content start nodes. When the account lacks access, the tool tells the agent so and doesn't return or change the item. Search results the account can't see are left out.
 
+### Agent access
+
+{% hint style="info" %}
+Checking agent access for the service account is available from Umbraco.AI.Automate 17.3.0.
+{% endhint %}
+
+In Umbraco.AI, an agent can be limited to chosen user groups. An automation runs the agent as the service account of its workspace, so that account must be in one of those groups. The groups of the person who builds the automation don't count.
+
+- The **Agent** picker only lists agents the service account can use.
+- Publishing fails when a **Run AI Agent** step uses an agent the service account can't use. The error names the step and the agent.
+- If the agent's groups change after publishing, the step fails at run time. The run shows the reason: `The workspace's service account can't use agent '<alias>'. Add one of its user groups to the agent, or pick another agent.`
+- If the workspace has no service account, the step fails and the agent doesn't run.
+
+<figure><img src="../../.gitbook/assets/run-ai-agent-picker-access.png" alt="The Select Agent panel of the Run AI Agent action, listing only Legal Specialist, the agent the service account of the workspace can use."><figcaption><p>The Agent picker lists only the agents the service account can use.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/run-ai-agent-publish-access-error.png" alt="The publish error shown when a Run AI Agent step uses an agent the service account of the workspace can't use."><figcaption><p>Publishing an automation with an agent the service account can't use.</p></figcaption></figure>
+
+An agent with no user groups chosen can be used by any service account. See [Limiting an Agent to User Groups](https://docs.umbraco.com/ai-in-umbraco/add-ons/agent/permissions#limiting-an-agent-to-user-groups) in the Umbraco.AI documentation.
+
 ## Transcribe Audio
 
 Alias: `umbracoAI.transcribeAudio`. Transcribe an audio file using Umbraco.AI's speech-to-text capability. The Umbraco.AI profile used by the action must use a provider that supports speech-to-text.
@@ -80,9 +99,29 @@ The three single-question actions share these settings:
 | --- | --- | --- |
 | **Instructions** | Yes | What to decide. Supports [bindings](../../concepts/bindings.md). |
 | **Context** | No | The content to judge against the instructions, such as a content item's text. Supports bindings. |
+| **Images** | No | Images to send with the question. Supports bindings. See [Images](#images). |
 | **Profile** | No | The Umbraco.AI Decision profile to use. Leave empty to use the default Decision profile. |
 
 A step fails with a validation error when the settings are invalid or no Decision profile can be resolved. Provider errors, such as an invalid API key, fail the step with the provider's message. A step set to **Retry** stops the run without retrying when the API key is rejected or the request is invalid. Rate limits and network errors are retried.
+
+### Images
+
+All four Decision actions have an optional **Images** setting. Use it to ask about a picture, for example whether a photo shows a person. Enter one or more media references, separated by commas or new lines. Each reference can be:
+
+- A media key (GUID).
+- A media UDI, such as `umb://media/…`.
+- A media picker value, for example bound from a trigger or an earlier step.
+
+Every reference must be an image. If a reference is not valid, does not exist, or is not an image, the step fails with a validation error. The provider is not called. Access to each media item is checked with the service account of the automation's workspace. The step fails when that account cannot read the item. A step can include up to 10 images, with a combined size of 20 MB. More than that fails the step with a validation error.
+
+The Decision profile must use a provider that takes images, such as OpenAI. A provider that does not, such as TypeSafe AI, fails the step with the provider's message.
+
+### Unanswered Questions
+
+The model can decline to answer a question, for example because it refuses. This is not the same as a "no" or a low score.
+
+- **Ask Yes/No**, **Ask Pick-One**, and **Ask Score** fail the step with a validation error that names the question and the reason.
+- **Ask Questions** outputs `answered: false` for each unanswered question, with empty values for its other fields. The step still succeeds while at least one question was answered. It fails with a validation error when the model answers none of the questions.
 
 ### Ask Yes/No
 
@@ -141,6 +180,7 @@ Alias: `umbracoAI.askDecisions`. Ask multiple questions about the same content i
 | --- | --- | --- |
 | **Questions** | Yes | The questions to ask. Between 1 and 20. |
 | **Context** | No | The content every question is judged against. Supports bindings. |
+| **Images** | No | Images that every question is judged against. Supports bindings. See [Images](#images). |
 | **Profile** | No | The Umbraco.AI Decision profile to use. Leave empty to use the default Decision profile. |
 
 To add a question, select **Add question** and pick a kind: **Yes/no**, **Pick-one**, or **Score**. Then fill in the question and save it. Select a question in the list to edit it, or remove it from the list.
@@ -158,15 +198,17 @@ Each question has:
 
 The fields inside a question do not support bindings. Use **Context** to pass content from earlier steps. If you need to bind the question text itself, use one of the single-question actions instead.
 
-The output has one entry per question, named by its alias. Each entry has the same fields as the matching single-question action:
+The output has one entry per question, named by its alias. Each entry has the fields of the matching single-question action, plus `answered`:
 
 | Question kind | Output fields |
 | --- | --- |
-| Yes/no | `answer`, `probability` |
-| Pick-one | `choice`, `confidence` |
-| Score | `score`, `level`, `confidence` |
+| Yes/no | `answered`, `answer`, `probability` |
+| Pick-one | `answered`, `choice`, `confidence` |
+| Score | `answered`, `score`, `level`, `confidence` |
 
-For example, a yes/no question with the alias `spam` produces `spam.answer` and `spam.probability`. The binding picker lists each alias and its fields once the questions are configured.
+`answered` is `true` when the model answered the question. It is `false` when the model did not, and the other fields are then empty. See [Unanswered Questions](#unanswered-questions).
+
+For example, a yes/no question with the alias `spam` produces `spam.answered`, `spam.answer`, and `spam.probability`. The binding picker lists each alias and its fields once the questions are configured.
 
 A missing, duplicated, or invalid alias, or any invalid question, fails the step with a validation error before any provider is called.
 
@@ -175,7 +217,7 @@ A missing, duplicated, or invalid alias, or any invalid question, fails the step
 | Setting | Supports bindings |
 | --- | --- |
 | **Instructions** (single-question actions) | Yes |
-| **Context** (all four actions) | Yes |
+| **Context**, **Images** (all four actions) | Yes |
 | **True criteria**, **False criteria** (Ask Yes/No) | Yes |
 | **Threshold**, **Options**, **Levels**, **Profile** | No |
 | **Questions** (Ask Questions), including every field inside a question | No |

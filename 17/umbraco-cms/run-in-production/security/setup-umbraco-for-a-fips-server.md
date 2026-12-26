@@ -8,13 +8,13 @@ FIPS should only be added for compliance. It is **not** a recommended approach f
 
 ## What is FIPS?
 
-The Federal Information Processing Standard (FIPS) Publication 140-2, ([FIPS PUB 140-2][1]), is a U.S. government computer security standard used to define approved cryptographic modules. The FIPS 140 standard also sets forth requirements for key generation and for key management.
+The Federal Information Processing Standard (FIPS) Publication 140-2, (FIPS PUB 140-2), is a U.S. government computer security standard used to define approved cryptographic modules. The FIPS 140 standard also sets forth requirements for key generation and for key management.
 
 Microsoft Windows has a "FIPS mode" of operation where it detects the cryptographic algorithms used by software running on it and will throw exceptions if it detects the use of non-FIPS compliant algorithms. Using MD5 hashing is generally the biggest culprit of issues running on FIPS enabled servers.
 
 ## How can I test my site with FIPS enabled?
 
-FIPS can be enabled through your Local Group Policy, Registry Setting, or Network Adapter setting. For more information about how to enable FIPS mode on Windows see this tutorial: [How-to Enable FIPS on Windows][2]
+FIPS can be enabled through your Local Group Policy, Registry Setting, or Network Adapter setting. For more information about how to enable FIPS mode on Windows see this tutorial: [How-to Enable FIPS on Windows](https://www.howtogeek.com/245859/why-you-shouldnt-enable-fips-compliant-encryption-on-windows/)
 
 ## What version of Umbraco is FIPS compliant?
 
@@ -26,10 +26,6 @@ Since Umbraco 9, the dependency to Lucene.NET is updated to version 4+. Thereby 
 
 ## FAQ
 
-__Can I install Umbraco directly on a version of Windows with FIPS mode enabled?__
+**Can I install Umbraco directly on a version of Windows with FIPS mode enabled?**
 
 Installing to the FIPS server may not work. It's best to deploy an existing known working version to the FIPS server.
-
-[1]:https://csrc.nist.gov/publications/PubsFIPS.html#140-2
-[2]:https://www.howtogeek.com/245859/why-you-shouldnt-enable-fips-compliant-encryption-on-windows/
-[3]:../../fundamentals/setup/upgrading/

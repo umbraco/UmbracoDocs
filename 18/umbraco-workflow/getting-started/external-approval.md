@@ -24,7 +24,7 @@ When External approval is enabled for a group, the notification email includes a
 
 * Signs the recipient in as the user the link was generated for, without a Backoffice login.
 * Shows a preview of the content change, alongside the task detail (workflow stage, comments, and any attachment).
-* Lets the recipient switch between configured preview environments and device sizes.
+* Lets the recipient switch between configured preview environments, segments, and device sizes.
 * Presents **Approve** and **Reject** actions that call the same API used by the Backoffice.
 
 The link is only included for a recipient when all of the following are true:
@@ -66,6 +66,7 @@ The link and the reply address both act as a bearer credential for the duration 
 | `EditUrl`                       | -              | Required for both channels. If not set, no workflow notification email is generated at all, so no approval link or reply address is delivered.                                                     |
 | `SendNotifications`             | -              | Must be `true`. If workflow notification emails are disabled, no approval links or reply addresses are ever sent.                                                                                    |
 | `ExternalApprovalTokenExpiry`   | `2.00:00:00` (48 hours) | A `TimeSpan` controlling how long an external approval link or a reply-approval token remains valid after it is generated, for both channels.                                              |
+| `ExternalApprovalPreviewUrlProviderAlias` | - | The alias of a URL provider used to preview the content on the approval page. Refer to [Content preview](#content-preview) for details. |
 
 `SiteUrl`, `EditUrl`, and `SendNotifications` are configured from the Workflow settings dashboard, or via `SettingsCustomization` in `appsettings.json` - see [Configuration](configuration.md). `ExternalApprovalTokenExpiry` is set directly under `Umbraco:Workflow` in `appsettings.json`:
 
@@ -84,6 +85,88 @@ The CMS must also be able to send email (SMTP server, pickup directory, or a cus
 {% hint style="info" %}
 Approval tokens are protected using the ASP.NET Data Protection key ring. In a load-balanced environment confirm the key ring is persisted and shared between servers. Otherwise, a link generated on one server is rejected as invalid by another and every outstanding link breaks on the next deployment.
 {% endhint %}
+
+### Content preview
+
+{% hint style="info" %}
+The `ExternalApprovalPreviewUrlProviderAlias` setting is available from Umbraco Workflow 18.3.3.
+{% endhint %}
+
+By default, the approval page previews the content from the Umbraco site. On a headless site, Umbraco does not render the content, so the default preview shows a "Page Not Found" message.
+
+To preview the content from another site, set `ExternalApprovalPreviewUrlProviderAlias` to the alias of a URL provider. The approval page then shows the preview URL returned by that provider.
+
+```json
+{
+  "Umbraco": {
+    "Workflow": {
+      "ExternalApprovalPreviewUrlProviderAlias": "myPreviewUrlProvider"
+    }
+  }
+}
+```
+
+The URL provider must return an external preview URL from `GetPreviewUrlAsync`, with `IsExternal` set to `true`. Workflow resolves the URL on the server, so the provider can add an access token for the preview site to the URL.
+
+Workflow shows the default preview and logs a warning in the following cases:
+
+* No URL provider has the configured alias.
+* The URL provider returns no preview URL for the content.
+* The URL provider returns a preview URL that is not external.
+
+The preview site must allow the Umbraco site to embed the preview in a frame. Check the `X-Frame-Options` and `Content-Security-Policy` response headers of the preview site.
+
+Learn how to create a URL provider that returns a preview URL in the [Additional preview environments support](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/headless-and-apis/content-delivery-api/additional-preview-environments-support) article.
+
+#### Identifying the reviewer
+
+The reviewer has no Backoffice session, so a URL provider cannot get the reviewer from the Backoffice security accessor. Workflow instead adds the validated details of the approval link to `HttpContext.Items` before it calls the URL provider. Use them when the preview URL must be tied to a person, for example, to issue a preview access token for the reviewer.
+
+| Key                                             | Type   | Description                                              |
+| ----------------------------------------------- | ------ | -------------------------------------------------------- |
+| `Umbraco.Workflow.ExternalApproval.UserKey`     | `Guid` | The key of the user the approval link was generated for. |
+| `Umbraco.Workflow.ExternalApproval.InstanceKey` | `Guid` | The key of the workflow instance.                        |
+| `Umbraco.Workflow.ExternalApproval.TaskId`      | `int`  | The ID of the workflow task.                             |
+| `Umbraco.Workflow.ExternalApproval.GroupKey`    | `Guid` | The key of the approval group the task is assigned to.   |
+
+The keys are strings and the values are simple types, so a package can read them without referencing Workflow. A package that references Workflow can use the constants on `Umbraco.Workflow.Core.ExternalApproval.ExternalApprovalRequestItems` instead.
+
+URL providers are registered as singletons, so read the values through `IHttpContextAccessor`:
+
+```csharp
+public class MyPreviewUrlProvider : IUrlProvider
+{
+    private const string ReviewerKey = "Umbraco.Workflow.ExternalApproval.UserKey";
+
+    private readonly IHttpContextAccessor _httpContextAccessor;
+
+    public MyPreviewUrlProvider(IHttpContextAccessor httpContextAccessor)
+        => _httpContextAccessor = httpContextAccessor;
+
+    public string Alias => "myPreviewUrlProvider";
+
+    public Task<UrlInfo?> GetPreviewUrlAsync(IContent content, string? culture, string? segment)
+    {
+        // Only set when the request comes from a valid external approval link.
+        Guid? reviewerKey = _httpContextAccessor.HttpContext?.Items[ReviewerKey] as Guid?;
+
+        // Build the preview URL, issuing the access token for the reviewer when there is one.
+        ...
+    }
+
+    // Other IUrlProvider members omitted.
+}
+```
+
+The values are only set when the approval link is valid. They are not set on Backoffice requests, where the same URL provider serves the **Preview** button. Fall back to the current Backoffice user when the keys are missing.
+
+#### Preview environments and segments
+
+The approval page lists a preview environment for each `previewOption` workspace action menu item declared in an `umbraco-package.json` file. An environment is listed only when the URL provider for that option returns an external preview URL for the content. Selecting an environment shows that preview in the approval page.
+
+Preview options registered from JavaScript, instead of in an `umbraco-package.json` file, are not listed.
+
+The segment selector lists the segments that the content has values for, in the culture of the workflow.
 
 ### Email reply approval
 

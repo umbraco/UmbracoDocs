@@ -11,12 +11,6 @@ This article lists the changes to know about when you upgrade Umbraco.AI and its
 
 Umbraco.AI 19 runs on Umbraco CMS 19 and .NET 11. Upgrade every Umbraco.AI package to 19 at the same time as the CMS. Umbraco.AI packages share the major version of the CMS they run on.
 
-{% hint style="info" %}
-
-Version 19 is a release candidate (`19.0.0-rc.1`). To install it, pass the version to `dotnet add package`, for example `dotnet add package Umbraco.AI --version 19.0.0-rc.1`. You can also add the `--prerelease` option.
-
-{% endhint %}
-
 ### Packages that need other Umbraco products
 
 Some add-ons also need version 19 of another Umbraco product. Upgrade that product at the same time:
@@ -72,6 +66,29 @@ For more information, see the [IAIChatService](../reference/services/ai-chat-ser
 
 `AISerializedProperty` is also removed. It was obsolete and unused. Entity data lives in `AISerializedEntity.Data`.
 
+### Knowledge sets are assigned per agent and prompt
+
+Installed knowledge sets no longer reach every request. A knowledge set reaches an agent or a prompt only when it's assigned to it. You can also pass it as an override when the agent or prompt runs.
+
+When you upgrade, Umbraco.AI assigns every installed knowledge set once to the existing standard agents and prompts that have none. Orchestrated agents, and agents and prompts you create after the upgrade, aren't changed.
+
+Plain chat requests, orchestrated agents, and inline agents built without `WithKnowledgeSets(...)` no longer get knowledge set content.
+
+To assign knowledge sets:
+
+* In the backoffice, use the **Knowledge** field on a standard agent, prompt, test, or test variation. The field only shows when at least one knowledge set is installed.
+* In code, set `KnowledgeSetIds` on `AIStandardAgentConfig` or `AIPrompt`.
+* For one run, set `KnowledgeSetIdsOverride` on `AIAgentExecutionOptions` or `AIPromptExecutionOptions`.
+* On an inline agent, call `WithKnowledgeSets(...)` on the builder.
+
+For more information, see the [Knowledge Sets](../extending/knowledge-sets.md) article.
+
+### Test run overrides
+
+`IAITestService` has new `RunTestAsync`, `RunTestBatchAsync`, and `RunTestsByTagsAsync` overloads that take an `AITestRunOverrides` record. The record holds the profile, context, guardrail, and knowledge set overrides for the run. Use `AITestRunOverrides.None` to run without overrides.
+
+The overloads that take each override as a separate parameter are obsolete. They will be removed in version 21.
+
 ### Usage analytics endpoints
 
 The usage analytics endpoints of the Management API have two replacements: `usage-overview` and `usage-breakdown`. The old endpoints still work in version 19 but are obsolete. They will be removed in version 20.
@@ -91,9 +108,9 @@ The Usage dashboard in the backoffice now uses these endpoints. For more informa
 
 ### Search tool uses CMS search
 
-The built-in `search_umbraco` tool now searches through the CMS search abstractions instead of Examine. It searches the published content index and the media index.
+The built-in `search_umbraco` tool now searches through the CMS search abstractions instead of Examine. It searches the draft content and media indexes, the same indexes the backoffice search uses. Unpublished pages are found, and items in the recycle bin are left out.
 
-`SearchUmbracoTool` constructors no longer take an `IExamineManager`. Update any code that creates or extends the tool.
+`SearchUmbracoTool` constructors no longer take an `IExamineManager`. Use the constructor that takes an `IEntityService` and an `IVariationContextAccessor`. The constructor without them is obsolete and will be removed in version 20.
 
 Results can differ from version 18. The tool first looks for items that match every word of the query. When that finds too little, it searches for each word on its own.
 
@@ -114,6 +131,10 @@ The `@umbraco-ai/agent` package now uses version 1.x of `@ag-ui/client` and `@ag
 * `RunFinishedOutcome` has a new `cancelled` variant.
 * `zod` is now a dependency of `@umbraco-ai/agent`.
 
+### Microsoft.Extensions.AI 11
+
+Umbraco.AI 19 depends on version 11 of `Microsoft.Extensions.AI` and `Microsoft.Extensions.AI.OpenAI`, from 11.1.0. If your site references these packages directly, move them to version 11 as well.
+
 ### ImageSharp 4 and image re-encoding
 
 Umbraco.AI 19 depends on SixLabors.ImageSharp 4, the version that Umbraco CMS 19 uses. Update any code in your site that uses ImageSharp 3 APIs.
@@ -130,7 +151,8 @@ A failed migration is still logged without stopping the site.
 
 ## Umbraco Deploy
 
-* `UmbracoAIDeployComponent`, `UmbracoAIPromptDeployComponent`, and `UmbracoAIAgentDeployComponent` no longer take an `IDiskEntityService` constructor parameter. Umbraco Deploy 19 removed the method they used it for. The composers now register the disk entity types through `DeployEntityTypesOptions`.
+* `UmbracoAIDeployComponent`, `UmbracoAIPromptDeployComponent`, and `UmbracoAIAgentDeployComponent` are removed. They registered the UDI types and disk entity types. Umbraco Deploy 19 now registers the UDI types from the `UdiDefinition` attributes on the service connectors. The composers register the disk entity types through `DeployEntityTypesOptions`. Remove any code that appends, removes, or creates these components.
+* Prompt artifacts now carry the prompt's knowledge set IDs. Artifacts written by version 18 import with no knowledge sets.
 * On a site that uses SQLite, give Umbraco.AI its own database with an `umbracoAIDbDSN` connection string. When Umbraco.AI shares the SQLite file with the CMS, a Deploy import can fail with "database is locked".
 
 {% code title="appsettings.json" %}

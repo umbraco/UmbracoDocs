@@ -18,7 +18,6 @@ The tools on this page need Umbraco Engage 18.2.0 or later. See [Umbraco Engage 
 - [A/B Test (`ab-test`)](#ab-test-ab-test)
 - [A/B Test Project (`ab-test-project`)](#ab-test-project-ab-test-project)
 - [A/B Test Variant (`ab-test-variant`)](#ab-test-variant-ab-test-variant)
-- [Add-ons (`add-ons`)](#add-ons-add-ons)
 - [Analytics (`analytics`)](#analytics-analytics)
 - [Annotations (`annotations`)](#annotations-annotations)
 - [Applied Personalization (`applied-personalization`)](#applied-personalization-applied-personalization)
@@ -46,7 +45,6 @@ The tools on this page need Umbraco Engage 18.2.0 or later. See [Umbraco Engage 
 - [Statistics (`statistics`)](#statistics-statistics)
 - [Suspicious Activity (`suspicious-activity`)](#suspicious-activity-suspicious-activity)
 - [Traffic Filter (`traffic-filter`)](#traffic-filter-traffic-filter)
-- [User Group Permissions (`user-group-permissions`)](#user-group-permissions-user-group-permissions)
 
 ## A/B Test (`ab-test`)
 
@@ -57,10 +55,13 @@ The tools on this page need Umbraco Engage 18.2.0 or later. See [Umbraco Engage 
 - `get-ab-test-page` — List all A/B tests that target a given Umbraco content page
 - `get-ab-test-view-model` — Get a single A/B test by its `unique` GUID
 - `post-ab-test` — Create a new A/B test in Draft status against a real content page, comparing an implicit Original benchmark variant to one named second variant
+- `post-ab-test-archive` — Archive or restore a stopped or completed A/B test. Requires Umbraco Engage 18.3 or later
+- `post-ab-test-end` — End an A/B test, optionally choosing a winning variant. Requires Umbraco Engage 18.3 or later
 - `post-ab-test-runtime-indication` — Estimate how long an A/B test needs to run to reach statistical significance. The estimate uses the participation rate, minimum detectable effect, expected daily visitors, baseline conversion rate, and variant count
 - `post-ab-test-segment` — Record which A/B test variant segment a visitor falls into, by writing an empty segment-varying property value onto the target content page
 - `post-ab-test-start` — Start, schedule, or reschedule a not-yet-stopped A/B test by setting its start time
 - `post-ab-test-stop` — Stop or mark complete an existing, already-started A/B test
+- `post-ab-test-unschedule` — Cancel the scheduled start of an A/B test and return it to Draft. Requires Umbraco Engage 18.3 or later
 - `post-ab-test-variant-details` — Compute per-variant conversion statistics for a set of named A/B test variants
 
 ## A/B Test Project (`ab-test-project`)
@@ -81,10 +82,6 @@ The tools on this page need Umbraco Engage 18.2.0 or later. See [Umbraco Engage 
 - `post-ab-test-variant` — Update an existing A/B test variant's fields
 - `post-ab-test-variant-create` — Add a new, blank variant to an existing A/B test
 - `post-ab-test-variant-disable` — Disable an existing A/B test variant
-
-## Add-ons (`add-ons`)
-
-- `get-add-ons` — Report whether the Umbraco Forms and Umbraco Commerce add-on integrations are currently enabled for this Engage installation
 
 ## Analytics (`analytics`)
 
@@ -273,9 +270,3 @@ The tools on this page need Umbraco Engage 18.2.0 or later. See [Umbraco Engage 
 - `get-traffic-filter-all` — List every traffic filter rule
 - `get-traffic-filter-empty` — Get a blank traffic filter template with default field values
 - `post-traffic-filter` — Create a new traffic filter rule
-
-## User Group Permissions (`user-group-permissions`)
-
-- `get-permissions-user-group` — Get the Engage access-permissions entry for a specific Umbraco user group
-- `get-permissions-user-group-all` — List Engage access permissions
-- `post-permissions-user-group` — Create an Engage permissions entry for an Umbraco user group

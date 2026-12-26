@@ -3,7 +3,7 @@ meta.Title: Server-side File Validation
 description: This section describes how you can implement File Validation
 ---
 
-# Server-side file validation
+# Server-Side File Validation
 
 Sometimes it might be necessary to validate the contents of a file before it gets saved to disk when uploading through the backoffice.
 
@@ -49,7 +49,7 @@ public class SvgXssSecurityAnalyzer : IFileStreamSecurityAnalyzer
     }
 ```
 
-You can [register it during startup or with a composer](https://docs.umbraco.com/umbraco-cms/reference/using-ioc#registering-dependencies). 
+You can [register it during startup or with a composer](../../develop-with-umbraco/application-code/backend-and-custom-logic/using-ioc.md).
 
 This is an example of registering the class with a composer:
 

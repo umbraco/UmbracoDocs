@@ -562,7 +562,7 @@ You can find detailed information about the specific areas of extension in the a
 
 If the limit is exceeded, .NET will throw a `JsonException`.
 
-The content models might be so deeply nested that the Delivery API produces JSON that exceeds this limit. If this happens, the `JsonException` will be logged and shown in the [Umbraco log viewer](https://docs.umbraco.com/umbraco-cms/fundamentals/backoffice/logviewer/).
+The content models might be so deeply nested that the Delivery API produces JSON that exceeds this limit. If this happens, the `JsonException` will be logged and shown in the [Umbraco log viewer](../../../model-your-content/content-types-and-structure/backoffice/logviewer.md).
 
 To handle this we have to change the limit. Since the Delivery API has its own JSON configuration, we can do so without affecting the rest of our site.
 

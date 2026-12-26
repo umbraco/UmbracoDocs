@@ -75,16 +75,16 @@ public class MyCustomLocationExtractor : IRawPageviewLocationExtractor
 
 Umbraco Engage has a default implementation of this service, which only returns null. This default service is registered using Umbraco's `AddUnique` method.
 
-5. Override this service by calling `AddUnique` **after** the `UmbracoEngageApplicationComposer`.
+5. Override this service by calling `AddUnique` **after** the `UmbracoEngageInfrastructureComposer`.
 
 {% code overflow="wrap" %}
 ```cs
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
-using Umbraco.Engage.Common.Composing;
+using Umbraco.Engage.Infrastructure;
 using Umbraco.Engage.Infrastructure.Analytics.Processing.Extractors;
 
-[ComposeAfter(typeof(UmbracoEngageApplicationComposer))]
+[ComposeAfter(typeof(UmbracoEngageInfrastructureComposer))]
 public class UmbracoEngageComposer : IComposer
 {
     public void Compose(IUmbracoBuilder builder)

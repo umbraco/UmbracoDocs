@@ -81,13 +81,13 @@ Each scenario includes example prompts that demonstrate how to accomplish real-w
 
    - Publish document hierarchies with descendants
 
-     **Example Prompt:** "Publish all pages under /summer-2025 that have a publishDate in the past and are still in draft, including all their child pages"
+     **Example Prompt:** "Publish all pages under /summer-2025 that have a `publishDate` in the past and are still in draft, including all their child pages"
 
      **Required Tool Collections:** `document`
 
    - Auto-publish time-sensitive content (events, promotions)
 
-     **Example Prompt:** "Find all Event documents where eventDate is in the next 48 hours and publish them if they're in draft"
+     **Example Prompt:** "Find all Event documents where `eventDate` is in the next 48 hours and publish them if they're in draft"
 
      **Required Tool Collections:** `document`
 
@@ -360,25 +360,25 @@ Each scenario includes example prompts that demonstrate how to accomplish real-w
 
       **Example Prompt:** "Rebuild the external search index"
 
-      **Required Tool Collections:** `indexer`
+      **Required Tool Collections:** `search`
 
     - Query content using custom searchers
 
       **Example Prompt:** "Search for all documents containing 'sustainability' using the external index"
 
-      **Required Tool Collections:** `searcher`
+      **Required Tool Collections:** `search`
 
     - Monitor index status and health
 
-      **Example Prompt:** "Check if all Examine indexes are healthy and report any issues"
+      **Example Prompt:** "Check if all search indexes are healthy and report any issues"
 
-      **Required Tool Collections:** `indexer`
+      **Required Tool Collections:** `search`
 
     - Optimize search performance
 
       **Example Prompt:** "Show me which indexes are largest and might need optimization"
 
-      **Required Tool Collections:** `indexer`
+      **Required Tool Collections:** `search`
 
 ## User & Permissions Management
 
@@ -507,7 +507,7 @@ Each scenario includes example prompts that demonstrate how to accomplish real-w
 
     - Bulk update culture-specific content
 
-      **Example Prompt:** "Update all German content to use the formal 'Sie' instead of informal 'du'"
+      **Example Prompt:** "Update all German content to use the formal `Sie` instead of informal `du`"
 
       **Required Tool Collections:** `document`, `language`
 

@@ -2,17 +2,17 @@
 description: Implementing custom Delivery API endpoints.
 ---
 
-# Custom Delivery API endpoints
+# Custom Delivery API Endpoints
 
 Sometimes it can be useful to extend the Delivery API with custom endpoints.
 
 At its core, a custom Delivery API endpoint is no different from an ordinary an API controller. However, there are a few tricks that can make your own endpoints feel more like part of the native Delivery API. These include:
 
-- Consistent JSON serialization.
-- Matching routing schemes.
-- Swagger documentation.
-- Authentication.
-- Respecting the configured Delivery API access rules.
+* Consistent JSON serialization.
+* Matching routing schemes.
+* Swagger documentation.
+* Authentication.
+* Respecting the configured Delivery API access rules.
 
 In this article you'll find snippets and examples to get you started.
 
@@ -50,16 +50,16 @@ Since a lot is happening above, you can explore the following sections to unders
 
 Implementing the `DeliveryApiControllerBase` ensures that:
 
-- The endpoint is automatically included in the Swagger documentation for the Delivery API.
-- The endpoint respects the JSON serialization scheme for the entire Delivery API.
+* The endpoint is automatically included in the Swagger documentation for the Delivery API.
+* The endpoint respects the JSON serialization scheme for the entire Delivery API.
 
 There are also a few attributes applied to the endpoint:
- 
-- The `ApiVersion` and `MapToApiVersion` attributes match the endpoint version to the current Delivery API version.
-- The `VersionedDeliveryApiRoute` attribute ensures that the endpoint routing matches that of the Delivery API.
-- The `ApiExplorerSettings` attribute adds the endpoint to a custom group in the Swagger documentation.
-- The `DeliveryApiAccess` attribute ensures that this endpoint can only be invoked if the Content Delivery API is [enabled](README.md#enable-the-content-delivery-api).
-- The `ProducesResponseType` attributes help the Swagger documentation understand the endpoint. 
+
+* The `ApiVersion` and `MapToApiVersion` attributes match the endpoint version to the current Delivery API version.
+* The `VersionedDeliveryApiRoute` attribute ensures that the endpoint routing matches that of the Delivery API.
+* The `ApiExplorerSettings` attribute adds the endpoint to a custom group in the Swagger documentation.
+* The `DeliveryApiAccess` attribute ensures that this endpoint can only be invoked if the Content Delivery API is [enabled](./#enable-the-content-delivery-api).
+* The `ProducesResponseType` attributes help the Swagger documentation understand the endpoint.
 
 {% hint style="info" %}
 `DeliveryApiAccess` also comes in a specific version for the [Media Delivery API](media-delivery-api.md) - the `DeliveryApiMediaAccess` attribute.
@@ -112,15 +112,15 @@ This endpoint does not require the `DeliveryApiAccess` attribute, because it is 
 
 The `ContentApiControllerBase` adds a lot of functionality to your custom endpoint, including:
 
-- Basic request validation.
-- Variance context for requests.
-- Delivery API [output caching](output-caching.md), including the appropriate `Vary` response headers.
-- Comprehensive Swagger documentation for [property expansion and limiting](https://docs.umbraco.com/umbraco-cms/reference/content-delivery-api/property-expansion-and-limiting).
+* Basic request validation.
+* Variance context for requests.
+* Delivery API [output caching](output-caching.md), including the appropriate `Vary` response headers.
+* Comprehensive Swagger documentation for [property expansion and limiting](property-expansion-and-limiting.md).
 
 The base class also gives convenient access to:
 
-- The `IApiPublishedContentCache`, a specialized content cache tailored for the Delivery API. Among other things, it enforces the configuration of [(dis)allowed output types](README.md#additional-configuration).
-- The `IApiContentResponseBuilder` for generating a content response format that conforms with the Delivery API. This includes support for property expansion and limiting.
+* The `IApiPublishedContentCache`, a specialized content cache tailored for the Delivery API. Among other things, it enforces the configuration of [(dis)allowed output types](./#additional-configuration).
+* The `IApiContentResponseBuilder` for generating a content response format that conforms with the Delivery API. This includes support for property expansion and limiting.
 
 ## A Delivery API endpoint for media
 

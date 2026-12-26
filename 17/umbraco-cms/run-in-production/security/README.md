@@ -1,5 +1,7 @@
 ---
-description: Configure authentication, authorization, SSL, hardening, and other security options in Umbraco.
+description: >-
+  Configure authentication, authorization, SSL, hardening, and other security
+  options in Umbraco.
 ---
 
 # Security
@@ -35,7 +37,7 @@ Umbraco supports a range of security features for both the backoffice and front-
 
 ## External Resources
 
-* [The Umbraco Trust Center](https://umbraco.com/about-us/trust-center/) - security details, vulnerability reporting, and compliance information for Umbraco CMS.
+* The Umbraco Trust Center - security details, vulnerability reporting, and compliance information for Umbraco CMS.
 * [Security on Umbraco Cloud](https://docs.umbraco.com/umbraco-cloud/security) - security details specific to Umbraco Cloud hosting.
 * [Health Checks](../infrastructure-and-ops/health-check/) - run health checks to verify the security and configuration of your Umbraco installation.
 

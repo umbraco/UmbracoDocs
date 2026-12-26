@@ -75,7 +75,7 @@ Add options under `Umbraco:AI:Search` in `appsettings.json`:
 
 ### Separate database
 
-To store vectors in a separate database, add an `umbracoAIDbDSN` connection string:
+To store Umbraco.AI data in a separate database, add an `umbracoAIDbDSN` connection string:
 
 {% code title="appsettings.json" %}
 ```json
@@ -89,6 +89,12 @@ To store vectors in a separate database, add an `umbracoAIDbDSN` connection stri
 {% endcode %}
 
 If omitted, the default `umbracoDbDSN` connection is used.
+
+{% hint style="warning" %}
+
+The `umbracoAIDbDSN` connection string moves all Umbraco.AI data to that database, not only the search vectors. Connections, profiles, contexts, prompts, agents, audit logs and the other Umbraco.AI tables are stored there too.
+
+{% endhint %}
 
 ## Documentation
 

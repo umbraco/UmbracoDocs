@@ -61,8 +61,10 @@ On Linux, make sure to place the `app.UseStaticFiles()` after the `app.UseUmbrac
 </ItemGroup>
 ```
 
-{% hint style="info" %}
-On Umbraco Cloud the item group needs to be set to `<CopyToPublishDirectory>Always</CopyToPublishDirectory>` for the file to be published to your deployed site.
+{% hint style="warning" %}
+For Umbraco Cloud projects, use the rules in the [Rewrites on Umbraco Cloud](https://docs.umbraco.com/umbraco-cloud/go-live/manage-hostnames/rewrites-on-cloud) article. They also exclude the development and staging environments and backoffice preview.
+
+If you use an `IISUrlRewrite.xml` file on Umbraco Cloud, set the item group to `<CopyToPublishDirectory>Always</CopyToPublishDirectory>`. This publishes the file to your deployed site.
 {% endhint %}
 
 ## Rewrite rule shortcuts
@@ -120,9 +122,9 @@ The following rule ensures your site only runs on HTTPS:
 </rule>
 ```
 
-### Example: Redirect Non-www to www
+### Example: Redirect `Non-www` to `www`
 
-The following rule redirects traffic from non-www to www (excluding the Umbraco Cloud project hostname):
+The following rule redirects traffic from `non-www` to `www` (excluding the Umbraco Cloud project hostname):
 
 ```xml
 <rule name="Redirect to www prefix" stopProcessing="true">
@@ -162,26 +164,7 @@ The following rule redirects `.aspx` URLs to their extensionless counterparts.
 
 ### Example: Custom Rewrite Rules for Umbraco Cloud
 
-An example configuration to help ensure your custom rules integrate properly:
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration xmlns:xdt="http://schemas.microsoft.com/XML-Document-Transform">
-  <location path="." inheritInChildApplications="false">
-    <system.webServer>
-      <rewrite xdt:Transform="Insert">
-        <rules>
-          <!-- Add your custom rules here -->
-        </rules>
-      </rewrite>
-    </system.webServer>
-  </location>
-</configuration>
-```
-
-{% hint style="info" %}
-If you use **Umbraco Cloud**, check the [Rewrite Rules](https://docs.umbraco.com/umbraco-cloud/go-live/manage-hostnames/rewrites-on-cloud) article.
-{% endhint %}
+For rewrite rules on Umbraco Cloud, including how to hide the default `umbraco.io` URL, see the [Rewrites on Umbraco Cloud](https://docs.umbraco.com/umbraco-cloud/go-live/manage-hostnames/rewrites-on-cloud) article.
 
 ### Example: Serving Files from the `.well-known` Path
 

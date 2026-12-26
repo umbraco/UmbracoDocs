@@ -3,9 +3,10 @@ description: Order Collection Properties UI Extension for Umbraco Commerce
 ---
 
 # Order Collection Properties
+
 With the use of [Properties](../properties.md), Umbraco Commerce allows a lot of flexibility to capture whatever data you need to record against an Order. To complement that functionality, it is also possible to configure those properties to be displayed within the Orders collection view.
 
-Order Collection Properties are defined as manifest entries in your [`umbraco-package.manifest`](https://docs.umbraco.com/umbraco-cms/extending/package-manifest).
+Order Collection Properties are defined as manifest entries in your [`umbraco-package.manifest`](https://docs.umbraco.com/umbraco-cms/18.latest/extend-your-project/backoffice-extensions/umbraco-package).
 
 ```json
 "extensions": [
@@ -27,11 +28,11 @@ Each entry must have a type of `ucOrderCollectionProperty` along with a unique `
 
 A `meta` entry provides configuration options for the property
 
-| Name | Description |  
-| -- | -- |
-| `propertyAlias` | The alias of the order line property to edit |
-| `labelUiAlias` | The alias of the property editor to use to view this property |
-| `align` | Can be `left`, `center`, or `right` to control the alignment of the column |
+| Name            | Description                                                                |
+| --------------- | -------------------------------------------------------------------------- |
+| `propertyAlias` | The alias of the order line property to edit                               |
+| `labelUiAlias`  | The alias of the property editor to use to view this property              |
+| `align`         | Can be `left`, `center`, or `right` to control the alignment of the column |
 
 ## Localization
 
@@ -39,8 +40,8 @@ When displaying your properties in the backoffice UI it is necessary to provide 
 
 Umbraco Commerce will automatically look for the following entries:
 
-| Key |  Description |
-| --- | --- | 
+| Key                         | Description                                            |
+| --------------------------- | ------------------------------------------------------ |
 | `ucProperties_{alias}Label` | A main label for the property used as a column heading |
 
 Here `{alias}` is the property alias of a property.

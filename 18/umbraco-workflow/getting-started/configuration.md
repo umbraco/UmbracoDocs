@@ -77,12 +77,17 @@ An instance of `ColorSettings` allowing customization of colors used in email no
 
 All Workflow settings can be customized in the `appSettings.json` file. Settings can be read-only or hidden entirely in the BackOffice. Optionally you can set the values here.
 
-The `SettingsCustomization` object has two child properties:
+The `SettingsCustomization` object has the following child properties:
 
-* `General`
+* `ContentApprovals`
 * `ContentReviews`
+* `ReleaseSets`
 
-Both are dictionaries of `SettingsCustomizationDetail` objects. The value is set to the following structure that contains three settings:
+{% hint style="info" %}
+In Workflow 17 and earlier, `ContentApprovals` was named `General`. Rename the section when upgrading to Workflow 18.
+{% endhint %}
+
+All are dictionaries of `SettingsCustomizationDetail` objects. The value is set to the following structure that contains three settings:
 
 ```json
 {
@@ -107,7 +112,7 @@ All available `SettingsCustomization` options are illustrated below along with t
   "Workflow": {
     …
     "SettingsCustomization": {
-      "General": {
+      "ContentApprovals": {
         "FlowType": 0|1|2 matching the FlowType enum values,
         "ApprovalThreshold": 0|1|2 matching the ApprovalThreshold enum values,
         "ConfigureApprovalThreshold": bool,
@@ -133,6 +138,11 @@ All available `SettingsCustomization` options are illustrated below along with t
         "ReminderThreshold": int,
         "SendNotifications": bool,
         "PublishIsReview": bool
+      },
+      "ReleaseSets": {
+        "EnableReleaseSets": bool,
+        "EnableAlternateVersions": bool,
+        "RequireWorkflowApproval": bool
       }
     }
   }
@@ -143,7 +153,7 @@ All available `SettingsCustomization` options are illustrated below along with t
 These are complex types and are not recommended to have values set from Configuration. Instead, these values can be set from the BackOffice to hidden or read-only to prevent further changes.
 {% endhint %}
 
-### General
+### ContentApprovals
 
 #### FlowType (int)
 
@@ -249,7 +259,21 @@ When true, Workflow will send email notifications to approval groups, with a dig
 
 #### PublishIsReview (bool)
 
-When true, publishing a node is treated as a review, and will generate a new review date. When false, content must be explicitly reviewed..
+When true, publishing a node is treated as a review, and will generate a new review date. When false, content must be explicitly reviewed.
+
+### ReleaseSets
+
+#### EnableReleaseSets (bool)
+
+Enables Release Sets. Set `EnableAlternateVersions` to `true` when this setting is enabled.
+
+#### EnableAlternateVersions (bool)
+
+Enables alternate versions.
+
+#### RequireWorkflowApproval (bool)
+
+Requires workflow approval when publishing a Release Set.
 
 For example: To set the site URL, hide it in the backoffice, and set the content review period but keep the property read-only. The configuration would look like this:
 
@@ -257,7 +281,7 @@ For example: To set the site URL, hide it in the backoffice, and set the content
 {
   "Workflow": {
     "SettingsCustomization": {
-      "General": {
+      "ContentApprovals": {
         "SiteUrl": {
           "IsHidden": true,
           "Value": "https://www.myawesomesite.com"

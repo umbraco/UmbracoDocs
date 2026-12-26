@@ -2,7 +2,7 @@
 description: Add a Property Value Converter for custom Property Editor value conversion.
 ---
 
-# Custom value conversion for rendering
+# Custom Value Conversion for Rendering
 
 ## Overview
 
@@ -18,7 +18,7 @@ The most common use-cases for building a Property Value Converter are:
 
 * Property Editors that store values which require server-side conversion, in order to render an appropriate output.
 * Property Editors with specific caching requirements.
-* Tailoring the Property Editor output value specifically for the [Content Delivery API](https://docs.umbraco.com/umbraco-cms/reference/content-delivery-api).
+* Tailoring the Property Editor output value specifically for the [Content Delivery API](../../../develop-with-umbraco/headless-and-apis/content-delivery-api/).
 
 ## Implementing a Property Value Converter
 

@@ -35,6 +35,7 @@ PUT /umbraco/ai/management/api/v1/prompts/{idOrAlias}
     "tags": ["seo", "content", "updated"],
     "isActive": true,
     "includeEntityContext": true,
+    "includePersonalContext": false,
     "optionCount": 1,
     "displayMode": "PropertyAction",
     "scope": {
@@ -64,6 +65,7 @@ PUT /umbraco/ai/management/api/v1/prompts/{idOrAlias}
 | `tags`                 | string[] | No       | Organization tags                                                           |
 | `isActive`             | bool     | No       | Whether the prompt is available (default: `true`)                           |
 | `includeEntityContext` | bool     | No       | Include entity in system message (default: `true`)                          |
+| `includePersonalContext` | bool   | No       | Add the user's [personal context](../../../concepts/personal-context.md). Omit to keep the stored value |
 | `optionCount`          | int      | No       | Number of result options: 0 = informational, 1 = single (default), 2+ = options |
 | `displayMode`          | string   | No       | `PropertyAction` (default) or `TipTapTool`                                  |
 | `scope`                | object   | No       | Scope rules (allow/deny) defining where the prompt can run                  |

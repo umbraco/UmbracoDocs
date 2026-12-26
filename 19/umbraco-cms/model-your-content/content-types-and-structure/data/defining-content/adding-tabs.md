@@ -36,19 +36,20 @@ This is important when using compositions, as you want to always display a tab/g
 4. Select **I am done reordering**.
 5. Click **Save**.
 
-## Convert a group to a tab
+## Move a group to another tab
 
-To convert a group to a tab, follow these steps:
+To move a group to another tab, follow these steps:
 
 1. Go to **Settings**.
 2. Select a **Document Type/Media Type/Member Type**.
 3. Select **Reorder**.
-4. You can drag the group to the **Convert to tab** option.
-5. Select **I am done reordering**.
-6. Click **Save**.
+4. Drag the group by its handle and hover over the name of the target tab until the tab opens.
+5. Drop the group inside the content area of the tab.
+6. Select **I am done reordering**.
+7. Click **Save**.
 
 {% hint style="info" %}
-Converting a tab back into a group is not possible, as tabs can contain groups, and nested groups are unsupported. To overcome this, create a new group and transfer all tab properties into it, then delete the empty tab.
+Dropping the group on the tab name does not move it. Drop the group inside the content area of the tab.
 {% endhint %}
 
 ## Managing the “Generic” tab

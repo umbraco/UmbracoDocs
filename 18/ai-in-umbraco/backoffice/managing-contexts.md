@@ -57,6 +57,62 @@ Contexts contain one or more resources. Each resource represents a piece of cont
 | **Text**     | Plain text content like guidelines or terminology |
 | **Document** | Structured content with metadata                  |
 | **URL**      | Web URL resource                                  |
+| **Media**    | A media item, including the text of its file      |
+
+### Media Resources
+
+{% hint style="info" %}
+Media resources are available from Umbraco.AI 18.11.0.
+{% endhint %}
+
+A Media resource points at a media item. The AI gets the item's details and, when the file holds text, the text of the file.
+
+The AI reads these file types:
+
+- Plain text files: `.txt`, `.md` and `.csv`
+- Word, Excel and PowerPoint files: `.docx`, `.xlsx` and `.pptx`
+- PDF files: `.pdf`
+
+Other file types, such as audio, send the item's details only. A PDF with no text layer, such as a scan, gives no text.
+
+The AI reads the file once and stores its text in the database. The text refreshes when the file changes. Deleting the media item removes the stored text. The AI never gets text from a file that the current user cannot read.
+
+#### Choosing an Injection Mode
+
+A new Media resource uses **On-Demand**. Other resource types start as **Always**. You can change the mode for each resource.
+
+- **On-Demand** sends only the name and description with each request. The agent reads the file when it needs it.
+- **Always** sends the file text with every request.
+
+A Media resource set to **On-Demand** requires a description. The description is all the AI sees when it decides whether to read the file.
+
+The **Size** row in the resource options shows how much text the AI gets, in words. When you set a resource to **Always** and the text is over the limit, a warning appears under **Injection Mode**. The AI gets the start of the text and reads the rest when it needs it.
+
+| Size row                           | Meaning                                                  |
+| ---------------------------------- | -------------------------------------------------------- |
+| Pick a file to see its size        | No media item is selected                                |
+| About N words                      | The amount of text the AI gets                           |
+| No text found                      | The file has no text, for example a scanned PDF          |
+| Can't read text from this file     | The file type has no reader                              |
+| You can't read this file           | Your user account has no read access to the media item  |
+| Too large to read (over 50 MB)     | The file is over the file size limit                     |
+| Size unknown                       | The size check failed. You can still add the resource   |
+
+#### Limits for Large Files
+
+The limits for resources are settings in `appsettings.json`. The defaults are:
+
+| Setting                                      | Default   | Description                                                                         |
+| -------------------------------------------- | --------- | ----------------------------------------------------------------------------------- |
+| `Umbraco:AI:Contexts:InjectedResourceMaxCharacters` | `20000`   | The most characters of one resource sent with every request. A value of `0` or less removes the limit. |
+| `Umbraco:AI:Contexts:FetchPageCharacters`    | `20000`   | The characters the agent gets in one read of a long resource                        |
+| `Umbraco:AI:Contexts:FetchPageMaxCharacters` | `50000`   | The most characters the agent gets in one read, however many it asks for            |
+| `Umbraco:AI:MediaText:MaxFileSizeBytes`      | `52428800` | The largest file the AI reads (50 MB)                                              |
+| `Umbraco:AI:MediaText:MaxStoredCharacters`   | `2000000` | The most characters of text stored for one file                                     |
+
+An **Always** resource over `InjectedResourceMaxCharacters` is cut at the last line break before the limit. A note tells the agent how to read on. This applies to every resource type, not only Media.
+
+The agent reads a long resource in pages with the `get_context_resource` tool. Each page ends at a line break. The result includes the offset for the next page.
 
 ![Brand Voice context detail showing resources and settings](../.gitbook/assets/backoffice-manage-contexts.png)
 

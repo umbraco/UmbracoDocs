@@ -45,7 +45,7 @@ A 404 error occurs when a requested page cannot be found, usually due to deleted
 7. Add your custom markup and design for the error page in the template.
 8. Click **Save**.
 
-### [Optional] Create a Container for Error Pages
+### \[Optional] Create a Container for Error Pages
 
 You can create a _Page Not Found_ page directly in your content tree, or organize it within a container for error pages. Using a container allows for better content organization, especially if you plan to handle multiple status codes (for example, 404, 500, maintenance, and so on). Both options work as long as the page ID is referenced correctly in the `appsettings.json` file.
 
@@ -371,7 +371,7 @@ This will generate a server-side error, allowing you to verify that your custom 
 
 When Umbraco fails to start, you may see a blank screen or receive a `500.30` or `502.5` error. These indicate the web application crashed or failed to initialize.
 
-#### Why can't the app serve an error page?
+#### App error pages during startup
 
 During startup, Umbraco relies on the ASP.NET Core pipeline. If the app crashes before this pipeline is fully initialized, it can't handle requests or serve custom error pages. That's why you can't rely on Umbraco or ASP.NET Core routing to show error content at this point as it has already failed. For more information, see the [Handle errors in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling) documentation.
 
@@ -419,7 +419,7 @@ The `BootFailed.html` page will only be shown if debugging is disabled in the `a
 The full error can always be found in the log file.
 {% endhint %}
 
-## Are the error pages not working?
+## Troubleshoot error pages
 
 If you set up everything correctly and the error pages are not showing correctly, make sure that you are not using
 

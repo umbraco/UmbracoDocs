@@ -7,7 +7,7 @@ A new backoffice for Umbraco CMS is currently being worked upon. It is expected 
 
 We have gathered all information and resources about the project in one place, giving you a full overview of what we're working on. You will also be able to find information about how to get involved in the project.
 
-You can find it all on [docs.umbraco.com/umbraco-backoffice](https://docs.umbraco.com/umbraco-backoffice).
+You can find it all in the Umbraco documentation.
 {% endhint %}
 
 ## [Backoffice UI](https://apidocs.umbraco.com/v13/ui)

@@ -2,23 +2,23 @@
 description: Using property expansion and limiting to shape the Delivery API output
 ---
 
-# Property expansion and limiting
+# Property Expansion and Limiting
 
 {% hint style="info" %}
-This article explains the mechanics of property expansion and limiting in depth. If you haven't already, read the [Getting started](https://docs.umbraco.com/umbraco-cms/reference/content-delivery-api) article first - in particular the "Concepts" section.
+This article explains the mechanics of property expansion and limiting in depth. If you haven't already, read the [Getting started](./) article first - in particular the "Concepts" section.
 {% endhint %}
 
 Property expansion and limiting applies only to select property editors. The following built-in property editors in Umbraco support expansion and limiting:
 
-- Picker editors
-  - Content Picker
-  - Media Picker
-  - Media Picker (legacy)
-  - Multinode Treepicker
-- Block-based editors
-  - Block List
-  - Block Grid
-  - Rich Text Editor (with blocks)
+* Picker editors
+  * Content Picker
+  * Media Picker
+  * Media Picker (legacy)
+  * Multinode Treepicker
+* Block-based editors
+  * Block List
+  * Block Grid
+  * Rich Text Editor (with blocks)
 
 {% hint style="info" %}
 When working with property expansion and limiting in API queries, there are two rules of thumb to keep in mind:
@@ -31,17 +31,17 @@ When working with property expansion and limiting in API queries, there are two 
 
 In the following examples, we will be querying a content tree with blog posts and blog authors:
 
-- All blog posts are located under a root content item called "Posts".
-- All authors are located under a root content item called "Authors".
+* All blog posts are located under a root content item called "Posts".
+* All authors are located under a root content item called "Authors".
 
 The blog post content type (`post`) contains two properties that support expansion and limiting:
 
-- `author`: A content picker for picking the author of the post.
-- `coverImage`: A media picker for picking an image for the post.
+* `author`: A content picker for picking the author of the post.
+* `coverImage`: A media picker for picking an image for the post.
 
 The author content type (`author`) contains a single property that supports expansion and limiting:
 
-- `picture`: A media picker for picking a picture of the author.
+* `picture`: A media picker for picking a picture of the author.
 
 When fetching a blog post, the `author` and `coverImage` properties are returned in their un-expanded representation by default. This representation does not contain any property data; the `properties` collections of `author` and `coverImage` are empty:
 
@@ -331,8 +331,8 @@ The `fields` parameter allows us to limit the properties in the output to only t
 
 Our ideal blog post output contains:
 
-- All the properties of the blog post, including the `altText` of the post `coverImage`.
-- Only the `picture` property of `author`, including the `altText` of the author `picture`.
+* All the properties of the blog post, including the `altText` of the post `coverImage`.
+* Only the `picture` property of `author`, including the `altText` of the author `picture`.
 
 As with property expansion, we can use the `$all` operator in the `fields` parameter. This will include everything at any given query level. We'll use this to include all the blog post properties in the output without having to specify each property explicitly:
 
@@ -537,38 +537,38 @@ Start-Item: posts
 ## Working with block-based editors
 
 {% hint style="info" %}
-If you are not familiar with block-based editors, refer to the [Block Editor article](https://docs.umbraco.com/umbraco-cms/fundamentals/backoffice/property-editors/built-in-umbraco-property-editors/block-editor).
+If you are not familiar with block-based editors, refer to the [Block Editor article](../../../model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/).
 {% endhint %}
 
 In the API output, a block has little value without its contained properties. Therefore, the content and settings properties of blocks are always included in the output. However, these properties are not expanded. As such, we can apply expansion and limiting to the contained properties.
 
 In the following examples we'll request different types of articles, all of which are located under a root content item called "Articles":
 
-- An article with a Block List property (`blockList`).
-- An article with a Block Grid property (`blockGrid`).
-- An article with a Rich Text Editor property (`richText`).
+* An article with a Block List property (`blockList`).
+* An article with a Block Grid property (`blockGrid`).
+* An article with a Rich Text Editor property (`richText`).
 
 All these properties are configured with a "Featured Post" block which consists of:
 
-- A content model (`featuredPost`) that contains:
-  - `title`: A text string property.
-  - `post`: A content picker property that allows for picking a blog post.
-- A settings model (`featuredPostSettings`) that contains:
-  - `backgroundColor`: An approved color property.
-  - `showTags`: A toggle property.
+* A content model (`featuredPost`) that contains:
+  * `title`: A text string property.
+  * `post`: A content picker property that allows for picking a blog post.
+* A settings model (`featuredPostSettings`) that contains:
+  * `backgroundColor`: An approved color property.
+  * `showTags`: A toggle property.
 
 The goal is once again to build a condensed list of blog posts. But this time we'll build the list from the "Featured Post" blocks within each block editor.
 
 To build the list we need the block `title`, the `coverImage` and `excerpt` from the picked post, and the `backgroundColor` from the block settings. Thus, we need to:
 
-- Expand the `post` property to retrieve the `altText` of the post `coverImage`.
-- Limit both the block-level properties and the nested `post` properties, as to only output the properties relevant for building the condensed list.
+* Expand the `post` property to retrieve the `altText` of the post `coverImage`.
+* Limit both the block-level properties and the nested `post` properties, as to only output the properties relevant for building the condensed list.
 
 {% hint style="info" %}
 For comparison, the samples show both the default output and the output with expansion and limiting applied. Notice that:
 
-- The `expand` and `fields` parameter syntax is the same for all editors, even though their rendered output is structurally different.
-- The `expand` and `fields` parameters target both the content and settings parts of each block.
+* The `expand` and `fields` parameter syntax is the same for all editors, even though their rendered output is structurally different.
+* The `expand` and `fields` parameters target both the content and settings parts of each block.
 {% endhint %}
 
 ### Block List

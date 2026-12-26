@@ -15,6 +15,8 @@ The first thing you need to do is [create a segment](creating-a-segment.md). A s
 
 Once you've created a segment you can [personalize the experience of your visitor](setting-up-personalization.md). This can be done on a specific page, on multiple pages, or per Document Type.
 
+To personalize the content of a block, see the [Personalizing Blocks](personalizing-blocks.md) article.
+
 ## Explicit and implicit personalization
 
 Umbraco Engage allows you to personalize your Umbraco website via [implicit or explicit personalization](implicit-and-explicit-personalization/). To grasp the way Umbraco Engage handles implicit personalization read the[ implicit personalization scoring](implicit-and-explicit-personalization/implicit-personalization-scoring-explained.md) article. Another option is to see it in action in [the cockpit view](cockpit-insights.md) at the front end of your Umbraco website.

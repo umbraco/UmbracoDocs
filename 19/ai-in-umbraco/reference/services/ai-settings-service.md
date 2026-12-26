@@ -23,6 +23,8 @@ public interface IAISettingsService
     Task<AISettings> GetSettingsAsync(CancellationToken cancellationToken = default);
 
     Task<AISettings> SaveSettingsAsync(AISettings settings, CancellationToken cancellationToken = default);
+
+    Task<T?> GetSettingValueAsync<T>(string key, CancellationToken cancellationToken = default);
 }
 ```
 
@@ -80,6 +82,29 @@ Console.WriteLine($"Settings updated at {saved.DateModified}");
 ```
 
 {% endcode %}
+
+### GetSettingValueAsync
+
+Gets the value of a registered add-on setting.
+
+| Parameter           | Type                | Description                          |
+| ------------------- | ------------------- | ------------------------------------ |
+| `key`               | `string`            | The key a provider registered        |
+| `cancellationToken` | `CancellationToken` | Cancellation token                   |
+
+**Returns**: The saved value, or the setting's default when nothing is saved.
+
+**Throws**: `KeyNotFoundException` when no provider registers the key.
+
+{% code title="Example" %}
+
+```csharp
+var enabled = await _settingsService.GetSettingValueAsync<bool>("Agent.Memory.Enabled");
+```
+
+{% endcode %}
+
+See [Add-on Settings](../../extending/settings/README.md) for how to register a setting.
 
 ## Usage Example
 

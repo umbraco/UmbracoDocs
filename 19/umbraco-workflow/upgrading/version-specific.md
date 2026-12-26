@@ -82,6 +82,10 @@ The `ContentApprovalEmailModel` constructor no longer takes a `ColorSettings` pa
 
 * `ApprovalGroupCollectionReponseModel` is renamed `ApprovalGroupCollectionResponseModel`.
 
+#### Moved Types
+
+* `XlsxSheet` and `XlsxColumn<T>` moved from the `Umbraco.Workflow.Core.Reporting` namespace to `Umbraco.Workflow.Core.Reporting.ExportModels`.
+
 #### Removed Members
 
 * `ApprovalGroupDto.OfflineApproval`: use `ExternalApproval`.
@@ -90,11 +94,12 @@ The `ContentApprovalEmailModel` constructor no longer takes a `ColorSettings` pa
 * `ContentReviewsScaffoldResponseModel.ReviewPeriod`: use `Period`.
 * `IInstancesRepository.GetByGuid(Guid)` and `IInstancesService.GetByGuid(Guid)`, and their implementations: use `GetByGuid(Guid, bool)`.
 * Three unused methods on `IWorkflowNotificationEmailExecutor`.
+* `ITasksRepository.GetGroupTasksPage`, and its implementation.
 * `IContentRepository.GetSourceVersion(int)`.
 * `ICsvService.ExportToStream<T, TMap>`: use `ExportToStream<T>` with a type marked with `[CsvRecord]`.
 * `IAdvancedSearchService.Search`: use `SearchAsync`.
 * `ChartResponseModel.CurrentUserLocale`.
-* The obsolete constructors of `ScaffoldService`, `WorkflowHubRoutes`, `ApproveActionController`, `ApproveOrRejectActionController`, `RejectActionController` and `UnlockNodeController`.
+* The obsolete constructors of `ScaffoldService`, `WorkflowHubRoutes`, `ApproveActionController`, `ApproveOrRejectActionController`, `RejectActionController`, `UnlockNodeController` and `ExternalApprovalController`.
 * `WorkflowSettings.Colors` and `WorkflowSettings.SettingsCustomization`: use the `ContentApprovals`, `ContentReviews`, and `ReleaseSets` properties.
 
 #### Changed Members (Breaking)

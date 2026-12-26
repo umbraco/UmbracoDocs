@@ -75,7 +75,7 @@ const { data, error } = await tryExecute(this, request, {
 Cancelling requests with `abortSignal` is available from Umbraco 18.3. In earlier 18.x releases, pass the signal to the request only and set `disableNotifications: true`. The returned `error` is then an `UmbApiError`, so check `signal.aborted` to tell a cancellation apart.
 {% endhint %}
 
-Cancel a request when you no longer need its result, for example when the user navigates away or the request takes too long.
+Cancel a request when you no longer need its result, for example when the user navigates away or the request takes too long. Removing an element from the DOM does not cancel its requests. See [Cancelling When the Element Is Removed](#cancelling-when-the-element-is-removed).
 
 Create an [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) and pass its signal to both the request and the `abortSignal` option of `tryExecute`. The signal on the request stops the network request. The `abortSignal` option makes `tryExecute` return straight away with an `UmbCancelError`:
 
@@ -123,3 +123,71 @@ const { data, error } = await tryExecute(this, umbHttpClient.get({
 {% endcode %}
 
 Pass the signal to the `abortSignal` option here too, so a timeout returns an `UmbCancelError` like any other cancellation.
+
+#### Cancelling When the Element Is Removed
+
+Removing an element from the DOM does not cancel its requests. On disconnect, `tryExecute` only cancels a promise that has a `cancel()` method. The Umbraco HTTP Client, a generated client and the Fetch API return plain promises, which have no such method. Their requests run to the end, and the code after the `await` still runs in the removed element. To cancel a request when the element is removed, abort the request's `AbortController` in `disconnectedCallback()`.
+
+A newer request can also replace an older one, for example when the user clicks **Refresh** twice. Abort the previous controller before you start the next request. After the `await`, return early when `signal.aborted` is `true`. A stale response then never overwrites a newer one, without a counter that tracks the latest request:
+
+{% code title="my-server-status.element.ts" %}
+```typescript
+import { customElement, html, state } from '@umbraco-cms/backoffice/external/lit';
+import { umbHttpClient } from '@umbraco-cms/backoffice/http-client';
+import { UmbLitElement } from '@umbraco-cms/backoffice/lit-element';
+import { tryExecute } from '@umbraco-cms/backoffice/resources';
+
+interface ServerStatus {
+    serverStatus: string;
+}
+
+@customElement('my-server-status')
+export class MyServerStatusElement extends UmbLitElement {
+    #abortController?: AbortController;
+
+    @state()
+    private _status?: string;
+
+    override connectedCallback() {
+        super.connectedCallback();
+        this.#load();
+    }
+
+    override disconnectedCallback() {
+        super.disconnectedCallback();
+        // Cancel the request when the element is removed
+        this.#abortController?.abort();
+    }
+
+    async #load() {
+        // Cancel the previous request, so only the latest one updates the element
+        this.#abortController?.abort();
+        this.#abortController = new AbortController();
+        const signal = this.#abortController.signal;
+
+        const { data } = await tryExecute(this, umbHttpClient.get<{ 200: ServerStatus }>({
+            url: '/umbraco/management/api/v1/server/status',
+            signal,
+        }), { abortSignal: signal });
+
+        // A newer request, or the removal of the element, cancelled this request
+        if (signal.aborted) return;
+
+        if (data) this._status = data.serverStatus;
+    }
+
+    override render() {
+        return html`
+            <p>Server status: ${this._status}</p>
+            <uui-button label="Refresh" @click=${this.#load}></uui-button>
+        `;
+    }
+}
+```
+{% endcode %}
+
+{% hint style="warning" %}
+An element can be disconnected and connected again, for example when it moves to another place in the DOM. The example above loads its data in `connectedCallback()`, so the element loads again after the move. An element that loads its data when a property is set does not load again, because the property does not change. The abort in `disconnectedCallback()` cancels a request that was still running, and the element stays without data. Load the data again in `connectedCallback()`, or do not abort the request in `disconnectedCallback()`.
+{% endhint %}
+
+Functions from a client generated with `@hey-api/openapi-ts` take a `signal` option too. Use the same pattern with a [Custom Generated Client](custom-generated-client.md).

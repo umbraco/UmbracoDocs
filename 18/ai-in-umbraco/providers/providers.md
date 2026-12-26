@@ -11,13 +11,13 @@ Umbraco.AI supports multiple AI providers through installable NuGet packages. Ea
 
 | Provider                                     | Package                       | Capabilities    | Best For                         |
 | -------------------------------------------- | ----------------------------- | --------------- | -------------------------------- |
-| [OpenAI](openai.md)                          | `Umbraco.AI.OpenAI`           | Chat, Embedding, Speech-to-Text | General purpose, most models     |
+| [OpenAI](openai.md)                          | `Umbraco.AI.OpenAI`           | Chat, Embedding, Speech-to-Text, Decision (experimental) | General purpose, most models     |
 | [Anthropic](anthropic.md)                    | `Umbraco.AI.Anthropic`        | Chat            | Claude models, long context      |
 | [Google Gemini](google.md)                   | `Umbraco.AI.Google`           | Chat            | Gemini models, multimodal        |
 | [Amazon Bedrock](amazon.md)                  | `Umbraco.AI.Amazon`           | Chat, Embedding | AWS integration, multiple models |
 | [Microsoft AI Foundry](microsoft-foundry.md) | `Umbraco.AI.MicrosoftFoundry` | Chat, Embedding | Azure, enterprise compliance     |
 | [TypeSafe AI](typesafe.md)                   | `Umbraco.AI.TypeSafe`         | Decision (experimental) | Typed yes/no, pick-one, and score questions |
-| [Cloudflare](cloudflare.md)                  | `Umbraco.AI.Cloudflare`       | Extraction (experimental) | Typed values read out of text |
+| [Cloudflare](cloudflare.md)                  | `Umbraco.AI.Cloudflare`       | Chat, Extraction (experimental) | Workers AI models, AI Gateway, typed values read out of text |
 
 ## Choosing a Provider
 
@@ -27,10 +27,10 @@ Consider these factors when selecting a provider:
 
 | Capability | OpenAI | Anthropic | Google | Amazon | MS Foundry | TypeSafe AI | Cloudflare |
 | ---------- | ------ | --------- | ------ | ------ | ---------- | ----------- | ---------- |
-| Chat           | Yes    | Yes       | Yes    | Yes    | Yes        | No          | No         |
+| Chat           | Yes    | Yes       | Yes    | Yes    | Yes        | No          | Yes        |
 | Embedding      | Yes    | No        | No     | Yes    | Yes        | No          | No         |
 | Speech-to-Text | Yes    | No        | No     | No     | No         | No          | No         |
-| Decision (experimental) | No | No   | No     | No     | No         | Yes         | No         |
+| Decision (experimental) | Yes | No   | No     | No     | No         | Yes         | No         |
 | Extraction (experimental) | No | No | No | No | No | No | Yes |
 
 ### Use Case Fit

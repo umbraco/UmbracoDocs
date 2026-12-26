@@ -51,6 +51,8 @@ The Agent Management API provides endpoints for creating, managing, and running 
         "allowedToolIds": [],
         "allowedToolScopeIds": ["content-read", "search"],
         "outputSchema": null,
+        "memoryMode": "off",
+        "includePersonalContext": true,
         "userGroupPermissions": {}
     },
     "isActive": true,
@@ -106,6 +108,8 @@ Each rule has the following properties (AND between properties, OR within an arr
 | `instructions`         | string   | Agent system prompt                                |
 | `allowedToolIds`       | string[] | Explicit tool permissions                          |
 | `allowedToolScopeIds`  | string[] | Scope-based tool permissions                       |
+| `memoryMode`           | string   | `off` (default), `work`, or `workAndPerson`. See [Agent Memory](../memory.md) |
+| `includePersonalContext` | bool   | Load each user's [personal context](../../../concepts/personal-context.md) (default: `true`) |
 | `outputSchema`         | object   | Optional JSON Schema constraining agent output     |
 | `userGroupPermissions` | object   | Per-user-group permission overrides (keyed by group ID) |
 

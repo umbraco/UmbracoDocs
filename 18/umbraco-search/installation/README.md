@@ -8,7 +8,7 @@ Learn how to install Umbraco Search into your Umbraco CMS.
 
 ## Requirements
 
-Umbraco Search is compatible with Umbraco 17.
+This version of Umbraco Search is compatible with Umbraco 18.
 
 ## NuGet Packages
 

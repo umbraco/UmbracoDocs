@@ -9,7 +9,8 @@ redirects:
     extending: extending/extending.md
     handling-cache-refresher-notifications: extending/handling-cache-refresher-notifications.md
     the-licensing-model: installation/the-licensing-model.md
-    upgrades: upgrades/README.md
+    upgrades: upgrading/upgrades.md
+    upgrades/version-specific: upgrading/version-specific.md
     extending/value-connectors: extending/extending.md
     installing-deploy/streamlining-local-development: getting-started/streamlining-local-development.md
     get-started-with-deploy: getting-started/get-started-with-deploy.md

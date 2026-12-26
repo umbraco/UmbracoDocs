@@ -21,7 +21,6 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - [Element (`element`)](#element-element)
 - [Health (`health`)](#health-health)
 - [Imaging (`imaging`)](#imaging-imaging)
-- [Indexer (`indexer`)](#indexer-indexer)
 - [Language (`language`)](#language-language)
 - [Log Viewer (`log-viewer`)](#log-viewer-log-viewer)
 - [Manifest (`manifest`)](#manifest-manifest)
@@ -37,7 +36,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - [Relation (`relation`)](#relation-relation)
 - [Relation Type (`relation-type`)](#relation-type-relation-type)
 - [Script (`script`)](#script-script)
-- [Searcher (`searcher`)](#searcher-searcher)
+- [Search (`search`)](#search-search)
 - [Server (`server`)](#server-server)
 - [Static File (`static-file`)](#static-file-static-file)
 - [Stylesheet (`stylesheet`)](#stylesheet-stylesheet)
@@ -76,6 +75,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `delete-data-type-folder` — Delete a Data Type folder
 - `get-data-type-folder` — Get information about a Data Type folder
 - `update-data-type-folder` — Update a Data Type folder's details
+- `move-data-type-folder` — Move a Data Type folder and its contents
 - `get-data-type-ancestors-batch` — Get ancestors for multiple Data Types
 - `get-data-type-batch` — Get multiple Data Types by IDs
 - `get-data-type-schema` — Get the JSON Schema for a Data Type
@@ -119,6 +119,8 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `update-document` — Update a document
 - `update-document-properties` — Update or add property values on a document without requiring the full document JSON payload
 - `update-block-property` — Update or add property values within BlockList, BlockGrid, or RichText block content
+- `transfer-document-block-to-library` — Transfer a local block on a document to the Library as a reusable element
+- `disconnect-document-block-from-library` — Disconnect a block from its Library element and turn it back into a local block
 - `put-document-domains` — Update document domains
 - `put-document-notifications` — Update document notifications
 - `put-document-public-access` — Update document public access
@@ -139,7 +141,6 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-document-children` — Get child documents
 - `get-document-siblings` — Get sibling documents
 - `get-document-ancestors` — Get document ancestors
-- `get-document-available-segment-options` — Get available segment options for a document
 - `get-item-document` — Get document item information
 - `delete-document-recycle-bin-item` — Delete a specific item from the recycle bin
 - `get-document-recycle-bin-siblings` — Get sibling items in recycle bin
@@ -164,6 +165,8 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-document-blueprint-folder` — Get blueprint folder information
 - `update-document-blueprint-folder` — Update a blueprint folder
 - `delete-document-blueprint-folder` — Delete a blueprint folder
+- `move-document-blueprint-folder` — Move a blueprint folder and its contents
+- `get-document-blueprint-folder-by-id-array` — Get blueprint folders by IDs
 
 ## Document Version (`document-version`)
 
@@ -189,6 +192,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-icons` — Get available icons
 - `get-document-type-allowed-at-root` — Get Document Types allowed at root
 - `get-document-type-allowed-children` — Get allowed child types
+- `get-document-type-allowed-for-blueprint` — Get the Document Types a document blueprint can be created for
 - `get-all-document-types` — Get all Document Types
 - `search-document-type` — Search for Document Types
 - `validate-document-type` — Validate a Document Type update
@@ -197,6 +201,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `delete-document-type-folder` — Delete a folder
 - `get-document-type-folder` — Get folder info
 - `update-document-type-folder` — Update folder details
+- `move-document-type-folder` — Move a folder and its contents
 - `get-document-type-root` — Get root Document Types
 - `get-document-type-ancestors` — Get Document Type ancestors
 - `get-document-type-children` — Get Document Type children
@@ -231,6 +236,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-element-version` — List element versions
 - `get-element-version-by-id` — Get a specific element version by ID
 - `get-item-element` — Get elements by IDs
+- `get-element-batch` — Get full elements for multiple IDs
 - `get-item-element-folder` — Get element folders by IDs
 - `get-recycle-bin-element-children` — Get child elements in the recycle bin
 - `get-recycle-bin-element-folder-original-parent` — Get the original parent of an element folder in the recycle bin
@@ -265,12 +271,6 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 ## Imaging (`imaging`)
 
 - `get-imaging-resize-urls` — Generate image resize URLs with processing options
-
-## Indexer (`indexer`)
-
-- `get-indexer` — Get all indexers
-- `get-indexer-by-index-name` — Get indexer by index name
-- `post-indexer-by-index-name-rebuild` — Rebuild an index by name
 
 ## Language (`language`)
 
@@ -343,6 +343,7 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `create-media-type-folder` — Create a new folder
 - `delete-media-type-folder` — Delete a folder
 - `update-media-type-folder` — Update folder details
+- `move-media-type-folder` — Move a folder and its contents
 - `create-media-type` — Create a new media type
 - `copy-media-type` — Copy a media type
 - `get-media-type-available-compositions` — Get available compositions
@@ -472,10 +473,12 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-script-tree-siblings` — Get sibling script items
 - `get-script-tree-ancestors` — Get script ancestors
 
-## Searcher (`searcher`)
+## Search (`search`)
 
-- `get-searcher` — Get all searchers
-- `get-searcher-by-searcher-name-query` — Query a specific searcher by name
+- `get-search-indexes` — Get all search indexes
+- `get-search-index` — Get a search index by alias
+- `rebuild-search-index` — Rebuild a search index
+- `search-indexed-content` — Run a free-text query against a search index
 
 ## Server (`server`)
 
@@ -483,7 +486,6 @@ The names shown in parentheses, for example, `(document)` or `(data-type)` refer
 - `get-server-configuration` — Get server configuration
 - `get-server-information` — Get server information
 - `get-server-troubleshooting` — Get server troubleshooting data
-- `get-server-upgrade-check` — Check for server upgrades
 
 ## Static File (`static-file`)
 

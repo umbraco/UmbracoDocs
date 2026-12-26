@@ -31,7 +31,7 @@ Data stored in custom tables are not supported by default by add-ons such as Umb
 * EFCore CLI tool
   * Can be installed by running `dotnet tool install --global dotnet-ef` in the terminal
 
-The tutorial will show how to create custom database tables using a composer and a notification handler. With this pattern, you create and run a similar migration but trigger it in response to a [notification handler](https://docs.umbraco.com/umbraco-cms/fundamentals/code/subscribing-to-notifications).
+The tutorial will show how to create custom database tables using a composer and a notification handler. With this pattern, you create and run a similar migration but trigger it in response to a [notification handler](../fundamentals/code/subscribing-to-notifications.md).
 
 ## Step 1: Create Model Class
 

@@ -4,7 +4,7 @@ description: Getting Started with the DHL shipping provider for Umbraco Commerce
 
 # DHL
 
-The DHL shipping provider adds functionality to ship products via [DHL](https://www.dhl.com/). It is a fully featured shipping provider including realtime rate retrieval for accurate shipment pricing.
+The DHL shipping provider adds functionality to ship products via DHL. It is a fully featured shipping provider including realtime rate retrieval for accurate shipment pricing.
 
 ## [Install DHL](../install-shipping-providers.md)
 

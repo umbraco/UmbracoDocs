@@ -95,10 +95,17 @@ data/Revision/umbraco-ai-settings__ai-settings_abcd1234.uda
 - Default Image Generation profile reference (optional, experimental)
 - Default Decision profile reference (optional, experimental)
 - Default Extraction profile reference (optional, experimental)
+- AI disclosure notice mode
+- The Personal Context switch
+- Values of add-on settings, such as the Agent Memory switch and the Personal Memory policy
 
 **Dependencies:**
 - Any referenced profiles are deployed first
 - A reference to a profile that is missing on the target, or whose capability doesn't match the setting, is left empty. The import does not fail.
+
+On import, an add-on setting that the target hasn't registered, or whose value has the wrong type, is skipped. The rest still import. A setting that the artifact has no value for keeps the target's value. See [Add-on Settings](../../extending/settings/README.md).
+
+An import that changes AI Settings applies on every server from its next run.
 
 ### Prompts (Requires Umbraco.AI.Prompt.Deploy)
 
@@ -114,8 +121,9 @@ data/Revision/umbraco-ai-prompt__article-summarizer_abcd1234.uda
 - Profile reference (if specified)
 - Context IDs and Guardrail IDs
 - Scoping rules
-- Option count, IncludeEntityContext flag, IsActive flag
+- Option count, IncludeEntityContext flag, **Include Personal Context** flag, IsActive flag
 - Tags
+- The user groups that can use the prompt, by alias
 
 **Dependencies:**
 - If linked to a Profile, deploys the Profile first
@@ -135,9 +143,11 @@ data/Revision/umbraco-ai-agent__content-helper_abcd1234.uda
   - **Standard agents**: Instructions, allowed tool IDs, allowed tool scope IDs, context IDs, per-user-group permission overrides, optional output schema
   - **Orchestrated agents**: Workflow ID and workflow-specific settings
 - Surface IDs and scoping rules
+- The user groups that can use the agent, by alias
 - Guardrail IDs
 - Profile reference (if specified)
 - IsActive flag
+- For standard agents, the memory mode and the **Include Personal Context** setting. An artifact with no value for **Include Personal Context** imports as `true`.
 
 **Dependencies:**
 - If linked to a Profile, deploys the Profile first
@@ -158,6 +168,20 @@ User groups are not added as explicit Deploy dependencies. Create them in the ta
 {% hint style="warning" %}
 
 If an agent denies tools for a user group that doesn't exist in the target environment, the import fails. Deploy doesn't drop a deny, because that would give the group's users tools you withheld. Create the user group with the same alias, then deploy the agent again.
+
+{% endhint %}
+
+### User Groups That Can Use an Agent or Prompt
+
+{% hint style="info" %}
+Deploying the user groups of an agent or prompt is available from Umbraco.AI.Agent.Deploy 18.2.0 and Umbraco.AI.Prompt.Deploy 18.1.0.
+{% endhint %}
+
+An agent or prompt can be limited to chosen user groups. Deploy writes these groups by alias, and the import matches each alias to the user group with the same alias on the target site. The deployed list replaces the list on the target site.
+
+{% hint style="warning" %}
+
+If one of the user groups doesn't exist on the target site, the import fails and the error names the missing alias. Deploy never drops the group, because an agent or prompt with no groups left is open to everyone. Create the user group with the same alias, then deploy again.
 
 {% endhint %}
 

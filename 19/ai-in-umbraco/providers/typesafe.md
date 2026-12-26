@@ -70,10 +70,12 @@ The provider sends each Decision request to TypeSafe AI as one HTTP call, howeve
 - The request's state is sent as the content to judge. When there is no state, the first question's instructions are sent instead, because TypeSafe AI requires one.
 - Every question is sent in the same call, keyed by its question ID. The answers come back under the same IDs.
 - A yes/no question is answered with the probability of "yes".
-- Pick-one and score questions are answered with a choice or score, a confidence when reported, and a probability for each option or level. Score probabilities are keyed by level index. Options or levels that TypeSafe AI leaves out are filled in with a probability of 0.
+- Pick-one and score questions are answered with a choice or score, a confidence when reported, and a probability for each candidate or level. TypeSafe AI keys score probabilities by level position, and the provider maps each position to the level `Id` for callers. Candidates or levels that TypeSafe AI leaves out are filled in with a probability of 0.
 - Token usage is recorded once for the call.
 
 This means [asking multiple questions at once](../using-the-api/decision/README.md#asking-multiple-questions-at-once) costs a single request to TypeSafe AI. The provider sets no limit on the number of questions in a request.
+
+TypeSafe AI reads text only. A request with images, or any other content, fails before a call is sent. The failure is an `AIProviderException` in the `InvalidRequest` category. Use a provider that takes images, such as [OpenAI](openai.md), for those requests.
 
 ## Test Connection
 

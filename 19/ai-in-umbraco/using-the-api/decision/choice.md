@@ -1,6 +1,6 @@
 ---
 description: >-
-    Ask the experimental Decision API to pick one of a fixed set of options and read the chosen key.
+    Ask the experimental Decision API to pick one of a fixed set of candidates and read the chosen ID.
 ---
 
 # Pick-One Questions
@@ -9,39 +9,54 @@ description: >-
 Decision is experimental and disabled by default. See [Enabling Decision](README.md#enabling-decision).
 {% endhint %}
 
-Use `AIChoiceDecisionQuestion` to have the model pick one option from a fixed list. The answer is an `AIChoiceDecisionAnswer`, which returns the key of the chosen option.
+Use `ChoiceDecisionQuestion` to have the model pick one candidate from a fixed list. The answer is a `ChoiceDecisionAnswer`, which returns the ID of the chosen candidate.
 
 ## Question Properties
 
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `Instructions` | `string` | Yes | What to decide. |
-| `Options` | `IReadOnlyList<AIDecisionOption>` | Yes | The options to choose from. Between 2 and 255 entries. |
+Create the question with its constructor:
 
-Each `AIDecisionOption` has a `Key` and an optional `Description`:
-
-{% code title="AIDecisionOption.cs" %}
+{% code title="ChoiceDecisionQuestion" %}
 
 ```csharp
-public sealed record AIDecisionOption(string Key, string? Description = null);
+new ChoiceDecisionQuestion(
+    string id,
+    IReadOnlyList<DecisionCandidate> candidates,
+    string? instructions = null)
 ```
 
 {% endcode %}
 
-- `Key` is the value returned when the option is chosen. Keys must be unique and not empty. Keys are compared exactly, including case.
-- `Description` explains what the key means. Add one when the key alone is not clear, such as an ID.
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `id` | Yes | Identifies the question, and keys its answer in the response. Must not be blank, and must be unique within the request. |
+| `candidates` | Yes | The candidates to choose from. Between 2 and 255 entries. |
+| `instructions` | Yes | What to decide. Umbraco AI rejects a question with blank instructions. |
 
-Pass the content to judge as the `state` argument of `AskAsync`, or as the request's `State`. Questions also have an optional `Id`. See [Requests, Questions, and Answers](README.md#requests-questions-and-answers).
+Each `DecisionCandidate` has an `Id` and a `Description`:
+
+{% code title="DecisionCandidate" %}
+
+```csharp
+new DecisionCandidate(string id, string description)
+```
+
+{% endcode %}
+
+- `Id` is the value returned when the candidate is chosen. IDs must be unique and not blank. IDs are compared exactly, including case.
+- `Description` explains what the candidate means. It must not be empty, so repeat the ID when the ID is already clear.
+
+Pass the content to judge as the `State` of the `DecisionRequest`. See [Requests, Questions, and Answers](README.md#requests-questions-and-answers).
 
 ## Answer Properties
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `Choice` | `string` | The `Key` of the chosen option, exactly as you supplied it. |
-| `Probabilities` | `IReadOnlyDictionary<string, double>` | The estimated probability for every option, keyed by option key. The probabilities add up to 1. |
-| `Confidence` | `double?` | The provider's own confidence in `Choice`, from 0.0 to 1.0. `null` when the provider does not report one. Values from different providers are not comparable. |
+| `SelectedCandidateId` | `string` | The `Id` of the chosen candidate, exactly as you supplied it. |
+| `Probabilities` | `IReadOnlyList<DecisionProbability>` | The estimated probability for every candidate. Each entry has an `Id` and a `Value`. The values add up to 1. |
 
-`AskAsync` returns an `AIDecisionResponse<AIChoiceDecisionAnswer>`. Read the answer from its `Answer` property. The response also has `ModelId` and `Usage`.
+Read the provider's own confidence in the choice from `answer.AdditionalProperties` under the `confidence` key. The key is missing when the provider does not report one. See [Requests, Questions, and Answers](README.md#requests-questions-and-answers).
+
+Look up the answer with `response.GetAnswer(id)`. The answer can also be an `UnansweredDecisionAnswer`, if the model did not answer. See [Unanswered questions](README.md#unanswered-questions).
 
 ## Example
 
@@ -51,7 +66,10 @@ The following service routes a support message to a team:
 
 ```csharp
 #pragma warning disable UMBRACOAI_DECISION
+#pragma warning disable MEAI001
 
+using System.Text.Json;
+using Microsoft.Extensions.AI;
 using Umbraco.AI.Core.Decision;
 
 namespace MyProject.Services;
@@ -65,24 +83,30 @@ public class SupportRouter
         _decisionService = decisionService;
     }
 
-    public async Task<string> RouteAsync(string message, CancellationToken cancellationToken)
+    public async Task<string?> RouteAsync(string message, CancellationToken cancellationToken)
     {
-        var response = await _decisionService.AskAsync(
+        var question = new ChoiceDecisionQuestion(
+            "team",
+            [
+                new DecisionCandidate("billing", "Invoices, payments, and refunds"),
+                new DecisionCandidate("technical", "Errors, bugs, and how-to questions"),
+                new DecisionCandidate("sales", "Pricing and new purchases")
+            ],
+            "Which team should handle this message?");
+
+        var request = new DecisionRequest([question])
+        {
+            State = JsonSerializer.SerializeToElement(message)
+        };
+
+        DecisionResponse response = await _decisionService.GetDecisionAsync(
             decision => decision.WithAlias("support-routing"),
-            new AIChoiceDecisionQuestion
-            {
-                Instructions = "Which team should handle this message?",
-                Options =
-                [
-                    new AIDecisionOption("billing", "Invoices, payments, and refunds"),
-                    new AIDecisionOption("technical", "Errors, bugs, and how-to questions"),
-                    new AIDecisionOption("sales", "Pricing and new purchases")
-                ]
-            },
-            message,
+            request,
             cancellationToken);
 
-        return response.Answer.Choice; // "billing", "technical", or "sales"
+        return response.GetAnswer("team") is ChoiceDecisionAnswer answer
+            ? answer.SelectedCandidateId // "billing", "technical", or "sales"
+            : null;
     }
 }
 ```

@@ -15,7 +15,7 @@ A capability represents a type of AI operation. Providers implement capabilities
 | **Embedding**       | Vector embeddings for semantic search           | `IEmbeddingGenerator<string, Embedding<float>>` |
 | **Speech-to-Text**  | Audio transcription and voice input             | `ISpeechToTextClient`                           |
 | **Image Generation** | Text-to-image generation and image editing (experimental) | `IImageGenerator` |
-| **Decision**        | Typed yes/no, pick-one, and score answers (experimental) | None. Uses the Umbraco AI `IAIDecisionClient` |
+| **Decision**        | Typed yes/no, pick-one, and score answers (experimental) | `IDecisionClient` |
 | **Extraction**      | Typed values such as text, numbers, dates, and lists read out of text (experimental) | None. Uses the Umbraco AI `IAIExtractionClient` |
 
 ## Chat Capability
@@ -116,28 +116,34 @@ var response = await _imageGenerationService.GenerateImagesAsync(
 ## Decision Capability
 
 {% hint style="warning" %}
-Decision is **experimental**. It is hidden unless the `Umbraco:AI:Experimental:Decision` feature flag is enabled. The C# API surface carries the `UMBRACOAI_DECISION` diagnostic, which consumers must suppress. See [Decision](../using-the-api/decision/README.md) for how to enable it.
+Decision is **experimental**. It is hidden unless the `Umbraco:AI:Experimental:Decision` feature flag is enabled. The C# API surface carries the `UMBRACOAI_DECISION` and `MEAI001` diagnostics, which consumers must suppress. See [Decision](../using-the-api/decision/README.md) for how to enable it.
 {% endhint %}
 
 The Decision capability answers a typed question instead of returning free text:
 
 - Yes/no questions, answered with a probability
-- Pick-one questions, answered with the key of one of 2 to 255 options
+- Pick-one questions, answered with the ID of one of 2 to 255 candidates
 - Score questions, answered against 2 to 10 labelled levels
 
-Microsoft.Extensions.AI has no abstraction for this kind of model. Decision uses the Umbraco AI `IAIDecisionClient` interface instead.
+Decision uses the Microsoft.Extensions.AI `IDecisionClient` interface and its request, question, and answer types.
 
 {% code title="Example.cs" %}
 
 ```csharp
 #pragma warning disable UMBRACOAI_DECISION
+#pragma warning disable MEAI001
 
-var response = await _decisionService.AskAsync(
-    new AIBinaryDecisionQuestion { Instructions = "Is this comment spam?" },
-    commentText);
+var request = new DecisionRequest([new BinaryDecisionQuestion("spam", "Is this comment spam?")])
+{
+    State = JsonSerializer.SerializeToElement(commentText)
+};
 
-// response.Answer.TrueProbability is the chance of "yes"; IsTrue() applies a 0.5 threshold
-bool isSpam = response.Answer.IsTrue();
+DecisionResponse response = await _decisionService.GetDecisionAsync(
+    decision => decision.WithAlias("spam-check"),
+    request);
+
+// TrueProbability is the chance of "yes". The answer is unanswered if the model declined.
+bool isSpam = response.GetAnswer("spam") is BinaryDecisionAnswer { TrueProbability: >= 0.5 };
 ```
 
 {% endcode %}
@@ -312,7 +318,7 @@ public interface IAISpeechToTextCapability : IAICapability
 [Experimental("UMBRACOAI_DECISION")]
 public interface IAIDecisionCapability : IAICapability
 {
-    Task<IAIDecisionClient> CreateClientAsync(
+    Task<IDecisionClient> CreateClientAsync(
         object? settings = null,
         string? modelId = null,
         CancellationToken cancellationToken = default);

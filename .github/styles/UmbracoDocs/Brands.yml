@@ -10,14 +10,15 @@ scope: text
 ignorecase: true
 # Sorted alphabetically for easier maintenance.
 swap:
-# Use negative lookbehind to ignore matches inside markdown links `[text](link)` or inline code `code`
-  '(?<![\[`(])\bazure\b(?![.\w/-]*\))': "Azure"
+# Use negative lookbehind to ignore matches inside markdown links `[text](link)` or inline code `code`.
+# The `code title="..."` lookbehind skips file paths in code block captions, such as `.github/workflows/deploy.yml`.
+  '(?<![\[`(])(?<!code title="[^"]*)\bazure\b(?![.\w/-]*\))': "Azure"
   '(?<![\[`])\bazure devops\b': "Azure DevOps"
   '(?<![\[`])\bchrome\b': "Chrome"
   '(?<![\[`])\bcloudflare\b': "Cloudflare"
   '(?<![\[`])\bfirefox\b': "Firefox"
   '(?<![\[`\/\.])\bgitbook\b': "GitBook"
-  '(?<![\[`])\bgithub\b': "GitHub"
+  '(?<![\[`])(?<!code title="[^"]*)\bgithub\b': "GitHub"
   '(?<![\[`])\bmacos\b': "macOS"
   '(?<![\[`(])\bmicrosoft\b(?![.\w/-]*\))': "Microsoft"
   '(?<![\[`])\bnginx\b': "NGINX"

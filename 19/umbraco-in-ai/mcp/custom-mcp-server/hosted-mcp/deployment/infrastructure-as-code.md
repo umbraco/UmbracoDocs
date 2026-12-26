@@ -8,7 +8,7 @@ description: >-
 
 This guide provisions the hosted MCP Worker with [OpenTofu](https://opentofu.org/) or Terraform. Terraform creates the Cloudflare resources and renders the Worker configuration. Wrangler then uploads the Worker code.
 
-The [Deployment](README.md) guide covers the imperative path, where you run `wrangler` commands by hand. Use Infrastructure as Code when you want a repeatable, version-controlled setup, or when you run more than one environment.
+The [Deployment](./) guide covers the imperative path, where you run `wrangler` commands by hand. Use Infrastructure as Code when you want a repeatable, version-controlled setup, or when you run more than one environment.
 
 {% hint style="info" %}
 The examples use the `tofu` command. Every command works with `terraform` as well. Set `TF_BIN=terraform` where the scripts read it.
@@ -18,26 +18,26 @@ The examples use the `tofu` command. Every command works with `terraform` as wel
 
 The two tools own different parts of the deployment. Terraform creates the durable resources. Wrangler owns everything tied to a specific code version.
 
-| Resource | Terraform | Wrangler |
-|----------|-----------|----------|
-| KV namespace | Creates | Reads the ID |
-| Worker shell (the named Worker) | Creates | – |
-| `COOKIE_ENCRYPTION_KEY` secret | Generates the value | Pushes it to the Worker |
-| Worker code (`src/worker.ts` bundle) | – | Uploads |
-| KV and Durable Object bindings, migrations | – | Uploads |
-| Custom domain and DNS | – | Provisions on deploy |
-| `wrangler.toml` | Renders it | Reads it |
+| Resource                                   | Terraform           | Wrangler                |
+| ------------------------------------------ | ------------------- | ----------------------- |
+| KV namespace                               | Creates             | Reads the ID            |
+| Worker shell (the named Worker)            | Creates             | –                       |
+| `COOKIE_ENCRYPTION_KEY` secret             | Generates the value | Pushes it to the Worker |
+| Worker code (`src/worker.ts` bundle)       | –                   | Uploads                 |
+| KV and Durable Object bindings, migrations | –                   | Uploads                 |
+| Custom domain and DNS                      | –                   | Provisions on deploy    |
+| `wrangler.toml`                            | Renders it          | Reads it                |
 
 Terraform creates only the Worker shell, not its code. Attaching a custom domain requires an existing deployment, so Wrangler owns the domain. This split lets you re-run `tofu apply` without fighting a `wrangler deploy`.
 
 ## Prerequisites
 
-- A [Cloudflare account](https://dash.cloudflare.com/sign-up) and its account ID
-- A Cloudflare API token with `Workers Scripts:Edit`, `Workers KV Storage:Edit`, and `DNS:Edit` (for a custom domain)
-- [OpenTofu](https://opentofu.org/docs/intro/install/) 1.7+ or Terraform 1.7+
-- The [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
-- A checkout of your MCP source repository (the one containing `src/worker.ts`)
-- An Umbraco instance with an OAuth client registered (see [Umbraco Setup](umbraco-setup.md))
+* A [Cloudflare account](https://dash.cloudflare.com/sign-up) and its account ID
+* A Cloudflare API token with `Workers Scripts:Edit`, `Workers KV Storage:Edit`, and `DNS:Edit` (for a custom domain)
+* [OpenTofu](https://opentofu.org/docs/intro/install/) 1.7+ or Terraform 1.7+
+* The [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
+* A checkout of your MCP source repository (the one containing `src/worker.ts`)
+* An Umbraco instance with an OAuth client registered (see [Umbraco Setup](umbraco-setup.md))
 
 ## Project Layout
 
@@ -250,7 +250,7 @@ output "worker_host" {
 {% endcode %}
 
 {% hint style="info" %}
-The only secret Terraform generates is `COOKIE_ENCRYPTION_KEY`. `UMBRACO_BASE_URL` and `UMBRACO_OAUTH_CLIENT_ID` are not secrets, so they render into `[vars]`. To keep them out of the config file, push them as secrets instead, as shown in the [Deployment](README.md) guide.
+The only secret Terraform generates is `COOKIE_ENCRYPTION_KEY`. `UMBRACO_BASE_URL` and `UMBRACO_OAUTH_CLIENT_ID` are not secrets, so they render into `[vars]`. To keep them out of the config file, push them as secrets instead, as shown in the [Deployment](./) guide.
 {% endhint %}
 
 ## Step 5: Provision the Infrastructure
@@ -350,11 +350,11 @@ To run the Worker on your machine, follow the [Local Development Setup](local-de
 1. Visit the Worker URL in a browser. You should see the landing page.
 2. Visit `/info` to confirm the configuration and tool collections. This requires `ENABLE_INFO_ENDPOINT=true`.
 3. Stream logs with `wrangler tail`.
-4. Connect with the [MCP Inspector](https://inspector.tools.modelcontextprotocol.io/) to test the OAuth flow.
+4. Connect with the MCP Inspector to test the OAuth flow.
 
 ## Next Steps
 
-- [Deployment](README.md) — the imperative Wrangler path and monitoring.
-- [Architecture](../architecture.md) — the auth flow and three-tier configuration.
-- [Multi-Site Deployments](multi-site.md) — serve multiple Umbraco instances from one Worker.
-- [Security](../security.md) — token isolation, consent, and CSRF protection.
+* [Deployment](./) — the imperative Wrangler path and monitoring.
+* [Architecture](../architecture.md) — the auth flow and three-tier configuration.
+* [Multi-Site Deployments](multi-site.md) — serve multiple Umbraco instances from one Worker.
+* [Security](../security.md) — token isolation, consent, and CSRF protection.

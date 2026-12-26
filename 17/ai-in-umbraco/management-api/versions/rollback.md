@@ -35,20 +35,41 @@ This endpoint does not accept a request body.
 
 {% endcode %}
 
+### Rollback refused
+
+The service can refuse a rollback when the restored state is no longer valid. For example, the alias is now used by another entity, or a notification handler cancels the save. The response is `400 Bad Request` with the reason in `detail`.
+
+{% code title="400 Bad Request" %}
+
+```json
+{
+    "title": "Rollback refused",
+    "status": 400,
+    "detail": "A profile with alias 'content-assistant' already exists."
+}
+```
+
+{% endcode %}
+
+An unsupported `entityType` also returns `400 Bad Request`, with the title `Unknown entity type`.
+
 ### Not Found
+
+The entity or the version doesn't exist, or you don't have access to the entity.
 
 {% code title="404 Not Found" %}
 
 ```json
 {
-    "type": "https://tools.ietf.org/html/rfc7231#section-6.5.4",
-    "title": "Rollback failed",
+    "title": "Version not found",
     "status": 404,
-    "detail": "Version not found for this entity."
+    "detail": "Version 3 was not found."
 }
 ```
 
 {% endcode %}
+
+A missing entity returns the title `Entity not found`.
 
 ## Examples
 

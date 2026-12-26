@@ -2,7 +2,7 @@
 
 ## Code of Conduct
 
-This project and everyone participating in it, is governed by the \[our Code of Conduct]\[code of conduct].
+This project and everyone participating in it is governed by [our Code of Conduct](https://github.com/umbraco/.github/blob/main/.github/CODE_OF_CONDUCT.md).
 
 ## What can I contribute?
 
@@ -13,7 +13,7 @@ We categorise pull requests (PRs) into two categories:
 | Small PRs | Bug fixes and small improvements - can be recognized by seeing a small number of changes and possibly a small number of new files.                                                                       |
 | Large PRs | New features and large refactorings - can be recognized by seeing a large number of changes, plenty of new files, updates to package manager files (NuGet’s packages.config, NPM’s packages.json, etc.). |
 
-We’re usually able to handle small PRs pretty quickly. A community volunteer will do the initial review and flag it for Umbraco HQ as “community tested”. If everything looks good, it will be merged pretty quickly \[as per the described process]\[review process].
+We’re usually able to handle small PRs pretty quickly. A community volunteer will do the initial review and flag it for Umbraco HQ as “community tested”. If everything looks good, it will be merged pretty quickly [as per the described process](https://github.com/umbraco/Umbraco-CMS/blob/main/.github/contributing-creating-a-pr.md#the-review-process).
 
 We would love to follow the same process for larger PRs but this is not always possible due to time limitations and priorities that need to be aligned. We don’t want to put up any barriers, but this document should set the correct expectations.
 

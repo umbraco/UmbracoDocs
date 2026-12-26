@@ -242,7 +242,7 @@ To configure the reCAPTCHA value, see the [reCAPTCHA configuration](../developer
 
 By adding the SMTP settings in the `appsettings.json` file, you can send out emails from your Umbraco installation. It is required in order for your form to be able to send emails on submission.
 
-To configure the SMTP settings, see the [Global Settings](https://docs.umbraco.com/umbraco-cms/reference/configuration/globalsettings#smtp-settings) article.
+To configure the SMTP settings, see the [Global Settings](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/globalsettings) article.
 
 ## Step 6: Rendering the Contact Form
 

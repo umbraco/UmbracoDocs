@@ -24,7 +24,7 @@ In an Umbraco context, this means you should not create or edit template, script
 
 Similarly, you shouldn't use InMemory modelsbuilder, since that also relies on creating files on the disk. While this is not a hard requirement, it doesn't provide any value unless you are live editing your site.
 
-Instead, configure models builder to use "source code" mode in development, and "none" in production, as [described when using runtime modes](https://docs.umbraco.com/umbraco-cms/fundamentals/setup/server-setup/runtime-modes).
+Instead, configure models builder to use "source code" mode in development, and "none" in production, as [described when using runtime modes](../../runtime-modes.md).
 
 ### Logs
 
@@ -44,7 +44,7 @@ The `/umbraco/Data/` directory is used to store temporary files, such as file up
 
 It's recommended to not store media in the writable layer. This is for similar performance reasons as logs, but also for practical hosting reasons. You likely want to persist media files between containers.
 
-One solution is to use bind mounts. The ideal setup, though, is to store the media and ImageSharp cache externally. For more information, refer to the [Azure Blob Storage documentation](https://docs.umbraco.com/umbraco-cms/extending/filesystemproviders/azure-blob-storage).
+One solution is to use bind mounts. The ideal setup, though, is to store the media and ImageSharp cache externally. For more information, refer to the [Azure Blob Storage documentation](../../../extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage.md).
 
 ### Required files
 

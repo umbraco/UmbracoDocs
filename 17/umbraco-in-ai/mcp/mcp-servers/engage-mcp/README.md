@@ -8,8 +8,10 @@ The Engage [MCP Server](../../../concepts/model-context-protocol.md#mcp-servers)
 
 Like the [CMS Developer MCP Server](../cms-developer-mcp/README.md), this MCP Server acts as a secure gateway between your Umbraco installation and MCP-compatible AI environments. These include Claude (Desktop or Code), Cursor, and GitHub Copilot. It talks directly to the Umbraco Engage Management API, the same API layer that powers the Engage backoffice sections.
 
+The Engage MCP Server is available as a local MCP server and as a hosted MCP server, both on Umbraco Cloud and self-hosted. For hosted use, see [Set Up a Hosted MCP Server](../../setup-a-hosted-mcp-server/README.md) and [Hosted MCP Setup](../../connect-to-an-mcp-server/hosted-mcp-setup/README.md). For local use, see [Getting started](#getting-started).
+
 {% hint style="info" %}
-The Engage MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix.
+The Engage MCP Server automatically chains to the [CMS Developer MCP Server](../cms-developer-mcp/README.md), proxying its tools with a `cms--` prefix. Chaining is not turned on for the hosted Engage MCP Server on Umbraco Cloud.
 
 This gives your AI agent access to both Engage and CMS capabilities in a single session. It is useful when personalization rules, A/B tests, or campaigns need to reference real documents, media, or content types.
 

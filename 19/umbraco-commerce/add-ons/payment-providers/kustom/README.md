@@ -22,6 +22,6 @@ To Install the Kustom payment provider, see the [Install Payment Providers](../i
 
 Here are a few useful links to help you learn more about the Kustom payment provider and the Kustom API:
 
-* [Kustom developer documentation](https://docs.kustom.com/)
+* [Kustom developer documentation](https://docs.kustom.co/)
 * [Payment provider source code](https://github.com/umbraco/Umbraco.Commerce.PaymentProviders.Kustom)
 * [Payment provider issue tracker](https://github.com/umbraco/Umbraco.Commerce.Issues/issues)

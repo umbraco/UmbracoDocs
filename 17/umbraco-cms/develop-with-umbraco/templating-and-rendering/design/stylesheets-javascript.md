@@ -2,7 +2,7 @@
 description: Information on working with stylesheets and JavaScript in Umbraco.
 ---
 
-# Stylesheets And JavaScript
+# Stylesheets and JavaScript
 
 Stylesheets and JavaScript files control the appearance and behavior of your website. In Umbraco, these files live in the `wwwroot` folder of your project. You can also manage them from the backoffice.
 
@@ -88,7 +88,7 @@ Navigate to the template where you would like to reference your scripts:
 
 ## Rich Text Editor styling
 
-Editor styles are configured using the Style Menu in RTE. To provide editors with predefined styles such as classes, tags, or IDs, you must configure them as part of the Style Menu configuration. For more information, see the [Rich Text Editor](https://docs.umbraco.com/umbraco-cms/fundamentals/backoffice/property-editors/built-in-umbraco-property-editors/rich-text-editor/style-menu#creating-a-custom-style-select-menu) article.
+Editor styles are configured using the Style Menu in RTE. To provide editors with predefined styles such as classes, tags, or IDs, you must configure them as part of the Style Menu configuration. For more information, see the [Rich Text Editor](../../../model-your-content/property-editors/built-in-umbraco-property-editors/rich-text-editor/style-menu.md) article.
 
 {% hint style="info" %}
 Styles defined in your CSS must still exist for the frontend, but they will not automatically appear in the Rich Text Editor.

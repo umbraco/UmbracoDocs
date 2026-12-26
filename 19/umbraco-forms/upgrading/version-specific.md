@@ -117,7 +117,11 @@ The following types are removed from `Umbraco.Forms.Examine`:
 * `RecordValueSetValidator`
 * `UmbracoFormsRecordRecordIndex`
 
-To index or remove a record from custom code, use `IFormRecordIndexingService`.
+To index or remove a record from custom code, use `IFormRecordIndexingService`. Its `AddOrUpdateAsync(Record)` and `DeleteAsync(Guid)` methods are obsolete. Use the overloads that take a `CancellationToken` instead. A custom implementation of the interface keeps working: the new overloads call the old methods by default.
+
+An index written by Forms 18 can't be searched by Forms 19. After an upgrade from Forms 17 or 18, each server resets the records index on its first start. It then fills the index again from the database. Each server does this once. Searching entries on that server gives incomplete results until the index is filled.
+
+`IRecordReaderService` no longer returns the values of sensitive fields.
 
 ### Single-choice dropdown settings
 
@@ -161,6 +165,34 @@ The analytics Management API changes as follows:
 * `ChartDataBuilder.BuildMultiMetricTimeSeriesChart` takes lists of metrics and series.
 
 `AnalyticsQueryResult.UniqueMembers` is obsolete. Ask `/analytics/submissions` for `uniqueMembers` and read it from `totals` instead.
+
+### Workflow settings checked when a form is saved
+
+This change was introduced in version 19.0.0. It affects you if a form has a workflow with one of the settings below.
+
+Saving a form now refuses these workflow settings:
+
+* A **Sender Email** that isn't an email address.
+* A **Sender Email** taken from the submission, such as `{email}` or `{member.email}`. Such a workflow sends, but lets a visitor choose the From address. Use a fixed address or a `[…]` placeholder instead.
+* A Post to URL, Post as XML or Slack URL that isn't a full `http://` or `https://` address.
+* A Post as XML workflow without a **Method**.
+
+The check applies to saves from the backoffice, the Management API and Umbraco Deploy. Existing forms aren't changed, but a form with one of these settings can't be saved until you change the setting.
+
+### CSV export on CsvHelper 34
+
+This change was introduced in version 19.0.0. It affects you if custom code inherits from `CsvExportTypeBase`, or if you set `CsvExportDelimiter`.
+
+The CSV exports now use CsvHelper 34, which replaces most of the CsvHelper 33 API. The exported files don't change.
+
+Custom export types that inherit from `CsvExportTypeBase` need these changes:
+
+* `GetWriterConfiguration()` returns `CsvWriterOptions` instead of `IWriterConfiguration`.
+* `ConfigureContext(CsvContext)` is removed. To control how dates are written, override `FormatDateTime(DateTime, string?)` instead.
+
+Custom code that uses CsvHelper directly must be updated to CsvHelper 34 too.
+
+The [`CsvExportDelimiter`](../developer/configuration/README.md#csvexportdelimiter) setting must be a single ASCII character other than a carriage return, a line feed or `"`. An empty value still falls back to a comma. Any other value stops the site from starting, with an error that names the setting. Before, a longer value was used as it was.
 
 ### Forms Delivery API OpenAPI document
 

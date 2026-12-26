@@ -15,7 +15,7 @@ Property Actions appear as a small button next to the property label, which expa
 ## Registering a Property Action
 
 {% hint style="info" %}
-Before creating a Property Action, make sure you are familiar with the [Extension Registry in Umbraco](https://docs.umbraco.com/umbraco-cms/customizing/extending-overview/extension-registry/extension-registry).
+Before creating a Property Action, make sure you are familiar with the [Extension Registry in Umbraco](../extending-overview/extension-registry/).
 {% endhint %}
 
 Here is how you can register a new Property Action:

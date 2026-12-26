@@ -96,7 +96,7 @@ Having previously exported content and schema to a zip file, you can import this
 You can upload the file via the browser. You can choose to import everything from the archive file, or only content, schema, or files.
 
 {% hint style="info" %}
-Deploy does not touch the default maximum upload size, but you can [configure this yourself by following the CMS documentation](https://docs.umbraco.com/umbraco-cms/reference/configuration/maximumuploadsizesettings). On Umbraco Cloud, the upload size limit is 500 MB.
+Deploy does not touch the default [maximum upload size](https://docs.umbraco.com/umbraco-cms/develop-with-umbraco/configuration/maximumuploadsizesettings), but you can configure this yourself by following the CMS documentation. On Umbraco Cloud, the upload size limit is 500 MB.
 {% endhint %}
 
 ![Import (step 2)](../../.gitbook/assets/import-modal-2.png)

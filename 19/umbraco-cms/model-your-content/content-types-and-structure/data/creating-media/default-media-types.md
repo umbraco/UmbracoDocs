@@ -82,5 +82,5 @@ The `UmbracoMediaVideo` media type has the following properties:
 ![MediaVideo](../../../../.gitbook/assets/umbraco-media-video-media-type.png)
 
 {% hint style="info" %}
-You can also create localization files for Media Types. You can read more about this in the [Document Type Localization](../defining-content/document-type-localization.md) article.
+You can also create localization files for Media Types. You can read more about this in the [Content Type Localization](../defining-content/content-type-localization.md) article.
 {% endhint %}

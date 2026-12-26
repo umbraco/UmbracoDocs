@@ -16,6 +16,57 @@ Check the [Version Specific Upgrade Notes](upgrading/version-specific.md) articl
 
 This section contains the release notes for Umbraco Workflow 17, including all changes for this version.
 
+### [17.6.3](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.6.3) (December 16 2026)
+
+{% hint style="warning" %}
+This version includes a migration that deletes duplicate content review records. Back up the database before upgrading.
+{% endhint %}
+
+#### Content review fixes
+
+* Fixes pages being listed more than once in **Workflow** > **Content reviews** and in the content review export. The Content reviews settings screen added a copy of each new review every time **Save** was clicked. Reviews on invariant documents were also stored under the default language, where the document editor did not find them again [#196](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/196).
+* Adds a migration that removes the duplicate content review records already stored. For each page and language, the most recent configuration is kept. Where a page has more than one due date and has never been reviewed, the earliest due date is kept.
+* Content review groups are now inherited in the same way as content approval groups. A document uses the group set for its own language. When none is set, it uses the group set for the default language. This applies to the content type and to each ancestor in turn.
+* Fixes invariant documents not inheriting a review group from an ancestor that varies by culture. These documents showed no inherited group in the **Content reviews** box and were missing from the reviewer's **Stale content** list.
+* Fixes the **Stale content** list missing a reviewer's documents when more than 100 reviews assigned to other groups were due earlier.
+
+{% hint style="info" %}
+
+A document in a non-default language, with no review group set for that language, now inherits the review group set for the default language. These documents can start to appear in the **Stale content** list and in reminder emails for that group.
+
+{% endhint %}
+
+#### Performance improvements
+
+* Improves Backoffice performance on sites with many active workflows or many content reviews. The pending approval and pending review flags no longer query the database for every document tree, item, and search response.
+* The content review lists read only the requested page of results. Previously, every review that was due was read in full to show one page.
+* Adds a database index to the content review table. The index is added by a migration when upgrading.
+* A pending review flag can take up to one minute to appear after a review becomes due.
+* The `IInstancesRepository`, `IContentReviewNodeRepository`, and `IContentReviewConfigRepository` interfaces have new methods. Each has a default implementation, so custom implementations do not need to change.
+
+#### Other bug fixes
+
+* Fixes notification emails sent to an approval group's email address showing raw keys, such as `[summary]`, in the summary. This happened when the group had no group language set. The email now uses the default language [#206](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/206).
+
+### [17.6.2](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.6.2) (December 10 2026)
+
+* Fixes the external approval page showing a "Page Not Found" message in the content preview on headless sites. The new `ExternalApprovalPreviewUrlProviderAlias` setting selects a URL provider, and the approval page shows the external preview URL from that provider. Refer to the [External Approval](getting-started/external-approval.md#content-preview) article for details [#204](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/204).
+* Fixes **View differences**, the segment selector, and the preview environments menu failing on the external approval page. These features required a Backoffice login, which a reviewer using the approval link does not have.
+* The segment selector on the external approval page lists only the segments the content has values for. The preview environments menu shows the selected environment in the approval page instead of opening a new tab.
+* The constructor of `ExternalApprovalController` has changed. The previous constructor is obsolete and is removed in Workflow 19. The `Complete` action has moved to the new `CompleteExternalApprovalController`, with no change to the URL.
+* Fixes the comment field in the approval request dialog not letting the last character be deleted [#205](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/205).
+* The approval request dialog no longer shows a validation message on a mandatory field before the field has been edited. The submit button is disabled while a mandatory field is empty.
+* Fixes the approval request dialog not opening for Release Sets. The submit button in the dialog for a Release Set is labeled **Request approval**.
+* Fixes the items and tasks in a Release Set not showing on Umbraco CMS 17.8 and later.
+* While a Release Set is in a workflow, the Release Set workspace shows the **Workflow detail** button and hides **Save** and **Save and publish**. The preview, differences, and attachment actions are not shown in the workflow detail for a Release Set, as they do not apply to Release Sets.
+* A new Release Set can't be saved until it has a name. **Save and publish** is hidden until the Release Set has been saved.
+* Workflow lists show the name of the Release Set for a Release Set workflow, and link to the Release Set instead of the document workspace.
+
+### [17.6.1](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.6.1) (November 30 2026)
+
+* Rejecting a change opened the "assign to" dialog missing the author's name. The dialog also opened when there was no earlier approval stage to choose from, such as in a single-stage workflow, where a reject should go straight back to the author. Both came from the reject action never learning which task was current, due to the Workflow manager context not resolving [#200](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/200).
+* Approving the last stage of a workflow briefly showed the no-permission alert in place of the action buttons, as the modal closed. The actions panel no longer modifies its content if there is no active task, so the modal closes without the message appearing [#201](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/201).
+
 ### [17.6.0](https://github.com/umbraco/Umbraco.Workflow.Issues/issues?q=is%3Aissue+is%3Aclosed+label%3Arelease%2F17.6.0) (November 17 2026)
 
 * Fixes the scheduled date, status, and type text in workflow emails showing a raw localization key, such as `[scheduledforat]`. The key appeared when the recipient's culture had no translation. The text now falls back to the default culture [#197](https://github.com/umbraco/Umbraco.Workflow.Issues/issues/197).

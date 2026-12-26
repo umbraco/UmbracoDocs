@@ -167,12 +167,12 @@ namespace Umbraco.Engage.StarterKit.CookieBot
 {% code overflow="wrap" lineNumbers="true" %}
 ```cs
 using Umbraco.Cms.Core.Composing;
-using Umbraco.Engage.Common.Composing;
+using Umbraco.Engage.Infrastructure;
 using Umbraco.Engage.Infrastructure.Permissions.ModulePermissions;
 
 namespace Umbraco.Engage.StarterKit.CookieBot
 {
-    [ComposeAfter(typeof(UmbracoEngageApplicationComposer))]
+    [ComposeAfter(typeof(UmbracoEngageInfrastructureComposer))]
     public class CookieBotComposer : IComposer
     {
         public void Compose(IUmbracoBuilder builder)

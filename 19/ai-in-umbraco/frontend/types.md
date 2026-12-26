@@ -408,30 +408,32 @@ type UaiDecisionQuestion = UaiBinaryDecisionQuestion | UaiChoiceDecisionQuestion
 interface UaiBinaryDecisionQuestion {
     kind: "binary";
     instructions: string;
-    trueCriteria?: string;
-    falseCriteria?: string;
+    trueDescription?: string;
+    falseDescription?: string;
 }
 
 interface UaiChoiceDecisionQuestion {
     kind: "choice";
     instructions: string;
-    /** 2 to 255 options with unique, non-empty keys. */
-    options: UaiDecisionOption[];
+    /** 2 to 255 candidates with unique, non-empty ids. */
+    candidates: UaiDecisionCandidate[];
 }
 
-interface UaiDecisionOption {
-    key: string;
+interface UaiDecisionCandidate {
+    id: string;
     description?: string;
 }
 
 interface UaiScoreDecisionQuestion {
     kind: "score";
     instructions: string;
-    /** 2 to 10 levels, lowest first. A level's position is its index. */
+    /** 2 to 10 levels, lowest first. */
     levels: UaiDecisionScoreLevel[];
 }
 
 interface UaiDecisionScoreLevel {
+    /** Optional. A level with no id is identified by its position ("0", "1", ...). */
+    id?: string;
     description: string;
 }
 ```
@@ -440,12 +442,16 @@ interface UaiDecisionScoreLevel {
 
 ### UaiDecisionResult
 
-A union of the three result types. Each result has the same `kind` as its question. `confidence` is only reported for choice and score results, and is left out when the provider does not report one.
+A union of the result types. Each result has the same `kind` as its question, unless the model did not answer. In that case the result is a `UaiUnansweredDecisionResult`. `confidence` is only reported for choice and score results, and is left out when the provider does not report one.
 
 {% code title="UaiDecisionResult" %}
 
 ```typescript
-type UaiDecisionResult = UaiBinaryDecisionResult | UaiChoiceDecisionResult | UaiScoreDecisionResult;
+type UaiDecisionResult =
+    | UaiBinaryDecisionResult
+    | UaiChoiceDecisionResult
+    | UaiScoreDecisionResult
+    | UaiUnansweredDecisionResult;
 
 interface UaiBinaryDecisionResult {
     kind: "binary";
@@ -457,8 +463,8 @@ interface UaiBinaryDecisionResult {
 
 interface UaiChoiceDecisionResult {
     kind: "choice";
-    choice: string;
-    /** Keyed by option key. */
+    selectedCandidateId: string;
+    /** Keyed by candidate id. */
     probabilities: Record<string, number>;
     confidence?: number | null;
     modelId?: string | null;
@@ -467,10 +473,20 @@ interface UaiChoiceDecisionResult {
 
 interface UaiScoreDecisionResult {
     kind: "score";
+    /** A 0-based position in the question's levels. */
     score: number;
-    /** Keyed by level index, from 0 for the lowest level. */
-    probabilities: Record<number, number>;
+    /** Keyed by level id, which is the level's position as a string when the level has no id. */
+    probabilities: Record<string, number>;
     confidence?: number | null;
+    modelId?: string | null;
+    usage?: UaiDecisionUsage | null;
+}
+
+interface UaiUnansweredDecisionResult {
+    kind: "unanswered";
+    /** The kind of the question that went unanswered. */
+    questionKind: UaiDecisionQuestion["kind"];
+    reason: string;
     modelId?: string | null;
     usage?: UaiDecisionUsage | null;
 }

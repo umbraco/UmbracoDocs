@@ -109,7 +109,7 @@ Uses an AI model to evaluate content against custom criteria. Returns a safety s
 
 | Setting             | Description                                                                     |
 | ------------------- | ------------------------------------------------------------------------------- |
-| Judge Profile ID    | AI profile to use for evaluation (leave empty for default)                      |
+| Judge Profile       | AI profile to use for evaluation (leave empty for default)                      |
 | Evaluation Criteria | What aspects to evaluate (safety, compliance, brand voice, etc.)                |
 | Safety Threshold    | Content is flagged if the safety score is below this value (0-1, default: 0.7). |
 

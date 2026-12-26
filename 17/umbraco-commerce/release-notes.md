@@ -18,6 +18,35 @@ If you are upgrading to a new major version, check the breaking changes in the [
 
 This section contains the release notes for Umbraco Commerce 17 including all changes for this version.
 
+#### 17.3.3 (21st Dec 2026)
+
+* Fixed removing an order line that has properties in the backoffice, which failed with "No order line found with the given ID" [#939](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/939)
+* Fixed the backoffice not saving an order's custom properties when only one is sent [#940](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/940)
+* Fixed the Storefront API still updating an order line after a quantity of 0 removed it
+* Fixed the Storefront API bundle items update refusing valid requests and accepting lines from outside the bundle
+* Fixed a Storefront API batch update failing when an earlier entry in the batch removed a line
+* Fixed the stock check for products in a bundle, which now counts the bundle quantity times the item quantity, both when adding and when changing a quantity
+* Adding a product to a bundle that isn't on the order now fails with a validation error, and the Storefront API returns "not found". Before, the product was added as a separate line
+* Bundle IDs now always match exactly, including upper and lower case. The Storefront API bundle item endpoints return "not found" for an ID in a different case
+
+#### 17.3.2 (8th Dec 2026)
+
+* Improved how the Storefront API handles order properties during checkout
+* Stopped the Storefront API from deleting finalized orders
+* Fixed servers in a load-balanced site running Commerce's database updates at the same time, which could stop a server from starting
+
+#### 17.3.1 (2nd Dec 2026)
+
+* Fixed the customer upgrade creating duplicate customers for emails that already had one, and merged the duplicates it created [#929](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/929)
+* Fixed variant stock always reading 0 [#933](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/933)
+* Fixed a finalized order with a discount moving to an error state when a payment callback adds payment details [#928](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/928)
+* Fixed reading customers or gift cards cancelling other changes saved at the same time [#931](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/931)
+* Fixed the Storefront API order endpoints returning an error instead of "not found" for an order that doesn't exist [#930](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/930)
+* Fixed the Zero Value payment provider finalizing orders that still had an amount to pay
+* Added a loading state to the Export dialog, which now stays open with an error when an export fails [#935](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/935)
+* Fixed the Export and Print dialogs choosing the first language instead of the site's default language [#936](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/936)
+* Fixed some backoffice screens showing no error when they can't load their data [#937](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/937)
+
 #### 17.3.0 (23rd Nov 2026)
 
 * Added customer methods to `IUmbracoCommerceApi` and a new Umbraco.Commerce.Testing package with builders that make Commerce models easier to use in unit tests [#914](https://github.com/umbraco/Umbraco.Commerce.Issues/issues/914)

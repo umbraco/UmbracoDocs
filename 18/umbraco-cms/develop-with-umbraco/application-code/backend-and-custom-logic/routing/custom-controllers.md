@@ -4,11 +4,11 @@ description: >-
   content pages based on a specific Document Type, also called Route Hijacking.
 ---
 
-# Custom MVC controllers (Umbraco Route Hijacking)
+# Custom MVC Controllers (Umbraco Route Hijacking)
 
 _Use a custom controller to handle and control incoming requests for content pages based on a specific Document Type_
 
-## What is Umbraco Route Hijacking?
+## Umbraco Route Hijacking
 
 By default, all front-end requests to an Umbraco site are auto-routed via the 'Index' action of a core Controller: `Umbraco.Cms.Web.Common.Controllers.RenderController`. This core controller handles the incoming request, builds the associated PublishedContent model, and passes this to the appropriate Umbraco Template/MVC View.
 
@@ -125,7 +125,7 @@ public class ProductPageController : RenderController
 }
 ```
 
-#### How can a page be requested via two different templates?
+#### Requesting a page with different templates
 
 The page in Umbraco will have a single 'template' selected as it's default template, but it's possible to call this same page on a different template by adding `?altTemplate=othertemplatename` to the Url QueryString eg:
 

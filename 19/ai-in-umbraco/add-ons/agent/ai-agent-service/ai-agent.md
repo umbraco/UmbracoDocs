@@ -94,6 +94,7 @@ AIOrchestratedAgentConfig? orchestratedConfig = agent.GetOrchestratedConfig();
 public sealed class AIStandardAgentConfig : IAIAgentConfig
 {
     public IReadOnlyList<Guid> ContextIds { get; set; } = [];
+    public IReadOnlyList<string> KnowledgeSetIds { get; set; } = [];
     public string? Instructions { get; set; }
     public IReadOnlyList<string> AllowedToolIds { get; set; } = [];
     public IReadOnlyList<string> AllowedToolScopeIds { get; set; } = [];
@@ -107,6 +108,7 @@ public sealed class AIStandardAgentConfig : IAIAgentConfig
 | Property               | Type                                                     | Description                                          |
 | ---------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
 | `ContextIds`           | `IReadOnlyList<Guid>`                                    | AI Contexts to inject                                |
+| `KnowledgeSetIds`      | `IReadOnlyList<string>`                                  | IDs of the knowledge sets the agent can look up. Empty means no knowledge sets. |
 | `Instructions`         | `string?`                                                | Agent system prompt                                  |
 | `AllowedToolIds`       | `IReadOnlyList<string>`                                  | Explicit tool permissions                            |
 | `AllowedToolScopeIds`  | `IReadOnlyList<string>`                                  | Scope-based tool permissions                         |

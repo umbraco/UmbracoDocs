@@ -59,7 +59,7 @@ export default defineConfig({
 
 This ensures that the Umbraco Backoffice packages are not bundled with your package.
 
-Read more about using Vite with Umbraco in the [Vite Package Setup](https://docs.umbraco.com/umbraco-cms/customizing/development-flow/vite-package-setup) article.
+Read more about using Vite with Umbraco in the [Vite Package Setup](https://docs.umbraco.com/umbraco-cms/extend-your-project/backoffice-extensions/development-flow/vite-package-setup) article.
 
 ### [Backoffice Extension Points](backoffice-extension-points/)
 

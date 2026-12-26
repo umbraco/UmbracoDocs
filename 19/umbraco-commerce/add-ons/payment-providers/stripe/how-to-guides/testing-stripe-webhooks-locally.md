@@ -18,11 +18,11 @@ You could expose your website through your network's firewall or use tools to cr
 
 ### Step 1: Install the Stripe CLI
 
-Go to the [stripe documentation](https://stripe.com/docs/stripe-cli#install) and install the stripe CLI.
+Go to the [stripe documentation](https://docs.stripe.com/stripe-cli) and install the stripe CLI.
 
 ### Step 2: Log in to the Stripe CLI
 
-Go to the [stripe documentation](https://stripe.com/docs/stripe-cli#login-account) and log in to the CLI.
+Go to the [stripe documentation](https://docs.stripe.com/cli/login) and log in to the CLI.
 
 ### Step 3: Forward the stripe events to your local environment
 
@@ -31,7 +31,7 @@ While running the site locally, make a note of your local store domain. For exam
 To do so, run the following from the command line.
 
 ```
-stripe listen --forward-to {local_store_domain}/umbraco/commerce/payment/callback/stripe-checkout/{payment_method_id}/
+stripe listen --forward-to {local_store_domain}/umbraco/commerce/payment/api/v1/callback/stripe-checkout/{payment_method_id}
 ```
 
 The `{payment_method_id}` is configured as part of the Stripe [webhook configuration](../configuring-stripe.md#step-3-webhook) step.
@@ -39,12 +39,12 @@ The `{payment_method_id}` is configured as part of the Stripe [webhook configura
 e.g.
 
 ```
-stripe listen --forward-to https://localhost:44321/umbraco/commerce/payment/callback/stripe-checkout/7fb00000-0000-0000-0000-000019094a7a/
+stripe listen --forward-to https://localhost:44321/umbraco/commerce/payment/api/v1/callback/stripe-checkout/7fb00000-0000-0000-0000-000019094a7a
 ```
 
 ### Step 4: Configure your Stripe test webhook signing secret
 
-When you start listening to Stripe events, the command line will give you a webhook signing secret. This should be used to set the `Test Webhook Signing Secret` setting, shown in the Umbraco [configure payment provider settings](../configuring-umbraco.md##step-2-configure-payment-provider-settings) step.
+When you start listening to Stripe events, the command line will give you a webhook signing secret. This should be used to set the `Test Webhook Signing Secret` setting, shown in the Umbraco [configure payment provider settings](../configuring-umbraco.md#step-2-configure-payment-provider-settings) step.
 
 ### Step 5: Test the site
 

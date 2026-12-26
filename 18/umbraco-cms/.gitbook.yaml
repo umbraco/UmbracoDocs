@@ -223,3 +223,4 @@ redirects:
     get-started/upgrading-and-migrating/version-specific/single-block-migration: get-started/upgrading-and-migrating/find-your-upgrade-path/single-block-migration.md
     get-started/upgrading-and-migrating/version-specific/upgrade-from-8-to-latest: get-started/upgrading-and-migrating/find-your-upgrade-path/upgrade-from-8-to-latest.md
     get-started/upgrading-and-migrating/version-specific/upgrade-to-umbraco-7: get-started/upgrading-and-migrating/find-your-upgrade-path/upgrade-to-umbraco-7.md
+    model-your-content/content-types-and-structure/data/defining-content/document-type-localization: model-your-content/content-types-and-structure/data/defining-content/content-type-localization.md

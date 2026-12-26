@@ -68,13 +68,13 @@ internal sealed class BookIndexService(IIndexer indexer, IBookService bookServic
 {
     private string IndexAlias => "My_Books";
 
-    public async Task RebuildIndexAsync()
+    public async Task RebuildIndexAsync(CancellationToken cancellationToken = default)
     {
         // Fetch all books from the person service.
         var books = await bookService.GetAllAsync();
 
         // Reset (re-create) the index before rebuilding the index.
-        await indexer.ResetAsync(IndexAlias);
+        await indexer.ResetAsync(IndexAlias, cancellationToken);
 
         // Index all the books.
         foreach (var book in books)
@@ -83,7 +83,7 @@ internal sealed class BookIndexService(IIndexer indexer, IBookService bookServic
         }
     }
 
-    public async Task AddOrUpdateAsync(Book book)
+    public async Task AddOrUpdateAsync(Book book, CancellationToken cancellationToken = default)
     {
         // Extract the index fields for the book.
         IndexField[] fields =
@@ -100,11 +100,12 @@ internal sealed class BookIndexService(IIndexer indexer, IBookService bookServic
             objectType: UmbracoObjectTypes.Unknown,
             variations: [new Variation(null, null)],
             fields: fields,
-            protection: null);
+            protection: null,
+            cancellationToken: cancellationToken);
     }
 
-    public async Task DeleteAsync(Guid bookId)
-        => await indexer.DeleteAsync(IndexAlias, [bookId]);
+    public async Task DeleteAsync(Guid bookId, CancellationToken cancellationToken = default)
+        => await indexer.DeleteAsync(IndexAlias, [bookId], cancellationToken);
 }
 ```
 {% endcode %}
