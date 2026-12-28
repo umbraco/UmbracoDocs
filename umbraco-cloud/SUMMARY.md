@@ -186,6 +186,8 @@
 
 ## <i class="fa-memo-circle-check">:memo-circle-check:</i> Release Notes
 
+* [Overview 2027](release-notes/overview-2027/README.md)
+  * [January 2027](release-notes/overview-2027/2027-01-releasenotes.md)
 * [Overview 2026](release-notes/overview-2026/README.md)
   * [December 2026](release-notes/overview-2026/2026-12-releasenotes.md)
   * [November 2026](release-notes/overview-2026/2026-11-releasenotes.md)
