@@ -6,15 +6,33 @@
 
 `Returns: string`
 
-Pretty much like the name indicates this Data type enables editors to choose from list of radio buttons and returns the value of the selected item as string.
+Displays a list of preset options as radio buttons. Editors see the label of each option and can select one. The value of the selected option is saved and returned as a string.
+
+## Settings
+
+### Add options
+
+Each option has a label and a value:
+
+* **Label**: the text shown to editors next to the radio button. Every option must have its own unique label.
+* **Value**: the text saved on the content and returned in templates. Each value must be unique.
+
+When you add an option, the value is filled in from the label until you edit the value yourself. You can add, edit, sort, or remove options.
+
+{% hint style="warning" %}
+Changing the label of an option doesn't affect existing content. Changing the value does, because content that already uses the option keeps the old value.
+{% endhint %}
+
+#### Translate the options
+
+You can translate options in two places:
+
+* **In the backoffice**: enter a localization key as the label, for example `#colors_red`. Editors see the text in their own backoffice language. To learn how to register the keys, see the [Content Type Localization](../../content-types-and-structure/data/defining-content/content-type-localization.md) article.
+* **On your website**: use dictionary items that match the option values. For more details, see the [Creating a Multilingual Site](../../../develop-with-umbraco/tutorials/multilanguage-setup.md#translating-multi-value-property-editors) article.
 
 ## Data Type Definition Example
 
 ![Radiobutton List Data Type Definition](../../../.gitbook/assets/RadioButton-List-DataType.png)
-
-{% hint style="info" %}
-You can use dictionary items to translate the values of a Radiobutton List property editor in a multilingual setup. For more details, see the [Creating a Multilingual Site](../../../develop-with-umbraco/tutorials/multilanguage-setup.md#translating-multi-value-property-editors) article.
-{% endhint %}
 
 ## Content Example
 

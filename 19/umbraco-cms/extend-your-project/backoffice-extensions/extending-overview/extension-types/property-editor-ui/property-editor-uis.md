@@ -494,6 +494,11 @@ These property editors are used for configuring other property editors and don't
 * **Alias:** `Umb.PropertyEditorUi.ColorSwatchesEditor`
 * **Location:** `/packages/property-editors/color-swatches-editor/manifests.ts`
 
+#### Values With Labels Configuration
+
+* **Alias:** `Umb.PropertyEditorUi.ValuesWithLabels`
+* **Location:** `/packages/property-editors/values-with-labels/manifests.ts`
+
 ## Property Groups
 
 Property editors are organized into the following groups:
