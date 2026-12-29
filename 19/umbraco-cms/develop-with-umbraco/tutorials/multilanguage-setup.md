@@ -223,9 +223,11 @@ To render dictionary items in the template, replace the text with the following 
 
 Property editors such as Dropdown, Checkbox List, and Radiobutton List enable you to specify a set of options for selection within the Content section. By using dictionary items, you can ensure that these options are appropriately translated according to the current language of the site.
 
+Each option has a label, which editors see in the backoffice, and a value, which your templates receive. The dictionary items must match the values.
+
 To use property editors with dictionary items:
 
-1. Create a corresponding dictionary item with the same name for each option in your property editor. For example:
+1. Create a dictionary item for each option in your property editor. For example:
 
 | Key         | English Value | French Value |
 | ----------- | ------------- | ------------ |
@@ -234,9 +236,13 @@ To use property editors with dictionary items:
 | Books       | Books         | Livres       |
 | Toys        | Toys          | Jouets       |
 
-2. In your Document Type, set up a property editor and use the keys of the dictionary items as the **Options**:
+2. In your Document Type, set up a property editor and add an option for each dictionary item. Enter a **Label**, and set the **Value** to the key of the dictionary item.
 
-![Dropdown Options](../../.gitbook/assets/add-dictionary-item-v17.png)
+{% hint style="info" %}
+The value of a new option is filled in from its label, but in a different format. For example, the label `Electronics` gives the value `electronics`. Edit the value so that it is identical to the dictionary key.
+{% endhint %}
+
+![Dropdown Options](../../.gitbook/assets/add-dictionary-item-20.png)
 
 3. Use the following code in your template to retrieve and display the translated value:
 

@@ -6,7 +6,7 @@
 
 `Returns: String` or `IEnumerable<string>`
 
-Displays a list of preset values. Either a single value or multiple values (formatted as a collection of strings) can be returned.
+Displays a list of preset options. Editors see the label of each option. Either a single value or multiple values (formatted as a collection of strings) can be returned.
 
 ## Settings
 
@@ -16,11 +16,23 @@ If enabled, editors will be able to select multiple values from the dropdown oth
 
 ### Add options
 
-Options are the values which are shown in the dropdown list. You can add, edit, or remove values here.
+Each option has a label and a value:
 
-{% hint style="info" %}
-You can use dictionary items to translate the options in a Dropdown property editor in a multilingual setup. For more details, see the [Creating a Multilingual Site](../../../develop-with-umbraco/tutorials/multilanguage-setup.md#translating-multi-value-property-editors) article.
+* **Label**: the text shown to editors in the dropdown list. Every option must have its own unique label.
+* **Value**: the text saved on the content and returned in templates. Each value must be unique.
+
+When you add an option, the value is filled in from the label until you edit the value yourself. You can add, edit, sort, or remove options.
+
+{% hint style="warning" %}
+Changing the label of an option doesn't affect existing content. Changing the value does, because content that already uses the option keeps the old value.
 {% endhint %}
+
+#### Translate the options
+
+You can translate options in two places:
+
+* **In the backoffice**: enter a localization key as the label, for example `#colors_red`. Editors see the text in their own backoffice language. To learn how to register the keys, see the [Content Type Localization](../../content-types-and-structure/data/defining-content/content-type-localization.md) article.
+* **On your website**: use dictionary items that match the option values. For more details, see the [Creating a Multilingual Site](../../../develop-with-umbraco/tutorials/multilanguage-setup.md#translating-multi-value-property-editors) article.
 
 ## Data Type Definition Example
 
@@ -106,7 +118,7 @@ The example below demonstrates how to add values programmatically using a Razor 
     var content = ContentService.GetById(guid); // ID of your page
 
     // Set the value of the property with alias 'categories'. 
-    content.SetValue("categories", Serializer.Serialize(new[] { "News" }));
+    content.SetValue("categories", Serializer.Serialize(new[] { "news" }));
 
     // Save the change
     ContentService.Save(content);
@@ -129,6 +141,6 @@ If Models Builder is enabled you can get the alias of the desired property witho
 @inject IPublishedContentTypeCache PublishedContentTypeCache
 @{
     // Set the value of the property with alias 'categories'
-    content.SetValue(Home.GetModelPropertyType(PublishedContentTypeCache, x => x.Categories).Alias, Serializer.Serialize(new[] { "News" }));
+    content.SetValue(Home.GetModelPropertyType(PublishedContentTypeCache, x => x.Categories).Alias, Serializer.Serialize(new[] { "news" }));
 }
 ```

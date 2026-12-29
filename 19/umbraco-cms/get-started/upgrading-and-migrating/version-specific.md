@@ -98,6 +98,20 @@ For details, see the entry on `EnableMediaRecycleBinProtection` in the Umbraco 1
 
 <details>
 
+<summary>Umbraco 20</summary>
+
+### Options in list property editors have a label
+
+Each option in the Checkbox List, Dropdown, Single Dropdown, and Radiobutton List property editors now has a label next to its value. Editors see the label, and content still stores the value. The upgrade migrates existing Data Types and uses the value of each option as its label.
+
+The `items` configuration of these editors now holds objects instead of strings. For example, `"red"` becomes `{ "value": "red", "label": "Red" }`.
+
+Update code that reads or writes this configuration, including custom Property Editor UIs and Management API requests. Requests with plain strings or empty labels are rejected. In C#, `ValueListConfiguration.Items` is now a `List<ValueListOption>`. See [#24781](https://github.com/umbraco/Umbraco-CMS/pull/24781).
+
+</details>
+
+<details>
+
 <summary>Umbraco 19</summary>
 
 ### .NET 11
