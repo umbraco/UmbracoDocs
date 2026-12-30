@@ -45,6 +45,7 @@ As Umbraco releases are aligned to the .NET release cadence, it's also aligned w
 * [.NET Supported releases](https://dotnet.microsoft.com/en-us/platform/support/policy)
 * [IIS Supported releases](https://learn.microsoft.com/en-us/lifecycle/products/internet-information-services-iis)
 * [SQL Server Supported releases](https://learn.microsoft.com/en-us/sql/sql-server/end-of-support/sql-server-end-of-support-overview?view=sql-server-ver16#lifecycle-dates)
+  * To check an instance build number (`SELECT @@VERSION`) against Microsoft SQL Server 2005-2025 support dates and cumulative updates, see this [SQL Server version and build lookup](https://quorumproof.com/tools/sql-server-versions/).
 * [SQLite](https://www.sqlite.org/index.html)
 
 _For more information, see the_ [_Host and deploy ASP.NET Core applications_](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/?view=aspnetcore-7.0) _article in the Microsoft documentation._
